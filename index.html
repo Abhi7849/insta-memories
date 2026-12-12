@@ -215,6 +215,15 @@
   .threadhead .avatar{width:42px;height:42px;font-size:16px}
   .threadhead h3{margin:0;font-size:16.5px}
   .threadhead .sub{color:var(--muted);font-size:12.5px}
+  /* username badla ho to purana username upar alag line me */
+  .formername{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:fit-content;max-width:100%;
+    background:var(--chip);border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px;margin:4px 0 2px;font-size:12.5px;font-weight:700;line-height:1.45}
+  .formername .fn-lab{color:var(--accent);font-weight:800}
+  .formername s{opacity:.75;text-decoration-thickness:1.5px}
+  .formername .fn-date{color:var(--muted);font-weight:600;font-size:11.5px}
+  .person .formername{margin:3px 0 1px;font-size:12px;padding:2px 9px}
+  .profilebar .formername{margin:5px 0 1px}
   .backbtn{display:none}
   @media (max-width:820px){
     .chatgrid.thread-open .chatlist{display:none}
@@ -317,26 +326,26 @@
   .avatar{box-shadow:0 6px 16px rgba(23,18,29,.22)}
   .mediacell{transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(23,18,29,.16)}
   .mediacell:hover{transform:translateY(-3px) scale(1.02)}
-  /* ---- Hover detail popup: har button/feature par mouse le jao, detail dikhegi ---- */
+  /* ---- Hover hint: chhoti si, har feature par session me sirf ek baar ---- */
   .hovertip{
-    position:fixed;z-index:120;width:min(322px,calc(100vw - 28px));
+    position:fixed;z-index:120;width:min(272px,calc(100vw - 28px));
     background:#1d1628;color:#f6f2fb;border:1px solid rgba(255,255,255,.16);
-    border-radius:18px;padding:16px 17px 14px;text-align:left;
+    border-radius:14px;padding:11px 13px 10px;text-align:left;
     box-shadow:0 26px 54px rgba(10,7,16,.42),inset 0 1px 0 rgba(255,255,255,.14);
     opacity:0;visibility:hidden;pointer-events:none;
     transform:translateY(-7px) scale(.98);transform-origin:top right;
     transition:opacity .18s ease,transform .18s ease,visibility .18s;
   }
-  .hovertip.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .hovertip.on{opacity:1;visibility:visible;pointer-events:none;transform:none}
   .hovertip::before{
     content:"";position:absolute;top:-7px;left:var(--arrow-x,82%);
     width:14px;height:14px;background:#1d1628;border-radius:3px;
     border-left:1px solid rgba(255,255,255,.16);border-top:1px solid rgba(255,255,255,.16);
     transform:translateX(-50%) rotate(45deg);
   }
-  .tip-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
-  .tip-ic{width:38px;height:38px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 18px rgba(214,41,118,.4)}
-  .tip-head b{font-size:15.5px;line-height:1.3}
+  .tip-head{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+  .tip-ic{width:29px;height:29px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 18px rgba(214,41,118,.4)}
+  .tip-head b{font-size:14px;line-height:1.3}
   .hovertip ul{margin:0;padding:0;list-style:none}
   .hovertip li{position:relative;font-size:13.8px;line-height:1.55;color:#e7e0f2;padding-left:19px;margin-bottom:8px}
   .hovertip li:last-child{margin-bottom:0}
@@ -345,12 +354,12 @@
   .tip-note{margin-top:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
     border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;color:#f3d9e8}
   .tip-note b{color:#fff}
-  .hovertip.wide{width:min(340px,calc(100vw - 28px))}
+  .hovertip.wide{width:min(292px,calc(100vw - 28px))}
   .hovertip.above{transform:translateY(7px) scale(.98);transform-origin:bottom center}
   .hovertip.above.on{transform:none}
   .hovertip.above::before{top:auto;bottom:-7px;border-left:none;border-top:none;
     border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
-  .tip-body p{margin:0;font-size:13.8px;line-height:1.58;color:#e7e0f2}
+  .tip-body p{margin:0;font-size:13px;line-height:1.5;color:#e7e0f2}
   .tip-body p b{color:#fff}
   .tip-ic svg{display:block}
   .lockscreen{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;
@@ -432,7 +441,7 @@
     <div class="hero">
       <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi bhi button par mouse le jao — detail me samjhaya jayega ki click karne par kya hoga.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
     </div>
 
     <div class="drop" id="drop" data-tilt>
@@ -486,6 +495,7 @@
       <div class="avatar" id="profileAvatar">?</div>
       <div>
         <h2 id="profileName">Instagram data</h2>
+        <div id="profileFormer"></div>
         <div class="sub" id="profileSub"></div>
       </div>
       <div class="spacer"></div>
@@ -518,7 +528,7 @@
 
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
     <main id="view"></main>
-    <p class="foot" data-i18n="appFoot">Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf. Kisi bhi button par mouse le jaane se detail me pata chalega ki click karne par kya hoga.</p>
+    <p class="foot" data-i18n="appFoot">Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf. Kisi button par mouse le jaane par har feature ki hint sirf ek baar dikhti hai.</p>
   </section>
 </div>
 
@@ -625,8 +635,8 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. <b>New here?</b> Move your mouse over any button — it will explain in detail what happens when you click it.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi bhi button par mouse le jao — detail me samjhaya jayega ki click karne par kya hoga.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
   dropH: { en: "Drop your Instagram data file here", hi: "Apni Instagram data file yahan daalo" },
   dropP: {
     en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. The file opens right here in your browser; it is not uploaded anywhere.",
@@ -663,8 +673,8 @@ var STR = {
     hi: "<b>Dhyaan do:</b> bina PIN ke ye password wala lock nahi hai — Unlock dabane par koi bhi khol sakta hai. <b>PIN / Privacy</b> button se PIN set kar do, phir data encrypt ho jayega aur sirf tumhare PIN se khulega. Data hamesha ke liye saaf karna ho to <b>Data wipe karo</b> use karo." },
   monthYear: { en: "Month / Year:", hi: "Month / Year:" },
   appFoot: {
-    en: "Everything opened inside your browser — the file was not sent anywhere. The screen auto-locks when you switch app/tab; tapping <b>Wipe data</b> clears all data from memory. Move your mouse over any button to see in detail what happens when you click it.",
-    hi: "Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf. Kisi bhi button par mouse le jaane se detail me pata chalega ki click karne par kya hoga." },
+    en: "Everything opened inside your browser — the file was not sent anywhere. The screen auto-locks when you switch app/tab; tapping <b>Wipe data</b> clears all data from memory. Hovering a button shows a short hint, once per feature.",
+    hi: "Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf. Kisi button par mouse le jaane par har feature ki hint sirf ek baar dikhti hai." },
   lockedH: { en: "Insta Memories locked", hi: "Insta Memories locked" },
   lockedP: {
     en: "Your chats are hidden so nobody standing nearby can see them.",
@@ -799,6 +809,77 @@ function avatarHtml(name, cls){
   return '<div class="avatar ' + (cls||"") + '" style="background:linear-gradient(135deg,hsl(' + hueOf(n) + ',72%,52%),hsl(' + ((hueOf(n)+55)%360) + ',78%,46%))" aria-hidden="true">' + initial + "</div>";
 }
 function slugify(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+/* ---- username change pehchan ----
+   Export me purana username kai jagah chhupa hota hai: chat ke title vs
+   participants/sender naam ka farak, purane messages me purana sender naam
+   aur naye me naya, "changed their username" wala system message, chat
+   folder ke naam me username, aur apne liye former_usernames file.
+   Jo bhi saboot mile, purana username chat ke upar alag line me dikhta hai. */
+function nameKey(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+function isUsernameLike(s){
+  s = String(s || "").trim().replace(/^@/, "");
+  return /^[A-Za-z0-9._]{2,30}$/.test(s) && /[A-Za-z]/.test(s);
+}
+function displayHandle(s){
+  s = String(s || "").trim();
+  return isUsernameLike(s) ? "@" + s.replace(/^@/, "") : s;
+}
+function folderUsername(t){
+  var cands = [t.threadPath || "", t.path || ""];
+  for (var i = 0; i < cands.length; i++){
+    var base = String(cands[i]).replace(/\/+$/, "").split("/").pop() || "";
+    var m = /^(.+?)_\d{4,}$/.exec(base);
+    var slug = m ? m[1] : null;
+    if (slug && isUsernameLike(slug) &&
+        !/^(messages?|inbox|direct|thread)$/i.test(slug))
+      return slug.replace(/^@/, "");
+  }
+  return "";
+}
+function explicitNameChanges(t){
+  var out = [];
+  t.messages.forEach(function(m){
+    var s = String(m.text || "").trim().replace(/\s+/g, " ");
+    if (!s || s.length > 160) return;
+    var mm = /^(.+?) changed (?:their|his|her) username (?:from @?([A-Za-z0-9._]+) )?to @?([A-Za-z0-9._]+)\.?$/i.exec(s)
+          || /^(.+?) changed username from @?([A-Za-z0-9._]+) to @?([A-Za-z0-9._]+)\.?$/i.exec(s);
+    if (mm){
+      var former = mm[2] || mm[1], current = mm[3];
+      if (nameKey(former) !== nameKey(current))
+        out.push({ former: former, current: current, ts: m.ts || null, kind: "changed" });
+      return;
+    }
+    mm = /^username changed from @?([A-Za-z0-9._]+) to @?([A-Za-z0-9._]+)\.?$/i.exec(s);
+    if (mm && nameKey(mm[1]) !== nameKey(mm[2]))
+      out.push({ former: mm[1], current: mm[2], ts: m.ts || null, kind: "changed" });
+  });
+  return out;
+}
+function formerNamesHtml(t){
+  var lines = [];
+  (t.formerNames || []).forEach(function(c){
+    if (c.kind === "also"){
+      lines.push('<span class="formername"><span class="fn-lab">' +
+        L("Former / other username:", "Purana / dusra username:") + "</span> " +
+        esc(displayHandle(c.former)) + "</span>");
+    } else {
+      lines.push('<span class="formername"><span class="fn-lab">' +
+        L("Username changed:", "Username badla tha:") + "</span> <s>" +
+        esc(displayHandle(c.former)) + "</s> → <b>" + esc(displayHandle(c.current)) + "</b>" +
+        (c.ts ? ' <span class="fn-date">(' + esc(fmtDate(c.ts)) + ")</span>" : "") + "</span>");
+    }
+  });
+  if (t.otherUsername)
+    lines.push('<span class="formername"><span class="fn-lab">Username:</span> ' +
+      esc(displayHandle(t.otherUsername)) + "</span>");
+  return lines.join("");
+}
+function threadNameHay(t){
+  var parts = [t.displayName || "", (t.participants || []).join(" "),
+               (t.titleVariants || []).join(" "), t.otherUsername || ""];
+  (t.formerNames || []).forEach(function(c){ parts.push(c.former, c.current); });
+  return parts.join(" ").toLowerCase();
+}
 function buildAvatarMap(){
   S.avatarMap = dict();
   var imgPaths = Object.keys(S.mediaIndex).filter(function(p){
@@ -851,8 +932,8 @@ function freshState(){
     likes: [], comments: [], saved: [],
     followers: [], following: [],
     events: [],           /* {ts,type,title,detail,href,person} */
-    profile: { name:"", username:"" },
-    ownerName: "",
+    profile: { name:"", username:"", formerUsernames: [] },
+    ownerName: "", ownerAliases: [],
     mediaIndex: dict(),       /* normalized path -> entry {path,getBlob,url} */
     mediaByBase: dict(),      /* basename -> [entries] */
     mediaMeta: dict(),        /* normalized uri -> {ts,caption,kind} */
@@ -917,7 +998,9 @@ function isSystemText(text){
     || /^reacted\b.*\bto (your|a|the) message\.?$/i.test(s)
     || /^shared (a|an) (reel|post|story|video|photo|profile)\.?$/i.test(s)
     || /^(this message is no longer available|message unavailable|you unsent a message|.+ unsent a message|deleted message|message deleted)\.?$/i.test(s)
-    || /^(video call|audio call|voice call)( ended| started)?\.?$/i.test(s);
+    || /^(video call|audio call|voice call)( ended| started)?\.?$/i.test(s)
+    || /changed (their|his|her) username\b/i.test(s)
+    || /^username changed from\b/i.test(s);
 }
 function isEmojiOnlyText(text){
   var s = String(text || "").trim();
@@ -1303,11 +1386,16 @@ function parseThread(path, json){
     : "flat|" + parts.slice().sort().join("|").toLowerCase() + "|" + title.toLowerCase();
   var t = threadMap[key];
   if (!t){
-    t = { id: key, title: "", participants: [], messages: [], path: folder || path };
+    t = { id: key, title: "", titleVariants: [], threadPath: "",
+          participants: [], messages: [], path: folder || path };
     threadMap[key] = t;
     S.threads.push(t);
   }
-  if (title) t.title = title;
+  if (title){
+    t.title = title;
+    if (t.titleVariants.indexOf(title) === -1) t.titleVariants.push(title);
+  }
+  if (!Array.isArray(json) && json.thread_path) t.threadPath = String(json.thread_path);
   parts.forEach(function(n){
     if (t.participants.indexOf(n) === -1) t.participants.push(n);
   });
@@ -1359,6 +1447,25 @@ function parseThread(path, json){
   });
 }
 
+function addFormerUsername(name, ts){
+  name = String(name || "").trim().replace(/^@/, "");
+  if (!isUsernameLike(name)) return;
+  if (!S.profile.formerUsernames) S.profile.formerUsernames = [];
+  if (!S.profile.formerUsernames.some(function(f){ return nameKey(f.name) === nameKey(name); }))
+    S.profile.formerUsernames.push({ name: name, ts: ts || null });
+}
+function parseFormerUsernames(json){
+  /* former_usernames / profile_changes jaisi file: apne purane usernames */
+  listItems(json).forEach(function(it){
+    if (it.map){
+      Object.keys(it.map).forEach(function(k){
+        if (/user ?name/i.test(k)) addFormerUsername(it.map[k].value, it.map[k].ts || it.ts);
+      });
+    }
+    if (it.value) addFormerUsername(it.value, it.ts);
+    else if (it.title && isUsernameLike(it.title)) addFormerUsername(it.title, it.ts);
+  });
+}
 function parseProfile(json){
   var items = listItems(json);
   items.forEach(function(it){
@@ -1366,6 +1473,9 @@ function parseProfile(json){
     Object.keys(it.map).forEach(function(k){
       var lk = k.toLowerCase(), v = it.map[k].value;
       if (!v) return;
+      if (/former|previous|old/.test(lk) && /user ?name/.test(lk)){
+        addFormerUsername(v, it.map[k].ts || it.ts); return;
+      }
       if (lk === "name" && !S.profile.name) S.profile.name = v;
       if ((lk === "username" || lk === "user name") && !S.profile.username) S.profile.username = v;
     });
@@ -1456,6 +1566,9 @@ function parseJsonFile(path, json){
   if (Array.isArray(json) && json.length && /message|inbox|thread|direct/.test(p) &&
       json.some(function(m){ return m && typeof m === "object" && (m.sender_name || m.timestamp_ms); })){
     parseThread(path, json); return;
+  }
+  if (/former.*(user|name)|username.*change|profile_change/.test(p)){
+    parseFormerUsernames(json); return;
   }
   if (/personal_information|profile/.test(p) && !/photo/.test(p)){ parseProfile(json); }
   /* folder ka naam hi "followers_and_following" hota hai — file ke naam se pehchano */
@@ -1658,10 +1771,14 @@ function parseHtmlFile(rec){
         var t = threadMap[key];
         if (!t){
           t = { id: key, title: docTitle || fix(baseName(folder || rec.path).replace(/[_-]+/g, " ")),
+                titleVariants: [], threadPath: "",
                 participants: [], messages: [], path: folder || rec.path };
           threadMap[key] = t; S.threads.push(t);
         }
-        if (docTitle && !t.title) t.title = docTitle;
+        if (docTitle){
+          if (!t.title) t.title = docTitle;
+          if (t.titleVariants.indexOf(docTitle) === -1) t.titleVariants.push(docTitle);
+        }
         msgs.forEach(function(m){
           t.messages.push(m);
           S.report.rawMessages++;
@@ -1721,11 +1838,91 @@ function finishParse(){
   if (S.profile.name && counts[S.profile.name] &&
       counts[S.profile.name] >= Math.max(1, bestN * 0.5)) S.ownerName = S.profile.name;
   else S.ownerName = best || S.profile.name || "";
+  /* Tumne khud username/name badla ho to purana naam kai chats me participant
+     hoga, par current naam ke saath kabhi nahi — wo dusra insaan nahi, tum hi ho. */
+  S.ownerAliases = [];
+  var cooccur = dict();
+  S.threads.forEach(function(t){
+    if (t.participants.indexOf(S.ownerName) !== -1)
+      t.participants.forEach(function(n){ if (n !== S.ownerName) cooccur[n] = 1; });
+  });
+  Object.keys(counts).forEach(function(n){
+    if (n !== S.ownerName && counts[n] >= 3 && !cooccur[n]) S.ownerAliases.push(n);
+  });
+  function isOwnerName(n){
+    if (!n) return true;
+    if (n === S.ownerName || S.ownerAliases.indexOf(n) !== -1) return true;
+    if (S.profile.name && n === S.profile.name) return true;
+    if (S.profile.username && nameKey(n) === nameKey(S.profile.username)) return true;
+    return false;
+  }
   buildAvatarMap();
   S.threads.forEach(function(t){
-    var others = t.participants.filter(function(n){ return n !== S.ownerName; });
-    t.displayName = others.length ? others.join(", ") : t.title;
-    if (t.participants.length > 2 && t.title) t.displayName = t.title;
+    var others = t.participants.filter(function(n){ return !isOwnerName(n); });
+    var stats = dict();
+    t.messages.forEach(function(m){
+      if (!m.sender || isOwnerName(m.sender)) return;
+      var st = stats[m.sender] || (stats[m.sender] = { name: m.sender, first: null, last: null, count: 0 });
+      st.count++;
+      if (m.ts && (st.first == null || m.ts < st.first)) st.first = m.ts;
+      if (m.ts && (st.last == null || m.ts > st.last)) st.last = m.ts;
+    });
+    var senderOthers = Object.keys(stats).map(function(k){ return stats[k]; });
+    var titles = (t.titleVariants && t.titleVariants.length ? t.titleVariants : [t.title])
+      .filter(function(n){ return n && !isOwnerName(n); });
+    var changes = [];
+    function addChange(former, current, ts, kind){
+      if (!former || !current || nameKey(former) === nameKey(current)) return;
+      if (isOwnerName(former) && kind !== "also") return;
+      if (changes.some(function(c){
+        return nameKey(c.former) === nameKey(former) && nameKey(c.current) === nameKey(current);
+      })) return;
+      changes.push({ former: former, current: current, ts: ts || null, kind: kind || "changed" });
+    }
+    explicitNameChanges(t).forEach(function(c){ addChange(c.former, c.current, c.ts, "changed"); });
+    var currentName = "";
+    if (changes.length) currentName = changes[changes.length - 1].current;
+    /* purane msgs me ek sender naam, naye me dusra, beech me overlap nahi,
+       aur title naye naam ka hai = wahi insaan, username badla tha */
+    if (!currentName && senderOthers.length === 2){
+      var sorted = senderOthers.slice().sort(function(a, b){ return (a.first || 0) - (b.first || 0); });
+      var a = sorted[0], b = sorted[1];
+      if (a.last && b.first && a.last < b.first &&
+          titles.some(function(n){ return nameKey(n) === nameKey(b.name); })){
+        addChange(a.name, b.name, b.first, "changed");
+        currentName = b.name;
+      }
+    }
+    var singleOther = others.length === 1 ? others[0]
+      : senderOthers.length === 1 ? senderOthers[0].name : null;
+    t.otherUsername = "";
+    if (singleOther && !currentName){
+      var diffTitle = titles.filter(function(n){ return nameKey(n) !== nameKey(singleOther); })[0];
+      if (diffTitle && isUsernameLike(diffTitle) && isUsernameLike(singleOther)){
+        /* title = ab wala username, participant/sender = purana */
+        addChange(singleOther, diffTitle, null, "changed");
+        currentName = diffTitle;
+      } else if (diffTitle && !isUsernameLike(diffTitle) && isUsernameLike(singleOther)){
+        /* upar display naam, uske neeche alag line me username */
+        currentName = diffTitle;
+        t.otherUsername = singleOther;
+      } else currentName = singleOther;
+    }
+    /* chat folder ke naam me ek aur username ho to wo bhi alag line me —
+       direction pakka nahi hota, isliye "purana / dusra username" likhte hain */
+    var slug = folderUsername(t);
+    var baseCurrent = currentName || singleOther;
+    if (slug && baseCurrent && nameKey(slug) !== nameKey(baseCurrent) && !isOwnerName(slug) &&
+        !changes.some(function(c){
+          return nameKey(c.former) === nameKey(slug) || nameKey(c.current) === nameKey(slug);
+        })){
+      if (isUsernameLike(baseCurrent)) addChange(slug, baseCurrent, null, "also");
+      else if (!t.otherUsername) t.otherUsername = slug;
+    }
+    t.formerNames = changes;
+    if (currentName) t.displayName = currentName;
+    else if (t.participants.length > 2 && t.title) t.displayName = t.title;
+    else t.displayName = others.length ? others.join(", ") : t.title;
   });
 
   /* dedupe people lists */
@@ -1912,8 +2109,36 @@ function renderLoadReport(){
   html += "</div>";
   el.innerHTML = html;
 }
+function renderProfileFormer(){
+  var el = $("profileFormer");
+  if (!el || !S) return;
+  var seen = dict(), list = [];
+  (S.profile.formerUsernames || []).forEach(function(f){
+    if (f && f.name && !seen[nameKey(f.name)]){ seen[nameKey(f.name)] = 1; list.push(f); }
+  });
+  (S.ownerAliases || []).forEach(function(n){
+    if (isUsernameLike(n) && !seen[nameKey(n)] &&
+        nameKey(n) !== nameKey(S.profile.username) && nameKey(n) !== nameKey(S.ownerName)){
+      seen[nameKey(n)] = 1; list.push({ name: n, ts: null });
+    }
+  });
+  list = list.filter(function(f){
+    return nameKey(f.name) !== nameKey(S.profile.username);
+  });
+  el.innerHTML = list.length
+    ? '<span class="formername"><span class="fn-lab">' +
+      L("Your former username:", "Tumhara purana username:") + "</span> " +
+      list.map(function(f){
+        return "<s>" + esc(displayHandle(f.name)) + "</s>" +
+          (f.ts ? ' <span class="fn-date">(' + esc(fmtDate(f.ts)) + ")</span>" : "");
+      }).join(" · ") +
+      (S.profile.username ? " → <b>" + esc(displayHandle(S.profile.username)) + "</b>" : "") +
+      "</span>"
+    : "";
+}
 function renderProfileSub(){
   if (!S) return;
+  renderProfileFormer();
   var ts = allTimestamps();
   var range = ts.length ? fmtDate(Math.min.apply(null, ts)) + " → " + fmtDate(Math.max.apply(null, ts)) : "";
   $("profileSub").textContent =
@@ -1957,7 +2182,7 @@ function buildSearchIndex(){
   if (S.searchIndex) return S.searchIndex;
   var idx = [];
   S.threads.forEach(function(t){
-    var nameHay = (t.displayName + " " + t.participants.join(" ")).toLowerCase();
+    var nameHay = threadNameHay(t);
     t.messages.forEach(function(m, i){
       /* search me bhi sirf real text — "Liked a message", sirf-emoji aur
          reel-share wale msgs search results me bhi nahi aayenge */
@@ -1994,7 +2219,7 @@ function runGlobalSearch(q){
   var people = [], results = [];
   if (!tokens.length) return { tokens: tokens, people: people, results: results };
   S.threads.forEach(function(t){
-    var nameHay = (t.displayName + " " + t.participants.join(" ")).toLowerCase();
+    var nameHay = threadNameHay(t);
     if (tokens.every(function(tok){ return nameHay.indexOf(tok) !== -1; }))
       people.push(t);
   });
@@ -2171,7 +2396,7 @@ function renderChats(v){
 
   if (q){
     rows = rows.filter(function(r){
-      if (r.t.displayName.toLowerCase().indexOf(q) !== -1) return true;
+      if (threadNameHay(r.t).indexOf(q) !== -1) return true;
       return r.t.messages.some(function(m){
         return inPeriod(m.ts) && msgMatchesType(m, S.chatType) && isRealText(m) && m.text.toLowerCase().indexOf(q) !== -1;
       });
@@ -2203,6 +2428,7 @@ function renderChats(v){
     return '<button type="button" class="person' + (sel && sel.id === t.id ? " on" : "") + '" data-thread="' + esc(t.id) + '">' +
       avatarHtml(t.displayName) +
       '<span class="grow"><span class="nm">' + esc(t.displayName) + '</span>' +
+      formerNamesHtml(t) +
       '<span class="pv" style="display:block">' + esc(preview) + "</span></span>" +
       '<span class="meta"><span class="dt">' + (st.last.ts ? fmtDate(st.last.ts) : "") + "</span><br>" +
       '<span class="badge">' + fmtNum(st.count) + " " + (TYPE_UNIT[S.chatType] || "msg") + "</span></span></button>";
@@ -2307,6 +2533,7 @@ function threadHtml(t){
     '<button type="button" class="btn backbtn" id="backToList" style="padding:8px 14px">‹ ' + L("People", "Log") + '</button>' +
     avatarHtml(t.displayName) +
     '<div style="flex:1;min-width:0"><h3>' + esc(t.displayName) + "</h3>" +
+    formerNamesHtml(t) +
     '<div class="sub">' + esc(periodLabel()) + " · " + fmtNum(total) + " " +
     (S.chatType === "all" ? "messages" : (TYPE_UNIT[S.chatType] || "messages") + L(" (showing only these)", " (sirf ye dikh rahe hain)")) +
     (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div></div>";
@@ -3001,7 +3228,8 @@ function snapshotState(){
   return {
     threads: S.threads, likes: S.likes, comments: S.comments, saved: S.saved,
     followers: S.followers, following: S.following, events: S.events,
-    profile: S.profile, ownerName: S.ownerName, mediaMeta: S.mediaMeta,
+    profile: S.profile, ownerName: S.ownerName, ownerAliases: S.ownerAliases,
+    mediaMeta: S.mediaMeta,
     avatarMap: S.avatarMap, report: S.report,
     files: S.files.map(function(f){
       return { path: f.path, size: f.size, kind: f.kind, error: f.error || null,
@@ -3071,6 +3299,7 @@ function clearAppDom(){
   $("periodInfo").innerHTML = "";
   $("profileName").textContent = "Instagram data";
   $("profileSub").textContent = "";
+  if ($("profileFormer")) $("profileFormer").innerHTML = "";
   $("globalSearch").value = "";
   $("monthSel").innerHTML = "";
   $("yearSel").innerHTML = "";
@@ -3142,7 +3371,7 @@ function restoreFromSnapshot(snap, ui){
   S = freshState();
   threadMap = dict();
   ["threads","likes","comments","saved","followers","following","events",
-   "profile","ownerName","mediaMeta","avatarMap","report","files"]
+   "profile","ownerName","ownerAliases","mediaMeta","avatarMap","report","files"]
     .forEach(function(k){ if (snap[k] != null) S[k] = snap[k]; });
   /* media: encrypted vault se on-demand decrypt, ya rakhi hui original entries */
   if (SEC.vault && SEC.vault.mediaEncrypted){
@@ -3380,7 +3609,7 @@ async function removePin(){
   } finally { SEC.busy = false; }
 }
 
-/* ---------------- hover detail: har button/feature par mouse = detail ----------------
+/* ---------------- hover hint: chhoti, har feature par session me sirf ek baar ----------------
    Naye user ke liye: mouse (ya keyboard focus) kisi bhi button, filter, tab,
    search, photo ya feature par le jao — popup detail me batata hai click par
    kya hoga. English/Hinglish dono, language ke hisaab se. Dynamic content
@@ -3834,27 +4063,171 @@ var TIP_SELECTOR = 'button,select,input[type="search"],input[type="password"],' 
   'input[type="checkbox"],a[href],label,.drop,.stat,.mediacell,.sharechip,img.ph,' +
   '.periodbar .lab,.quickbar .lab,.rankrow';
 var tipTarget = null, tipPending = null, tipShowTimer = null, tipHideTimer = null;
+var tipAutoHideTimer = null;
+var seenTips = dict(); /* session me jo feature ki hint dikh gayi, dobara nahi dikhegi */
+function tipKey(el){
+  if (!el) return "";
+  if (el.tagName === "LABEL" && el.htmlFor) return "id:" + el.htmlFor;
+  function attr(n){ return el.hasAttribute && el.hasAttribute(n) ? el.getAttribute(n) : null; }
+  var v;
+  if ((v = attr("data-lang")) != null) return "lang:" + v;
+  if ((v = attr("data-quick")) != null) return "quick:" + v;
+  if ((v = attr("data-chattype")) != null) return "quick:" + v;
+  if ((v = attr("data-mtype")) != null) return "quick:" + v;
+  if ((v = attr("data-quick-jump")) != null) return "quick:" + v;
+  if ((v = attr("data-tab")) != null) return "tab:" + v;
+  if ((v = attr("data-ssort")) != null) return "ssort:" + v;
+  if (attr("data-open-msg") != null) return "open-msg";
+  if (attr("data-open-thread") != null) return "open-thread";
+  if (attr("data-thread") != null) return "open-chat";
+  if (attr("data-year") != null) return "year";
+  if ((v = attr("data-tltype")) != null) return "tltype:" + v;
+  if ((v = attr("data-lf")) != null) return "lf:" + v;
+  if ((v = attr("data-mf")) != null) return "mf:" + v;
+  if (attr("data-media-open") != null) return "media-open";
+  if (attr("data-file") != null) return "file-open";
+  if (el.id === "lockBtn") return SEC.pinSet ? "lock-pin" : "lock";
+  if (el.id) return "id:" + el.id;
+  var cls = el.classList;
+  if (cls){
+    if (cls.contains("stat")) return "stat";
+    if (cls.contains("rankrow")) return "rankrow";
+    if (cls.contains("sharechip") || cls.contains("sharecell")) return "share";
+    if (cls.contains("missingcell")) return "missing";
+    if (cls.contains("lab") && el.closest && el.closest(".periodbar")) return "period-lab";
+    if (cls.contains("lab") && el.closest && el.closest(".quickbar")) return "quick-lab";
+    if (el.tagName === "IMG" && cls.contains("ph")) return "chat-photo";
+  }
+  if (el.tagName === "A") return "external-link";
+  var label = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  return el.tagName + ":" + label.toLowerCase();
+}
+var SHORT_TIPS = {
+  "lang:en": ["Whole page switches to English. Chats stay as they are.",
+              "Poora page English me ho jayega. Chats waisi hi rahengi."],
+  "lang:hi": ["Whole page switches to Hinglish. Chats stay as they are.",
+              "Poora page Hinglish me ho jayega. Chats waisi hi rahengi."],
+  "id:pickFiles": ["Choose the Instagram ZIP (JSON/HTML also work). It opens only in this browser, never uploaded. Several ZIP parts? Select all together.",
+                   "Instagram wali ZIP chuno (JSON/HTML bhi chalega). File sirf browser me khulti hai, upload nahi hoti. Kai ZIP parts hon to saare ek saath select karo."],
+  "id:pickFolder": ["Already unzipped the export? Choose that folder.",
+                    "ZIP khol rakhi hai? Wo folder chuno."],
+  "id:drop": ["Drag your Instagram ZIP here, or use the buttons. Nothing is uploaded.",
+              "Instagram ZIP yahan drag karo, ya buttons use karo. Kuch upload nahi hota."],
+  "id:secBtn": ["Set an optional PIN lock (AES-256 encryption) and auto-lock time.",
+                "Optional PIN lock (AES-256 encryption) aur auto-lock time set karo."],
+  "lock": ["Hides chats instantly; Unlock brings them back. Without a PIN anyone can unlock — set one in PIN / Privacy.",
+           "Chats turant chhup jayengi; Unlock se wapas. Bina PIN koi bhi khol sakta hai — PIN / Privacy se PIN set kar do."],
+  "lock-pin": ["Locks and clears chats from memory; only your PIN opens it. Nothing is deleted.",
+               "Lock hokar chats memory se saaf; sirf tumhara PIN kholega. Kuch delete nahi hoga."],
+  "id:resetBtn": ["Clears all loaded data from memory instantly, without asking again. Your ZIP and Instagram stay untouched.",
+                  "Saara khula data turant memory se saaf, dobara poochhe bina. ZIP aur Instagram ko kuch nahi hoga."],
+  "id:unlockBtn": ["Chats come back exactly where you left them.",
+                   "Chats wapas aa jayengi, bilkul wahi jahan chhodi thi."],
+  "id:pinUnlockInput": ["Type your PIN. Only the exact PIN opens the encrypted data.",
+                        "Apna PIN daalo. Sirf bilkul sahi PIN se encrypt data khulega."],
+  "id:forgotPinBtn": ["No recovery: wipes the locked data so you can add the file again. ZIP stays safe.",
+                      "Recovery nahi hai: lock wala data saaf hoga, file dobara daal sakte ho. ZIP safe rahegi."],
+  "id:secSaveBtn": ["Encrypts data with this PIN on this device. Do not forget it — no recovery.",
+                    "Data is PIN se isi device par encrypt hoga. PIN bhoolna mat — recovery nahi hai."],
+  "id:secRemoveBtn": ["Removes the PIN lock; Lock will then only hide the screen.",
+                      "PIN lock hat jayega; phir Lock sirf screen chhupayega."],
+  "id:globalSearch": ["Type anything — related text messages from all chats appear. Tap one to open it in its chat.",
+                      "Kuch bhi type karo — saari chats ke related text messages aa jayenge. Tap karte hi wahi chat me khulega."],
+  "id:searchClear": ["Clears the search and brings the normal view back.",
+                     "Search saaf hokar normal view wapas aa jayega."],
+  "id:prevMonth": ["One month back — everything switches to that month.",
+                   "Ek month peeche — sab kuch usi month ka ho jayega."],
+  "id:nextMonth": ["One month forward — everything switches to that month.",
+                   "Ek month aage — sab kuch usi month ka ho jayega."],
+  "id:monthSel": ["Pick a month; the whole page shows only that month.",
+                  "Month chuno; poora page sirf usi month ka dikhayega."],
+  "id:yearSel": ["Pick a year; only that year's chats, media and likes show.",
+                 "Saal chuno; sirf usi saal ki chats, media aur likes dikhengi."],
+  "id:allTimeBtn": ["Removes the month/year limit — everything, all together.",
+                    "Month/year limit hat jayegi — sab kuch ek saath dikhega."],
+  "quick:all": ["Everything shows, including liked/emoji-only messages.",
+                "Sab kuch dikhega, liked/sirf-emoji wale msgs bhi."],
+  "quick:text": ["Default: only real text messages. Liked, emoji-only and reel shares stay hidden.",
+                 "Default: sirf real text messages. Liked, sirf-emoji aur reel-share chhupe rahenge."],
+  "quick:image": ["Only photos. Tap one to see it big.", "Sirf photos. Tap karte hi badi dikhegi."],
+  "quick:video": ["Only videos. Tap one to play it big.", "Sirf videos. Tap karte hi badi chalegi."],
+  "quick:reel": ["Only reels, including reels shared in chats.",
+                 "Sirf reels, chats me share ki gayi reels bhi."],
+  "quick:voice": ["Only voice notes. Press play to listen.",
+                  "Sirf voice notes. Play dabakar sun sakte ho."],
+  "tab:chats": ["Chats person by person. Tap a name to open; only real text shows by default.",
+                "Chats insaan ke hisaab se. Naam tap karte hi khulegi; default sirf real text dikhega."],
+  "tab:overview": ["Summary: totals, activity by year, most-chatted people.",
+                   "Summary: kul numbers, saal ki activity, sabse zyada chat wale log."],
+  "tab:timeline": ["Everything in date order, like a diary. CSV download too.",
+                   "Sab kuch date order me, diary jaisa. CSV download bhi hai."],
+  "tab:likes": ["Liked posts, your comments and saved posts, with dates.",
+                "Liked posts, tumhare comments aur saved posts, date ke saath."],
+  "tab:people": ["Followers and following, with dates.",
+                 "Followers aur following, date ke saath."],
+  "tab:media": ["All photos, videos, reels and voice in one gallery.",
+                "Saari photos, videos, reels aur voice ek gallery me."],
+  "tab:files": ["Every file in your export. Tap one to peek inside.",
+                "Export ki har file. Tap karke andar jhaank sakte ho."],
+  "open-chat": ["Opens this chat. Badge = messages matching the current filter.",
+                "Ye chat khulegi. Badge = current filter me kitne messages hain."],
+  "open-thread": ["Opens the chat with only real text messages.",
+                  "Chat sirf real text messages ke saath khulegi."],
+  "open-msg": ["Opens this exact message inside its chat, highlighted.",
+               "Yehi message uski chat me highlight hokar khulega."],
+  "id:backToList": ["Back to the people list.", "Logon ki list par wapas."],
+  "id:earlierBtn": ["Loads older messages above.", "Purane messages upar load honge."],
+  "id:laterBtn": ["Loads newer messages below.", "Naye messages neeche load honge."],
+  "id:allEarlierBtn": ["Shows every message of this chat at once.",
+                       "Is chat ke saare messages ek saath dikhenge."],
+  "id:csvBtn": ["Downloads this timeline as CSV (Excel/Sheets). Made on your device.",
+                "Ye timeline CSV me download hogi (Excel/Sheets). File device par banti hai."],
+  "media-open": ["Tap to see it big.", "Tap karte hi bada khulega."],
+  "file-open": ["Peek inside this export file, exactly as Instagram gave it.",
+                "Is export file ke andar jhaanko, bilkul jaisi Instagram ne di."],
+  "external-link": ["Opens on Instagram in this same tab. Back button returns here.",
+                    "Instagram isi tab me khulega. Back button se wapas aa jaoge."],
+  "share": ["Shared reel/post. Its Instagram link opens in this same tab.",
+            "Share ki gayi reel/post. Instagram link isi tab me khulega."],
+  "chat-photo": ["Tap to see this photo big.", "Tap karte hi photo badi dikhegi."]
+};
+function shortTipText(data, key){
+  var short = SHORT_TIPS[key];
+  if (short) return L(short[0], short[1]);
+  /* baaki features: pehli line ka pehla sentence hi, chhota karke */
+  var tmp = document.createElement("div");
+  tmp.innerHTML = data.body || "";
+  var first = tmp.querySelector("li") || tmp.querySelector("p") || tmp;
+  var text = (first.textContent || "").trim().replace(/\s+/g, " ");
+  var cut = text.search(/[.!?]\s/);
+  if (cut > 24) text = text.slice(0, cut + 1);
+  if (text.length > 150) text = text.slice(0, 147).replace(/\s+\S*$/, "") + "…";
+  return text;
+}
 function hideHoverTip(){
   tipPending = null;
   clearTimeout(tipShowTimer);
   clearTimeout(tipHideTimer);
+  clearTimeout(tipAutoHideTimer);
   if (tipTarget && tipTarget.getAttribute("aria-describedby") === "hoverTip")
     tipTarget.removeAttribute("aria-describedby");
   tipTarget = null;
   var tip = $("hoverTip");
   if (tip){ tip.classList.remove("on"); tip.setAttribute("aria-hidden", "true"); }
 }
-function showHoverTip(el){
+function showHoverTip(el, force){
   var tip = $("hoverTip");
   if (!tip || !el || !el.isConnected) return;
+  var key = tipKey(el);
+  if (!force && seenTips[key]) return; /* is feature ki hint session me dikh chuki */
   var data = tipFor(el);
   if (!data) return;
+  seenTips[key] = 1;
   tipTarget = el;
-  tip.className = "hovertip" + (data.wide ? " wide" : "");
+  tip.className = "hovertip";
   tip.innerHTML =
     '<div class="tip-head">' + tipIcon(data.icon) + "<b>" + data.title + "</b></div>" +
-    '<div class="tip-body">' + data.body + "</div>" +
-    (data.note ? '<div class="tip-note">' + data.note + "</div>" : "");
+    '<div class="tip-body"><p>' + esc(shortTipText(data, key)) + "</p></div>";
   var r = el.getBoundingClientRect();
   tip.style.visibility = "hidden";
   tip.classList.add("on");
@@ -3870,9 +4243,12 @@ function showHoverTip(el){
   tip.style.visibility = "";
   tip.setAttribute("aria-hidden", "false");
   if (el.setAttribute) el.setAttribute("aria-describedby", "hoverTip");
+  clearTimeout(tipAutoHideTimer);
+  tipAutoHideTimer = setTimeout(hideHoverTip, 5000); /* khud band, pareshan nahi karegi */
 }
 function scheduleTip(el, delay){
   clearTimeout(tipHideTimer);
+  if (seenTips[tipKey(el)] && el !== tipTarget){ scheduleHideTip(); return; } /* ek baar dikh gayi, bas */
   if (el === tipTarget && $("hoverTip").classList.contains("on")) return;
   if (el === tipPending) return;
   tipPending = el;
@@ -3886,7 +4262,8 @@ function scheduleHideTip(){
   tipHideTimer = setTimeout(hideHoverTip, 160);
 }
 function refreshHoverTip(){
-  if (tipTarget && $("hoverTip").classList.contains("on")) showHoverTip(tipTarget);
+  /* language badli ho to khuli hint nayi language me — ye dobara dikhana nahi hai */
+  if (tipTarget && $("hoverTip").classList.contains("on")) showHoverTip(tipTarget, true);
 }
 function wireHoverTips(){
   document.addEventListener("pointerover", function(e){
@@ -3896,7 +4273,7 @@ function wireHoverTips(){
     var el = e.target.closest ? e.target.closest(TIP_SELECTOR) : null;
     if (!el){ scheduleHideTip(); return; }
     if (el.closest("#lockscreen") && !SEC.pinSet && el.id !== "unlockBtn") return;
-    scheduleTip(el, 260);
+    scheduleTip(el, 650); /* mouse guzarne par nahi, rukne par hi */
   });
   document.addEventListener("pointerout", function(e){
     if (!tipTarget) return;
@@ -3909,7 +4286,7 @@ function wireHoverTips(){
     if (!el) return;
     var kb = false;
     try { kb = el.matches(":focus-visible"); } catch(err){}
-    if (kb) scheduleTip(el, 80);
+    if (kb) scheduleTip(el, 250);
   });
   document.addEventListener("focusout", function(){ scheduleHideTip(); });
   document.addEventListener("click", function(){ hideHoverTip(); }, true);
@@ -3983,7 +4360,7 @@ document.addEventListener("DOMContentLoaded", function(){
   $("prevMonth").addEventListener("click", function(){ stepMonth(-1); });
   $("nextMonth").addEventListener("click", function(){ stepMonth(1); });
   $("allTimeBtn").addEventListener("click", function(){ setPeriod("all", "all"); });
-  /* hover detail popup: har button/feature par mouse le jao, detail dikhegi */
+  /* hover hint: chhoti si, har feature par session me sirf ek baar */
   wireHoverTips();
   /* PIN lock / privacy */
   $("secBtn").addEventListener("click", openSecDialog);
