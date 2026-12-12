@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Insta Memories — Purani Instagram Chats Viewer</title>
+<meta name="referrer" content="no-referrer" />
+<!-- Security: data kahin bahar nahi ja sakta. connect-src 'none' = koi fetch/XHR/beacon nahi;
+     img/media sirf blob: (tumhari apni file) — bahari tracking/exfiltration blocked. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  :root{
+    --bg:#eceaf3; --panel:rgba(255,255,255,.84); --panel2:#eeeef2; --ink:#17121d; --muted:#6d6878;
+    --line:#e2e0e8; --accent:#d62976; --accent2:#962fbf; --accent3:#fa7e1e;
+    --grad:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+    --bubble-me:linear-gradient(135deg,#d62976,#962fbf);
+    --bubble-them:#eeeef2; --chip:#f0eef4; --good:#12805c; --shadow:0 10px 30px rgba(23,18,29,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0a10; --panel:rgba(26,20,38,.78); --panel2:#211b2b; --ink:#f4f1f8; --muted:#a79fb3;
+      --line:#2b2438; --bubble-them:#262033; --chip:#241d31; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(214,41,118,.20), transparent 60%),
+      radial-gradient(820px 520px at 92% 4%, rgba(79,91,213,.18), transparent 60%),
+      radial-gradient(760px 620px at 55% 108%, rgba(250,126,30,.14), transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input{font:inherit;color:inherit}
+  button,select,input[type="search"],input[type="text"]{min-height:40px}
+  button{cursor:pointer}
+  a{color:var(--accent);text-decoration:none;font-weight:700}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:18px 14px 48px}
+
+  /* ---------- hero / upload ---------- */
+  .hero{padding:26px 4px 8px;text-align:left}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:16px;line-height:1.55;margin:0;max-width:640px}
+  .drop{
+    margin-top:22px;border:2px dashed var(--line);border-radius:20px;background:var(--panel);
+    padding:34px 20px;text-align:center;transition:border-color .15s,background .15s;box-shadow:var(--shadow);
+  }
+  .drop.over{border-color:var(--accent);background:var(--chip)}
+  .drop .ring{
+    width:74px;height:74px;margin:0 auto 14px;border-radius:50%;padding:3px;background:var(--grad);
+  }
+  .drop .ring div{width:100%;height:100%;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center}
+  .drop h2{margin:0 0 6px;font-size:20px}
+  .drop p{margin:0 auto 18px;color:var(--muted);max-width:520px;line-height:1.5;font-size:14.5px}
+  .btnrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 20px;
+    font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  }
+  .btn.primary{background:var(--grad);color:#fff;border:none}
+  .btn:active{transform:scale(.98)}
+  .privacy{margin-top:14px;font-size:13px;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .step b{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:7px}
+  .step .n{width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .step p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+  .step code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:13px}
+  .progress{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:none}
+  .progress.on{display:block}
+  .bar{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .2s}
+  .err{background:#fdecec;color:#8c1d1d;border:1px solid #f5c2c2;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14.5px;line-height:1.5;display:none}
+  @media (prefers-color-scheme: dark){.err{background:#3a171d;color:#ffb4b4;border-color:#5c2430}}
+  .err.on{display:block}
+
+  /* ---------- app ---------- */
+  #app{display:none}
+  #app.on{display:block}
+  .profilebar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 2px 14px}
+  .avatar{border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .profilebar .avatar{width:54px;height:54px;font-size:21px}
+  .profilebar h2{margin:0;font-size:21px}
+  .profilebar .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .profilebar .spacer{flex:1}
+  .periodbar{
+    position:sticky;top:0;z-index:30;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:10px 12px;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .periodbar .lab{font-weight:800;font-size:14px;margin-right:2px}
+  .periodbar select{
+    border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14.5px;
+  }
+  .navbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .periodinfo{font-size:13.5px;color:var(--muted);font-weight:600}
+  .periodinfo b{color:var(--ink)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;min-height:42px}
+  .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .tab .cnt{opacity:.65;font-weight:700;margin-left:5px;font-size:12.5px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+  .panel h3{margin:0 0 4px;font-size:17px}
+  .panel .hint{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.5}
+  .search{width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 14px;font-size:15px;margin-bottom:12px}
+  .empty{color:var(--muted);text-align:center;padding:34px 16px;line-height:1.6;font-size:15px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .chipbtn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;min-height:38px}
+  .chipbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .morebtn{display:block;margin:16px auto 4px}
+
+  /* overview */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .stat .v{font-size:27px;font-weight:800;letter-spacing:-.02em}
+  .stat .k{color:var(--muted);font-size:13px;font-weight:700;margin-top:2px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  .yearbars{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+  .yearbar{display:grid;grid-template-columns:52px 1fr 74px;align-items:center;gap:10px;background:none;border:none;padding:4px 2px;text-align:left;width:100%;min-height:38px}
+  .yearbar .y{font-weight:800}
+  .yearbar .track{height:14px;background:var(--panel2);border-radius:99px;overflow:hidden}
+  .yearbar .fill{height:100%;background:var(--grad);border-radius:99px;min-width:3px}
+  .yearbar .c{color:var(--muted);font-size:13px;font-weight:700;text-align:right}
+  .rank{display:flex;flex-direction:column}
+  .rankrow{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid var(--line);width:100%;background:none;border-top:none;border-left:none;border-right:none;text-align:left;min-height:48px}
+  .rankrow:last-child{border-bottom:none}
+  .rankrow .avatar{width:38px;height:38px;font-size:15px}
+  .rankrow .nm{font-weight:800;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rankrow .mt{color:var(--muted);font-size:12.5px}
+  .rankrow .grow{flex:1;min-width:0}
+  .rankrow .num{font-weight:800;color:var(--accent)}
+
+  /* chats */
+  .chatgrid{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
+  @media (max-width:820px){.chatgrid{grid-template-columns:1fr}}
+  .peoplehead{font-size:14px;font-weight:800;margin:2px 0 10px}
+  .peoplehead span{color:var(--muted);font-weight:600}
+  .person{
+    display:flex;gap:11px;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:11px 12px;margin-bottom:9px;align-items:center;min-height:62px;
+  }
+  .person.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .person .avatar{width:44px;height:44px;font-size:17px}
+  .person .grow{flex:1;min-width:0}
+  .person .nm{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .person .pv{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+  .person .meta{text-align:right;flex:none}
+  .person .dt{color:var(--muted);font-size:12px;font-weight:700}
+  .person .badge{display:inline-block;margin-top:4px;background:var(--chip);color:var(--accent);font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
+  .threadpanel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .threadhead{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .threadhead .avatar{width:42px;height:42px;font-size:16px}
+  .threadhead h3{margin:0;font-size:16.5px}
+  .threadhead .sub{color:var(--muted);font-size:12.5px}
+  .backbtn{display:none}
+  @media (max-width:820px){
+    .chatgrid.thread-open .chatlist{display:none}
+    .chatgrid:not(.thread-open) .threadpanel{display:none}
+    .backbtn{display:inline-flex}
+  }
+  .msgs{padding:16px 14px 20px;display:flex;flex-direction:column;gap:3px;max-height:72vh;overflow-y:auto}
+  .daysep{align-self:center;background:var(--chip);color:var(--muted);font-size:12px;font-weight:800;border-radius:99px;padding:4px 13px;margin:14px 0 8px}
+  .msg{max-width:78%;display:flex;flex-direction:column}
+  .msg.me{align-self:flex-end;align-items:flex-end}
+  .msg.them{align-self:flex-start;align-items:flex-start}
+  .msg .sender{font-size:12px;font-weight:800;color:var(--muted);margin:8px 4px 3px}
+  .bubble{padding:9px 13px;border-radius:19px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+  .msg.me .bubble{background:var(--bubble-me);color:#fff;border-bottom-right-radius:6px}
+  .msg.them .bubble{background:var(--bubble-them);border-bottom-left-radius:6px}
+  .bubble a{color:inherit;text-decoration:underline}
+  .msg .time{font-size:11px;color:var(--muted);margin:3px 5px 6px;font-weight:600}
+  .msg img.ph,.msg video.ph{max-width:min(280px,68vw);border-radius:16px;display:block;margin:2px 0;cursor:zoom-in;background:var(--panel2)}
+  .msg audio{max-width:260px;margin:2px 0}
+  .sharechip{
+    display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--line);
+    border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:800;margin:2px 0;
+  }
+  .sharechip .play{width:22px;height:22px;border-radius:50%;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex:none}
+  .sharechip a{font-size:12.5px}
+  .react{font-size:13px;margin:1px 5px;color:var(--muted);font-weight:700}
+  .sysmsg{align-self:center;color:var(--muted);font-size:12.5px;font-weight:700;text-align:center;margin:8px 10px;line-height:1.5}
+
+  /* timeline / lists */
+  .tl-day{font-weight:800;font-size:14px;margin:18px 0 8px}
+  .tl-day:first-child{margin-top:2px}
+  .ev{display:flex;gap:11px;padding:10px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+  .ev:last-child{border-bottom:none}
+  .ev .ic{width:34px;height:34px;border-radius:11px;background:var(--chip);display:flex;align-items:center;justify-content:center;flex:none}
+  .ev .grow{flex:1;min-width:0}
+  .ev .t{font-weight:700;font-size:14.5px;line-height:1.45;word-break:break-word}
+  .ev .d{color:var(--muted);font-size:13px;line-height:1.5;word-break:break-word}
+  .ev .when{color:var(--muted);font-size:12px;font-weight:700;flex:none;text-align:right}
+  .typechip{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--chip);border-radius:6px;padding:2px 7px;margin-right:7px;vertical-align:1px}
+  .mediagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .mediacell{border-radius:14px;overflow:hidden;background:var(--panel2);aspect-ratio:1;position:relative;border:none;padding:0;width:100%}
+  .mediacell img,.mediacell video{width:100%;height:100%;object-fit:cover;display:block}
+  .mediacell .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:11.5px;font-weight:700;padding:16px 9px 7px;text-align:left}
+  .filerow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:11px 2px;min-height:48px}
+  .filerow .grow{flex:1;min-width:0}
+  .filerow .fp{font-weight:700;font-size:13.5px;word-break:break-all;line-height:1.4}
+  .filerow .fm{color:var(--muted);font-size:12.5px}
+  pre.raw{background:var(--panel2);border-radius:12px;padding:14px;overflow:auto;max-height:60vh;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .lightbox{position:fixed;inset:0;background:rgba(8,6,12,.92);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+  .lightbox.on{display:flex}
+  .lightbox img,.lightbox video{max-width:96vw;max-height:88vh;border-radius:14px}
+  .lightbox .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:#111;font-size:19px;font-weight:800}
+  .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;line-height:1.6}
+  /* ---- 3D depth layer ---- */
+  body::before,body::after{content:"";position:fixed;inset:-12%;pointer-events:none;z-index:0}
+  body::before{
+    background:
+      radial-gradient(340px 340px at 18% 22%, rgba(214,41,118,.20), transparent 65%),
+      radial-gradient(300px 300px at 84% 30%, rgba(150,47,191,.18), transparent 65%),
+      radial-gradient(260px 260px at 70% 86%, rgba(250,126,30,.16), transparent 65%);
+    transform:translate3d(calc(var(--mx,0)*22px),calc(var(--my,0)*22px),0);
+  }
+  body::after{
+    background-image:radial-gradient(rgba(140,120,180,.16) 1px,transparent 1.4px);
+    background-size:26px 26px;
+    transform:translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-12px),0);
+  }
+  .wrap{position:relative;z-index:1;perspective:1200px}
+  .drop,.panel,.stat,.step,.periodbar{
+    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
+    box-shadow:0 18px 42px rgba(23,18,29,.13),0 3px 10px rgba(23,18,29,.07),inset 0 1px 0 rgba(255,255,255,.45);
+  }
+  .person,.threadpanel,.tab,.chipbtn{box-shadow:0 8px 22px rgba(23,18,29,.09),inset 0 1px 0 rgba(255,255,255,.35)}
+  [data-tilt]{transform-style:preserve-3d;will-change:transform;transition:transform .28s cubic-bezier(.2,.8,.25,1),box-shadow .28s}
+  [data-tilt]:hover{box-shadow:0 30px 58px rgba(23,18,29,.20),0 6px 16px rgba(23,18,29,.10),inset 0 1px 0 rgba(255,255,255,.5)}
+  .hero h1{text-shadow:0 2px 0 rgba(255,255,255,.35),0 14px 34px rgba(150,47,191,.25)}
+  .drop .ring{animation:floaty 4.5s ease-in-out infinite;box-shadow:0 16px 32px rgba(214,41,118,.35)}
+  .drop .ring div{transform:translateZ(28px)}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+  .btn{box-shadow:0 8px 20px rgba(23,18,29,.14),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .16s,box-shadow .16s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(23,18,29,.18)}
+  .btn.primary{box-shadow:0 12px 28px rgba(214,41,118,.38),inset 0 1px 0 rgba(255,255,255,.45)}
+  .person{transition:transform .18s,box-shadow .18s}
+  .person:hover{transform:translateY(-2px) scale(1.008)}
+  .bubble{box-shadow:0 6px 16px rgba(23,18,29,.12)}
+  .avatar{box-shadow:0 6px 16px rgba(23,18,29,.22)}
+  .mediacell{transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(23,18,29,.16)}
+  .mediacell:hover{transform:translateY(-3px) scale(1.02)}
+  .lockscreen{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;
+    background:rgba(10,7,16,.55);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2)}
+  .lockscreen.on{display:flex}
+  .lockcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px 26px;text-align:center;max-width:380px;
+    box-shadow:0 34px 70px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45);animation:floaty 5s ease-in-out infinite}
+  .lockcard h2{margin:10px 0 6px;font-size:24px}
+  .lockcard p{color:var(--muted);margin:0 0 18px;line-height:1.55;font-size:14.5px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ UPLOAD / EMPTY STATE ============ -->
+  <section id="landing">
+    <div class="hero">
+      <h1>Insta <span class="grad">Memories</span></h1>
+      <p>Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega.</p>
+    </div>
+
+    <div class="drop" id="drop" data-tilt>
+      <div class="ring"><div>
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+      </div></div>
+      <h2>Apni Instagram data file yahan daalo</h2>
+      <p>ZIP file seedha daal sakte ho — ya ZIP khol ke andar ke JSON / HTML files, ya poora folder. File yahin tumhare browser me khulti hai, kahin upload nahi hoti.</p>
+      <div class="btnrow">
+        <button class="btn primary" id="pickFiles" type="button">ZIP / JSON / HTML file chuno</button>
+        <button class="btn" id="pickFolder" type="button">Poora folder chuno</button>
+      </div>
+      <p class="privacy">Drag &amp; drop bhi chalega. Badi ZIP ko khulne me thoda time lag sakta hai.</p>
+      <input type="file" id="fileInput" accept=".zip,.json,.html,.htm" multiple hidden>
+      <input type="file" id="folderInput" webkitdirectory hidden>
+    </div>
+
+    <div class="progress" id="progress" role="status">
+      <b id="progressText">File padh raha hu…</b>
+      <div class="bar"><i id="progressBar"></i></div>
+    </div>
+    <div class="err" id="loadError" role="alert"></div>
+
+    <div class="steps">
+      <div class="step" data-tilt><b><span class="n">1</span>Instagram me data maango</b>
+        <p>Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → apna account chuno.</p></div>
+      <div class="step" data-tilt><b><span class="n">2</span>JSON + All time chuno</b>
+        <p>Format me <code>JSON</code> select karo (HTML bhi chalega, par JSON me chats sabse saaf dikhte hain) aur date range <code>All time</code> rakho, taaki purana sab aaye.</p></div>
+      <div class="step" data-tilt><b><span class="n">3</span>ZIP yahan daal do</b>
+        <p>Instagram kuch der me download link dega. ZIP download karke upar daal do — phir month/year switch karke kisi bhi time ki chats dekho.</p></div>
+    </div>
+    <p class="foot">Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai.</p>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <section id="app" aria-live="polite">
+    <div class="profilebar">
+      <div class="avatar" id="profileAvatar">?</div>
+      <div>
+        <h2 id="profileName">Instagram data</h2>
+        <div class="sub" id="profileSub"></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn" id="lockBtn" type="button">Lock karo</button>
+      <button class="btn" id="resetBtn" type="button">Data wipe karo</button>
+    </div>
+
+    <div class="periodbar" aria-label="Month and year switch">
+      <span class="lab">Month / Year:</span>
+      <button class="navbtn" id="prevMonth" type="button" aria-label="Pichhla month">‹</button>
+      <select id="monthSel" aria-label="Month chuno"></select>
+      <select id="yearSel" aria-label="Year chuno"></select>
+      <button class="navbtn" id="nextMonth" type="button" aria-label="Agla month">›</button>
+      <button class="chipbtn" id="allTimeBtn" type="button">All time</button>
+      <span class="periodinfo" id="periodInfo"></span>
+    </div>
+
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <main id="view"></main>
+    <p class="foot">Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf.</p>
+  </section>
+</div>
+
+<div class="lockscreen" id="lockscreen" role="dialog" aria-label="Insta Memories locked">
+  <div class="lockcard">
+    <div class="ring" style="width:64px;height:64px;margin:0 auto;border-radius:50%;padding:3px;background:var(--grad)">
+      <div style="width:100%;height:100%;border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+    </div>
+    <h2>Insta Memories locked</h2>
+    <p>Tumhari chats chhupa di gayi hain taaki paas khada koi na dekh sake.</p>
+    <button class="btn primary" id="unlockBtn" type="button">Unlock karo</button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Media preview">
+  <button class="x" id="lightboxClose" type="button" aria-label="Band karo">✕</button>
+  <div id="lightboxBody"></div>
+</div>
+
+<script>
+"use strict";
+/* ================================================================
+   Insta Memories — parses an Instagram "Download your
+   information" export (ZIP / JSON / HTML / folder) fully locally.
+   ================================================================ */
+var $ = function(id){ return document.getElementById(id); };
+var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MONTHS_S = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function dict(){ return Object.create(null); } /* untrusted keys (__proto__ waghera) se prototype pollution rokne ke liye */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+/* Instagram JSON mangles UTF-8 (emoji/Hindi) into latin-1/cp1252 mojibake. Fix it. */
+var CP1252 = {"€":0x80,"‚":0x82,"ƒ":0x83,"„":0x84,"…":0x85,"†":0x86,"‡":0x87,"ˆ":0x88,
+  "‰":0x89,"Š":0x8A,"‹":0x8B,"Œ":0x8C,"Ž":0x8E,"‘":0x91,"’":0x92,"“":0x93,"”":0x94,
+  "•":0x95,"–":0x96,"—":0x97,"˜":0x98,"™":0x99,"š":0x9A,"›":0x9B,"œ":0x9C,"ž":0x9E,"Ÿ":0x9F};
+function fix(s){
+  if (typeof s !== "string") return s;
+  if (!/[ÃâðÂ]/.test(s)) return s;
+  var bytes = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++){
+    var code = s.charCodeAt(i);
+    if (code < 256) bytes[i] = code;
+    else if (CP1252[s[i]] != null) bytes[i] = CP1252[s[i]];
+    else return s; /* asli unicode text hai, chhedo mat */
+  }
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
+  catch(e){ return s; }
+}
+function fmtNum(n){ return Number(n||0).toLocaleString("en-IN"); }
+function fmtDate(ts){
+  var d = new Date(ts);
+  return d.getDate() + " " + MONTHS_S[d.getMonth()] + " " + d.getFullYear();
+}
+function fmtTime(ts){
+  var d = new Date(ts), h = d.getHours(), m = d.getMinutes();
+  var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+}
+function fmtDateTime(ts){ return fmtDate(ts) + ", " + fmtTime(ts); }
+function safeHref(h){
+  if (!h || typeof h !== "string") return null;
+  try {
+    var u = new URL(h.trim());
+    return (u.protocol === "https:" || u.protocol === "http:") ? u.href : null;
+  } catch(e){ return null; }
+}
+function normTs(v){
+  if (v == null) return null;
+  if (typeof v === "string"){
+    if (/^\d+$/.test(v.trim())) v = Number(v);
+    else { var p = Date.parse(v); return isNaN(p) ? null : p; }
+  }
+  if (typeof v !== "number" || !isFinite(v) || v <= 0) return null;
+  if (v < 1e11) return v * 1000;      /* seconds */
+  return v;                            /* milliseconds */
+}
+function hueOf(name){
+  var h = 0, s = String(name || "?");
+  for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360;
+  return h;
+}
+function avatarHtml(name, cls){
+  var n = String(name || "?").trim();
+  /* Profile pic from the export when we found one; initials avatar otherwise. */
+  if (typeof S !== "undefined" && S && S.avatarMap){
+    var pic = S.avatarMap[n.toLowerCase()];
+    if (pic) return '<div class="avatar ' + (cls||"") + '"><img data-media="' + esc(pic) + '" alt="' + esc(n) + ' ki profile photo"></div>';
+  }
+  var initial = esc((n[0] || "?").toUpperCase());
+  return '<div class="avatar ' + (cls||"") + '" style="background:linear-gradient(135deg,hsl(' + hueOf(n) + ',72%,52%),hsl(' + ((hueOf(n)+55)%360) + ',78%,46%))" aria-hidden="true">' + initial + "</div>";
+}
+function slugify(s){ return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+function buildAvatarMap(){
+  S.avatarMap = dict();
+  var imgPaths = Object.keys(S.mediaIndex).filter(function(p){
+    var e = extOf(p);
+    return e === "jpg" || e === "jpeg" || e === "png" || e === "webp";
+  });
+  /* apni profile photo: media/profile/... jaisi jagah */
+  var own = imgPaths.filter(function(p){ return /profile/.test(p); })[0];
+  if (own){
+    if (S.ownerName) S.avatarMap[S.ownerName.toLowerCase()] = S.mediaIndex[own].path;
+    if (S.profile.name) S.avatarMap[S.profile.name.toLowerCase()] = S.mediaIndex[own].path;
+    if (S.profile.username) S.avatarMap[S.profile.username.toLowerCase()] = S.mediaIndex[own].path;
+  }
+  /* dusre log: sirf tab jab file ke path me unka naam/username + profile/avatar/dp ho.
+     (Chat photos ko profile pic nahi banate — galat photo lag sakti hai.) */
+  var names = dict();
+  S.threads.forEach(function(t){ t.participants.forEach(function(n){ names[n] = 1; }); });
+  S.followers.forEach(function(f){ names[f.name] = 1; });
+  S.following.forEach(function(f){ names[f.name] = 1; });
+  Object.keys(names).forEach(function(name){
+    var slug = slugify(name);
+    if (slug.length < 3 || S.avatarMap[name.toLowerCase()]) return;
+    for (var i = 0; i < imgPaths.length; i++){
+      var p = imgPaths[i];
+      if (!/(profile|avatar|dp)/.test(p)) continue;
+      if (slugify(p).indexOf(slug) !== -1){
+        S.avatarMap[name.toLowerCase()] = S.mediaIndex[p].path;
+        break;
+      }
+    }
+  });
+}
+function extOf(path){
+  var m = /\.([a-z0-9]+)$/i.exec(path || "");
+  return m ? m[1].toLowerCase() : "";
+}
+var MIME = {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",gif:"image/gif",webp:"image/webp",
+  mp4:"video/mp4",mov:"video/quicktime",webm:"video/webm",mp3:"audio/mpeg",m4a:"audio/mp4",
+  ogg:"audio/ogg",wav:"audio/wav",aac:"audio/aac"};
+function isMediaExt(e){ return !!MIME[e]; }
+function isVideoExt(e){ return e==="mp4"||e==="mov"||e==="webm"; }
+function isAudioExt(e){ return e==="mp3"||e==="m4a"||e==="ogg"||e==="wav"||e==="aac"; }
+
+/* ---------------- state ---------------- */
+var S = null;
+function freshState(){
+  return {
+    files: [],            /* {path,size,kind,text,parsed,error} */
+    threads: [],          /* {id,title,participants,messages:[...]} */
+    likes: [], comments: [], saved: [],
+    followers: [], following: [],
+    events: [],           /* {ts,type,title,detail,href,person} */
+    profile: { name:"", username:"" },
+    ownerName: "",
+    mediaIndex: dict(),       /* normalized path -> entry {path,getBlob,url} */
+    mediaByBase: dict(),      /* basename -> [entries] */
+    mediaMeta: dict(),        /* normalized uri -> {ts,caption,kind} */
+    avatarMap: dict(),        /* person name (lowercase) -> profile pic path in export */
+    period: { year:"all", month:"all" },
+    tab: "chats",
+    selectedThread: null,
+    chatSearch: "", threadLimit: 400,
+    tlSearch: "", tlType: "all", tlLimit: 300,
+    likeFilter: "likes", likeSearch: "", likeLimit: 300,
+    peopleSearch: "",
+    mediaFilter: "all", mediaLimit: 120,
+    fileSearch: "", openFile: null
+  };
+}
+function inPeriod(ts){
+  if (!ts) return S.period.year === "all" && S.period.month === "all";
+  var d = new Date(ts);
+  if (S.period.year !== "all" && d.getFullYear() !== S.period.year) return false;
+  if (S.period.month !== "all" && d.getMonth() !== S.period.month) return false;
+  return true;
+}
+function periodLabel(){
+  if (S.period.year === "all" && S.period.month === "all") return "All time";
+  if (S.period.month !== "all" && S.period.year !== "all") return MONTHS[S.period.month] + " " + S.period.year;
+  if (S.period.year !== "all") return String(S.period.year);
+  return MONTHS[S.period.month] + " (har saal)";
+}
+/* ---------------- file intake ---------------- */
+function setProgress(pct, text){
+  $("progress").classList.add("on");
+  $("progressBar").style.width = Math.max(2, Math.min(100, pct)) + "%";
+  if (text) $("progressText").textContent = text;
+}
+function showError(msg){
+  var e = $("loadError");
+  e.textContent = msg;
+  e.classList.add("on");
+}
+function normPath(p){
+  return String(p || "").replace(/\\/g, "/").replace(/^\.\//, "").replace(/^\//, "").toLowerCase();
+}
+function baseName(p){ var a = String(p).split("/"); return a[a.length - 1]; }
+
+function registerMedia(path, getBlob){
+  var np = normPath(path);
+  var entry = { path: path, getBlob: getBlob, url: null, loading: null };
+  S.mediaIndex[np] = entry;
+  var b = baseName(np);
+  (S.mediaByBase[b] = S.mediaByBase[b] || []).push(entry);
+  return entry;
+}
+function findMedia(uri){
+  if (!uri) return null;
+  var np = normPath(decodeURIComponentSafe(uri));
+  if (S.mediaIndex[np]) return S.mediaIndex[np];
+  /* uri may omit the export root folder, or include extra prefix */
+  var keys = Object.keys(S.mediaIndex);
+  for (var i = 0; i < keys.length; i++){
+    if (keys[i].endsWith("/" + np) || np.endsWith("/" + keys[i])) return S.mediaIndex[keys[i]];
+  }
+  var cand = S.mediaByBase[baseName(np)];
+  if (cand && cand.length === 1) return cand[0];
+  if (cand && cand.length > 1){
+    /* prefer the one sharing the most path tail */
+    var best = null, bestScore = -1;
+    cand.forEach(function(c){
+      var cp = normPath(c.path), score = 0;
+      var a = np.split("/"), b = cp.split("/");
+      while (score < a.length && score < b.length && a[a.length-1-score] === b[b.length-1-score]) score++;
+      if (score > bestScore){ bestScore = score; best = c; }
+    });
+    return best;
+  }
+  return null;
+}
+function decodeURIComponentSafe(s){ try { return decodeURIComponent(s); } catch(e){ return s; } }
+function mediaUrl(entry){
+  if (entry.url) return Promise.resolve(entry.url);
+  if (entry.loading) return entry.loading;
+  entry.loading = entry.getBlob().then(function(blob){
+    var type = MIME[extOf(entry.path)] || blob.type || "application/octet-stream";
+    entry.url = URL.createObjectURL(new Blob([blob], { type: type }));
+    return entry.url;
+  }).catch(function(){ return null; });
+  return entry.loading;
+}
+/* Fill in src for <img>/<video>/<audio data-media="uri"> inside root, lazily. */
+function hydrateMedia(root){
+  var els = root.querySelectorAll("[data-media]");
+  els.forEach(function(el){
+    if (el.dataset.done) return;
+    el.dataset.done = "1";
+    var entry = findMedia(el.getAttribute("data-media"));
+    if (!entry){
+      el.outerHTML = '<span class="sharechip">Media file export me nahi mili</span>';
+      return;
+    }
+    mediaUrl(entry).then(function(url){
+      if (!url || !el.isConnected) return;
+      el.src = url;
+    });
+  });
+}
+
+var MAX_ENTRIES = 100000;          /* ZIP bomb guard */
+var MAX_TEXT_FILE = 64 * 1024 * 1024;   /* ek JSON/HTML file max 64 MB */
+var MAX_TOTAL_TEXT = 384 * 1024 * 1024; /* saari text files milakar max 384 MB */
+async function collectEntries(fileList){
+  var entries = []; /* {path,size,kind,getText,getBlob} */
+  var files = Array.prototype.slice.call(fileList);
+  for (var i = 0; i < files.length; i++){
+    var f = files[i];
+    var rel = f.webkitRelativePath || f.name;
+    var ext = extOf(f.name);
+    if (ext === "zip"){
+      if (typeof JSZip === "undefined") throw new Error("ZIP kholne wali library load nahi hui — internet check karke page refresh karo, ya ZIP khol ke andar ke JSON files daal do.");
+      setProgress(5 + (i / files.length) * 20, "ZIP khol raha hu: " + f.name + " …");
+      var zip = await JSZip.loadAsync(f);
+      var names = Object.keys(zip.files);
+      if (names.length > MAX_ENTRIES)
+        throw new Error("ZIP me bahut zyada files hain (" + fmtNum(names.length) + ") — ye asli Instagram export nahi lagti, suraksha ke liye rok diya.");
+      names.forEach(function(name){
+        var zf = zip.files[name];
+        if (zf.dir) return;
+        entries.push({
+          path: name, size: (zf._data && zf._data.uncompressedSize) || 0,
+          getText: function(){ return zf.async("string"); },
+          getBlob: function(){ return zf.async("blob"); }
+        });
+      });
+    } else if (!isMediaExt(ext) && ["json","html","htm","txt"].indexOf(ext) === -1) {
+      continue; /* .exe/.svg/.js jaisi files kabhi nahi kholte */
+    } else {
+      (function(file, path){
+        entries.push({
+          path: path, size: file.size,
+          getText: function(){ return file.text(); },
+          getBlob: function(){ return Promise.resolve(file); }
+        });
+      })(f, rel);
+    }
+  }
+  return entries;
+}
+
+async function loadFiles(fileList){
+  if (!fileList || !fileList.length) return;
+  $("loadError").classList.remove("on");
+  S = freshState();
+  try {
+    setProgress(3, "File padh raha hu…");
+    var entries = await collectEntries(fileList);
+    if (!entries.length) throw new Error("Is file ke andar kuch nahi mila. Instagram ki Download your information wali ZIP daalo.");
+
+    /* register media first so message photos can resolve */
+    entries.forEach(function(e){
+      if (isMediaExt(extOf(e.path))) registerMedia(e.path, e.getBlob);
+    });
+
+    var textEntries = entries.filter(function(e){
+      var x = extOf(e.path);
+      return x === "json" || x === "html" || x === "htm" || x === "txt";
+    });
+    var otherCount = entries.length - textEntries.length -
+      entries.filter(function(e){ return isMediaExt(extOf(e.path)); }).length;
+
+    var totalText = 0;
+    for (var i = 0; i < textEntries.length; i++){
+      var e = textEntries[i];
+      if (i % 8 === 0){
+        setProgress(25 + (i / Math.max(1, textEntries.length)) * 65,
+          "Padh raha hu… " + (i + 1) + " / " + textEntries.length + " files");
+        await new Promise(function(r){ setTimeout(r, 0); });
+      }
+      var rec = { path: e.path, size: e.size, kind: extOf(e.path), text: null, parsed: null, error: null };
+      try {
+        if (e.size > MAX_TEXT_FILE) throw new Error("File bahut badi hai (" + fmtSize(e.size) + ") — suraksha limit 64 MB, skip kar di.");
+        totalText += e.size || 0;
+        if (totalText > MAX_TOTAL_TEXT) throw new Error("Saari text files milakar 384 MB se zyada ho gayi — suraksha ke liye aage ki files skip kar di.");
+        rec.text = await e.getText();
+        if (rec.text.length > MAX_TEXT_FILE) throw new Error("File bahut badi hai — suraksha limit 64 MB, skip kar di.");
+        if (rec.kind === "json"){
+          rec.parsed = JSON.parse(rec.text);
+          parseJsonFile(rec.path, rec.parsed);
+        } else if (rec.kind === "html" || rec.kind === "htm"){
+          parseHtmlFile(rec);
+        }
+      } catch (err){
+        rec.error = String(err && err.message || err);
+      }
+      S.files.push(rec);
+    }
+    /* media + other files also listed in Files tab */
+    entries.forEach(function(e){
+      var x = extOf(e.path);
+      if (x === "json" || x === "html" || x === "htm" || x === "txt") return;
+      S.files.push({ path: e.path, size: e.size, kind: x || "file", text: null, parsed: null, error: null, media: isMediaExt(x) });
+    });
+    S.files.sort(function(a, b){ return a.path < b.path ? -1 : 1; });
+
+    finishParse();
+    setProgress(100, "Ho gaya!");
+    if (!S.threads.length && !S.events.length && !S.likes.length && !S.followers.length){
+      throw new Error("File khul gayi par isme Instagram data jaisa kuch nahi mila (" + entries.length + " files dekhi). Sahi wali Download your information ZIP daalo — JSON format wali sabse best hai.");
+    }
+    showApp();
+  } catch (err){
+    $("progress").classList.remove("on");
+    showError(err && err.message ? err.message : "File nahi khul payi. Dobara try karo.");
+  }
+}
+
+/* ---------------- JSON parsing ---------------- */
+function listItems(json){
+  /* Normalise Instagram's many list shapes into [{title,href,value,ts,map}] */
+  var arrays = [];
+  if (Array.isArray(json)) arrays.push(json);
+  else if (json && typeof json === "object"){
+    Object.keys(json).forEach(function(k){
+      if (Array.isArray(json[k])) arrays.push(json[k]);
+    });
+  }
+  var out = [];
+  arrays.forEach(function(arr){
+    arr.forEach(function(item){
+      if (!item || typeof item !== "object") return;
+      if (Array.isArray(item.string_list_data)){
+        item.string_list_data.forEach(function(s){
+          out.push({ title: fix(item.title || ""), href: s.href || null,
+                     value: fix(s.value || ""), ts: normTs(s.timestamp), map: null });
+        });
+        if (!item.string_list_data.length && item.title)
+          out.push({ title: fix(item.title), href: null, value: "", ts: null, map: null });
+      } else if (item.string_map_data && typeof item.string_map_data === "object"){
+        var map = dict(), ts = null;
+        Object.keys(item.string_map_data).forEach(function(k){
+          var v = item.string_map_data[k] || {};
+          map[k] = { value: fix(v.value || ""), href: v.href || null, ts: normTs(v.timestamp) };
+          if (map[k].ts && !ts) ts = map[k].ts;
+        });
+        out.push({ title: fix(item.title || ""), href: null, value: "", ts: ts, map: map });
+      } else if (item.title || item.value || item.href){
+        out.push({ title: fix(item.title || ""), href: item.href || null,
+                   value: fix(item.value || ""), ts: normTs(item.timestamp), map: null });
+      }
+    });
+  });
+  return out;
+}
+function mapVal(item, keys){
+  if (!item.map) return "";
+  for (var i = 0; i < keys.length; i++){
+    var want = keys[i].toLowerCase();
+    for (var k in item.map){
+      if (k.toLowerCase() === want && item.map[k].value) return item.map[k].value;
+    }
+  }
+  return "";
+}
+
+var threadMap = dict();
+function parseThread(path, json){
+  var folder = path.replace(/\/[^\/]*$/, "");
+  var key = normPath(folder);
+  var t = threadMap[key];
+  if (!t){
+    t = { id: key, title: "", participants: [], messages: [], path: folder };
+    threadMap[key] = t;
+    S.threads.push(t);
+  }
+  if (json.title) t.title = fix(json.title);
+  if (Array.isArray(json.participants)){
+    json.participants.forEach(function(p){
+      var n = fix(p && p.name || "");
+      if (n && t.participants.indexOf(n) === -1) t.participants.push(n);
+    });
+  }
+  (json.messages || []).forEach(function(m){
+    if (!m || typeof m !== "object") return;
+    var msg = {
+      ts: normTs(m.timestamp_ms != null ? m.timestamp_ms : m.timestamp),
+      sender: fix(m.sender_name || ""),
+      text: fix(m.content || ""),
+      photos: [], videos: [], audio: [], share: null, reactions: [],
+      type: m.type || "Generic"
+    };
+    (m.photos || []).forEach(function(p){ if (p && p.uri) msg.photos.push(p.uri); });
+    (m.videos || []).forEach(function(v){ if (v && v.uri) msg.videos.push(v.uri); });
+    (m.audio_files || []).forEach(function(a){ if (a && a.uri) msg.audio.push(a.uri); });
+    if (m.gif && m.gif.uri) msg.photos.push(m.gif.uri);
+    if (m.sticker && m.sticker.uri) msg.photos.push(m.sticker.uri);
+    if (m.share && (m.share.link || m.share.share_text)){
+      msg.share = { link: m.share.link || null, text: fix(m.share.share_text || "") };
+    }
+    (m.reactions || []).forEach(function(r){
+      if (r && r.reaction) msg.reactions.push({ reaction: fix(r.reaction), actor: fix(r.actor || "") });
+    });
+    msg.photos.concat(msg.videos).concat(msg.audio).forEach(function(uri){
+      var np = normPath(uri);
+      if (!S.mediaMeta[np]) S.mediaMeta[np] = { ts: msg.ts, caption: "", kind: "chat" };
+    });
+    t.messages.push(msg);
+  });
+}
+
+function parseProfile(json){
+  var items = listItems(json);
+  items.forEach(function(it){
+    if (!it.map) return;
+    Object.keys(it.map).forEach(function(k){
+      var lk = k.toLowerCase(), v = it.map[k].value;
+      if (!v) return;
+      if (lk === "name" && !S.profile.name) S.profile.name = v;
+      if ((lk === "username" || lk === "user name") && !S.profile.username) S.profile.username = v;
+    });
+  });
+  /* some exports: {profile_user:[{string_map_data:{Name:{value},Username:{value}}}]} handled above */
+}
+
+function parseMediaJson(path, json){
+  /* posts/stories/profile-photo style: arrays of {media:[{uri,creation_timestamp,title}]} or flat media items */
+  var found = 0;
+  function visit(node, depth){
+    if (!node || typeof node !== "object" || depth > 6) return;
+    if (typeof node.uri === "string" && (node.creation_timestamp != null || node.title != null)){
+      var ts = normTs(node.creation_timestamp);
+      var np = normPath(node.uri);
+      S.mediaMeta[np] = { ts: ts, caption: fix(node.title || ""), kind: /stor/.test(path) ? "story" : "post" };
+      if (ts) S.events.push({ ts: ts, type: /stor/.test(path) ? "story" : "post",
+        title: /stor/.test(path) ? "Story lagayi" : "Post kiya",
+        detail: fix(node.title || ""), href: null, person: "" });
+      found++;
+    }
+    if (Array.isArray(node)) node.forEach(function(n){ visit(n, depth + 1); });
+    else Object.keys(node).forEach(function(k){ visit(node[k], depth + 1); });
+  }
+  visit(json, 0);
+  return found;
+}
+
+function genericEvents(path, json){
+  /* Catch-all: any timestamped object in an unclassified file becomes a timeline event. */
+  var label = baseName(path).replace(/\.(json|html?)$/i, "").replace(/[_-]+/g, " ");
+  var seen = dict(), count = 0;
+  function pickText(o){
+    var keys = ["title","name","value","content","username","query","text","caption","description","action","event"];
+    for (var i = 0; i < keys.length; i++){
+      if (typeof o[keys[i]] === "string" && o[keys[i]].trim()) return fix(o[keys[i]].trim());
+    }
+    if (o.string_map_data){
+      var parts = [];
+      Object.keys(o.string_map_data).forEach(function(k){
+        var v = o.string_map_data[k];
+        if (v && v.value) parts.push(k + ": " + fix(v.value));
+      });
+      if (parts.length) return parts.join(" · ");
+    }
+    if (Array.isArray(o.string_list_data) && o.string_list_data[0] && o.string_list_data[0].value)
+      return fix(o.string_list_data[0].value);
+    return "";
+  }
+  function visit(node, depth){
+    if (!node || typeof node !== "object" || depth > 7 || count > 20000) return;
+    if (!Array.isArray(node)){
+      var ts = normTs(node.timestamp_ms != null ? node.timestamp_ms
+        : node.timestamp != null ? node.timestamp
+        : node.creation_timestamp != null ? node.creation_timestamp
+        : node.time != null ? node.time : null);
+      if (!ts && Array.isArray(node.string_list_data) && node.string_list_data[0])
+        ts = normTs(node.string_list_data[0].timestamp);
+      if (ts){
+        var text = pickText(node);
+        var href = node.href || (Array.isArray(node.string_list_data) && node.string_list_data[0] ? node.string_list_data[0].href : null);
+        var key = ts + "|" + text;
+        if (!seen[key]){
+          seen[key] = 1; count++;
+          S.events.push({ ts: ts, type: "other", title: text || label, detail: label, href: href, person: "" });
+        }
+      }
+    }
+    if (Array.isArray(node)) node.forEach(function(n){ visit(n, depth + 1); });
+    else Object.keys(node).forEach(function(k){ visit(node[k], depth + 1); });
+  }
+  visit(json, 0);
+}
+
+function parseJsonFile(path, json){
+  var p = normPath(path);
+  var base = baseName(p);
+
+  if (json && Array.isArray(json.messages) && Array.isArray(json.participants)){
+    parseThread(path, json); return;
+  }
+  if (/personal_information|profile/.test(p) && !/photo/.test(p)){ parseProfile(json); }
+  /* folder ka naam hi "followers_and_following" hota hai — file ke naam se pehchano */
+  if (/^followers/.test(base)){
+    listItems(json).forEach(function(it){
+      var name = it.value || it.title;
+      if (name) S.followers.push({ name: name, href: it.href, ts: it.ts });
+    });
+    return;
+  }
+  if (/^following/.test(base)){
+    listItems(json).forEach(function(it){
+      var name = it.title || it.value;
+      if (name) S.following.push({ name: name, href: it.href, ts: it.ts });
+    });
+    return;
+  }
+  if (/liked|likes/.test(p) && !/stor/.test(p)){
+    listItems(json).forEach(function(it){
+      S.likes.push({ account: it.title || it.value || "", href: it.href, ts: it.ts });
+    });
+    return;
+  }
+  if (/comment/.test(p)){
+    listItems(json).forEach(function(it){
+      var text = mapVal(it, ["Comment"]) || it.value || it.title;
+      var owner = mapVal(it, ["Media Owner", "Owner"]);
+      if (text) S.comments.push({ text: text, owner: owner, href: it.href, ts: it.ts });
+    });
+    return;
+  }
+  if (/saved/.test(p)){
+    listItems(json).forEach(function(it){
+      S.saved.push({ account: it.title || it.value || "", href: it.href, ts: it.ts });
+    });
+    return;
+  }
+  if (/(posts|stories|profile_photo|reels|igtv)/.test(p)){
+    if (parseMediaJson(p, json)) return;
+  }
+  genericEvents(path, json);
+}
+
+/* ---------------- HTML parsing (best effort) ---------------- */
+function parseHtmlFile(rec){
+  var doc = new DOMParser().parseFromString(rec.text, "text/html");
+  var p = normPath(rec.path);
+  var bodyText = (doc.body ? doc.body.innerText : "") || "";
+  rec.extractedText = bodyText.replace(/\n{3,}/g, "\n\n").trim();
+
+  var dateRe = /(\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s*\d{4}(?:\s*(?:at|,)?\s*\d{1,2}:\d{2}\s*(?:AM|PM|am|pm)?)?|\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)/;
+
+  /* message thread HTML: blocks ending with a date line */
+  if (/message/.test(p)){
+    var folder = rec.path.replace(/\/[^\/]*$/, "");
+    var key = normPath(folder);
+    var msgs = [];
+    var blocks = doc.querySelectorAll("div, li, tr");
+    var seenBlock = new Set();
+    blocks.forEach(function(el){
+      var lines = (el.innerText || "").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+      if (lines.length < 2 || lines.length > 6) return;
+      var last = lines[lines.length - 1];
+      var m = dateRe.exec(last);
+      if (!m || last.length > 60) return;
+      var ts = Date.parse(m[1].replace(" at ", " "));
+      if (isNaN(ts)) return;
+      var content = lines.slice(1, -1).join("\n") || lines[0];
+      var sender = lines.length > 2 ? lines[0] : "";
+      var sig = ts + "|" + sender + "|" + content;
+      if (seenBlock.has(sig)) return;
+      seenBlock.add(sig);
+      msgs.push({ ts: ts, sender: fix(sender), text: fix(content),
+                  photos: [], videos: [], audio: [], share: null, reactions: [], type: "Generic" });
+    });
+    if (msgs.length){
+      var t = threadMap[key];
+      if (!t){
+        t = { id: key, title: fix(baseName(folder).replace(/[_-]+/g, " ")), participants: [], messages: [], path: folder };
+        threadMap[key] = t; S.threads.push(t);
+      }
+      msgs.forEach(function(m){
+        t.messages.push(m);
+        if (m.sender && t.participants.indexOf(m.sender) === -1) t.participants.push(m.sender);
+      });
+      return;
+    }
+  }
+
+  /* generic: links + nearby date, else dated lines */
+  var label = baseName(p).replace(/\.html?$/i, "").replace(/[_-]+/g, " ");
+  var seen = dict();
+  doc.querySelectorAll("a[href]").forEach(function(a){
+    var href = a.getAttribute("href");
+    var text = (a.textContent || "").trim();
+    var ctx = a.parentElement ? (a.parentElement.innerText || "") : "";
+    var m = dateRe.exec(ctx);
+    var ts = m ? Date.parse(m[1].replace(" at ", " ")) : null;
+    if (ts && !isNaN(ts) && (text || href)){
+      var key = ts + "|" + text + "|" + href;
+      if (seen[key]) return; seen[key] = 1;
+      S.events.push({ ts: ts, type: "other", title: fix(text) || label, detail: label, href: href, person: "" });
+    }
+  });
+}
+
+function finishParse(){
+  threadMap = dict();
+  /* dedupe + sort messages in each thread */
+  S.threads.forEach(function(t){
+    var seen = dict();
+    t.messages = t.messages.filter(function(m){
+      var k = m.ts + "|" + m.sender + "|" + m.text + "|" + m.photos.join(",") + "|" + (m.share ? m.share.link : "");
+      if (seen[k]) return false; seen[k] = 1; return true;
+    });
+    t.messages.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
+    if (!t.title) t.title = t.participants.join(", ") || "Chat";
+  });
+  S.threads = S.threads.filter(function(t){ return t.messages.length; });
+
+  /* owner = profile name, else participant present in most threads */
+  if (S.profile.name) S.ownerName = S.profile.name;
+  else {
+    var counts = dict();
+    S.threads.forEach(function(t){
+      t.participants.forEach(function(n){ counts[n] = (counts[n] || 0) + 1; });
+    });
+    var best = "", bestN = 0;
+    Object.keys(counts).forEach(function(n){ if (counts[n] > bestN){ bestN = counts[n]; best = n; } });
+    S.ownerName = best;
+  }
+  buildAvatarMap();
+  S.threads.forEach(function(t){
+    var others = t.participants.filter(function(n){ return n !== S.ownerName; });
+    t.displayName = others.length ? others.join(", ") : t.title;
+    if (t.participants.length > 2 && t.title) t.displayName = t.title;
+  });
+
+  /* dedupe people lists */
+  function dedupePeople(arr){
+    var seen = dict();
+    return arr.filter(function(x){
+      var k = x.name.toLowerCase();
+      if (seen[k]) return false; seen[k] = 1; return true;
+    }).sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+  }
+  S.followers = dedupePeople(S.followers);
+  S.following = dedupePeople(S.following);
+  S.likes.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+  S.comments.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+  S.saved.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+
+  /* build timeline events from everything */
+  S.threads.forEach(function(t){
+    t.messages.forEach(function(m){
+      if (!m.ts) return;
+      var detail = m.text || (m.photos.length ? "Photo bheji" : m.videos.length ? "Video bheja"
+        : m.audio.length ? "Voice note" : m.share ? "Reel / post share kiya" : "");
+      S.events.push({ ts: m.ts, type: "message",
+        title: (m.sender || "?") + " → " + t.displayName, detail: detail, href: null, person: t.displayName, threadId: t.id });
+    });
+  });
+  S.likes.forEach(function(l){
+    if (l.ts) S.events.push({ ts: l.ts, type: "like", title: (l.account || "Kisi") + " ki post like ki", detail: "", href: l.href, person: l.account });
+  });
+  S.comments.forEach(function(c){
+    if (c.ts) S.events.push({ ts: c.ts, type: "comment", title: "Comment: " + c.text, detail: c.owner ? c.owner + " ki post par" : "", href: c.href, person: c.owner });
+  });
+  S.saved.forEach(function(sv){
+    if (sv.ts) S.events.push({ ts: sv.ts, type: "saved", title: (sv.account || "Kisi") + " ki post save ki", detail: "", href: sv.href, person: sv.account });
+  });
+  S.followers.forEach(function(f){
+    if (f.ts) S.events.push({ ts: f.ts, type: "follower", title: f.name + " ne follow kiya", detail: "", href: f.href, person: f.name });
+  });
+  S.following.forEach(function(f){
+    if (f.ts) S.events.push({ ts: f.ts, type: "following", title: f.name + " ko follow kiya", detail: "", href: f.href, person: f.name });
+  });
+  S.events.sort(function(a, b){ return b.ts - a.ts; });
+}
+/* ---------------- period controls ---------------- */
+function allTimestamps(){
+  return S.events.map(function(e){ return e.ts; }).filter(Boolean);
+}
+function yearsWithCounts(){
+  var map = dict();
+  S.events.forEach(function(e){
+    if (!e.ts) return;
+    var y = new Date(e.ts).getFullYear();
+    map[y] = (map[y] || 0) + 1;
+  });
+  return Object.keys(map).map(Number).sort(function(a, b){ return b - a; })
+    .map(function(y){ return { year: y, count: map[y] }; });
+}
+function monthCounts(year){
+  var counts = new Array(12).fill(0);
+  S.events.forEach(function(e){
+    if (!e.ts) return;
+    var d = new Date(e.ts);
+    if (year !== "all" && d.getFullYear() !== year) return;
+    counts[d.getMonth()]++;
+  });
+  return counts;
+}
+function renderPeriodControls(){
+  var years = yearsWithCounts();
+  var ySel = $("yearSel"), mSel = $("monthSel");
+  ySel.innerHTML = '<option value="all">Saare saal</option>' + years.map(function(y){
+    return '<option value="' + y.year + '">' + y.year + " (" + fmtNum(y.count) + ")</option>";
+  }).join("");
+  ySel.value = String(S.period.year);
+  var mc = monthCounts(S.period.year);
+  mSel.innerHTML = '<option value="all">Saare month</option>' + MONTHS.map(function(m, i){
+    return '<option value="' + i + '">' + m + (mc[i] ? " (" + fmtNum(mc[i]) + ")" : "") + "</option>";
+  }).join("");
+  mSel.value = String(S.period.month);
+
+  var inP = S.events.filter(function(e){ return inPeriod(e.ts); });
+  var people = dict();
+  var msgCount = 0;
+  S.threads.forEach(function(t){
+    var c = 0;
+    t.messages.forEach(function(m){ if (inPeriod(m.ts)) c++; });
+    if (c){ people[t.displayName] = 1; msgCount += c; }
+  });
+  $("periodInfo").innerHTML = "<b>" + esc(periodLabel()) + "</b> · " +
+    fmtNum(Object.keys(people).length) + " logon se chat · " + fmtNum(msgCount) + " messages · " +
+    fmtNum(inP.length) + " total activity";
+  $("allTimeBtn").classList.toggle("on", S.period.year === "all" && S.period.month === "all");
+}
+function setPeriod(year, month){
+  S.period.year = year; S.period.month = month;
+  S.threadLimit = 400; S.tlLimit = 300; S.likeLimit = 300; S.mediaLimit = 120;
+  renderPeriodControls();
+  renderView();
+}
+function stepMonth(dir){
+  var years = yearsWithCounts().map(function(y){ return y.year; });
+  if (!years.length) return;
+  var y = S.period.year, m = S.period.month;
+  if (y === "all" || m === "all"){
+    /* jump to latest (dir<0) or earliest (dir>0) month that has data */
+    var ts = allTimestamps();
+    var d = new Date(dir < 0 ? Math.max.apply(null, ts) : Math.min.apply(null, ts));
+    setPeriod(d.getFullYear(), d.getMonth());
+    return;
+  }
+  m += dir;
+  if (m < 0){ m = 11; y--; }
+  if (m > 11){ m = 0; y++; }
+  setPeriod(y, m);
+}
+
+/* ---------------- tabs ---------------- */
+var TABS = [
+  { id: "chats", label: "Chats" },
+  { id: "overview", label: "Overview" },
+  { id: "timeline", label: "Timeline" },
+  { id: "likes", label: "Likes & Comments" },
+  { id: "people", label: "Followers" },
+  { id: "media", label: "Photos / Videos" },
+  { id: "files", label: "Files" }
+];
+function totalMessages(){ return S.threads.reduce(function(a, t){ return a + t.messages.length; }, 0); }
+function renderTabs(){
+  var counts = {
+    chats: S.threads.length, overview: null, timeline: S.events.length,
+    likes: S.likes.length + S.comments.length + S.saved.length,
+    people: S.followers.length + S.following.length,
+    media: Object.keys(S.mediaIndex).length, files: S.files.length
+  };
+  $("tabs").innerHTML = TABS.map(function(t){
+    return '<button type="button" class="tab' + (S.tab === t.id ? " on" : "") + '" data-tab="' + t.id + '">' +
+      t.label + (counts[t.id] != null ? '<span class="cnt">' + fmtNum(counts[t.id]) + "</span>" : "") + "</button>";
+  }).join("");
+  $("tabs").querySelectorAll("[data-tab]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.tab = b.getAttribute("data-tab");
+      renderTabs(); renderView();
+    });
+  });
+}
+function showApp(){
+  $("landing").style.display = "none";
+  $("app").classList.add("on");
+  var name = S.profile.name || S.ownerName || "Insta Memories";
+  $("profileName").textContent = name;
+  $("profileAvatar").outerHTML = avatarHtml(name).replace('class="avatar"', 'class="avatar" id="profileAvatar"');
+  var ts = allTimestamps();
+  var range = ts.length ? fmtDate(Math.min.apply(null, ts)) + " → " + fmtDate(Math.max.apply(null, ts)) : "";
+  $("profileSub").textContent =
+    (S.profile.username ? "@" + S.profile.username + " · " : "") +
+    fmtNum(S.threads.length) + " chats · " + fmtNum(totalMessages()) + " messages" +
+    (range ? " · " + range : "");
+  renderPeriodControls();
+  renderTabs();
+  renderView();
+  window.scrollTo(0, 0);
+}
+function renderView(){
+  var v = $("view");
+  if (S.tab === "chats") renderChats(v);
+  else if (S.tab === "overview") renderOverview(v);
+  else if (S.tab === "timeline") renderTimeline(v);
+  else if (S.tab === "likes") renderLikes(v);
+  else if (S.tab === "people") renderPeople(v);
+  else if (S.tab === "media") renderMedia(v);
+  else if (S.tab === "files") renderFiles(v);
+  hydrateMedia(v);
+}
+
+/* ---------------- chats ---------------- */
+function threadPeriodStats(t){
+  var count = 0, last = null, first = null;
+  t.messages.forEach(function(m){
+    if (inPeriod(m.ts)){
+      count++;
+      if (!first || m.ts < first.ts) first = m;
+      if (!last || m.ts > last.ts) last = m;
+    }
+  });
+  return { count: count, last: last, first: first };
+}
+function msgPreview(m){
+  if (!m) return "";
+  if (m.text) return m.text;
+  if (m.photos.length) return "📷 Photo";
+  if (m.videos.length) return "🎥 Video";
+  if (m.audio.length) return "🎤 Voice note";
+  if (m.share) return "Reel / post share";
+  return "Message";
+}
+function renderChats(v){
+  var q = S.chatSearch.trim().toLowerCase();
+  var rows = S.threads.map(function(t){
+    return { t: t, st: threadPeriodStats(t) };
+  }).filter(function(r){ return r.st.count > 0; });
+
+  if (q){
+    rows = rows.filter(function(r){
+      if (r.t.displayName.toLowerCase().indexOf(q) !== -1) return true;
+      return r.t.messages.some(function(m){
+        return inPeriod(m.ts) && m.text && m.text.toLowerCase().indexOf(q) !== -1;
+      });
+    });
+  }
+  rows.sort(function(a, b){ return (b.st.last.ts || 0) - (a.st.last.ts || 0); });
+
+  if (!S.selectedThread || !rows.some(function(r){ return r.t.id === S.selectedThread; })){
+    /* keep selection if it exists at all; list highlight only when visible */
+    if (S.selectedThread && !S.threads.some(function(t){ return t.id === S.selectedThread; }))
+      S.selectedThread = null;
+  }
+  var sel = S.threads.filter(function(t){ return t.id === S.selectedThread; })[0] || null;
+
+  var isAll = S.period.year === "all" && S.period.month === "all";
+  var head = isAll
+    ? "Saari chats <span>(" + fmtNum(rows.length) + " log)</span>"
+    : esc(periodLabel()) + " me jinse chat hui <span>(" + fmtNum(rows.length) + " log)</span>";
+
+  var listHtml = rows.slice(0, 300).map(function(r){
+    var t = r.t, st = r.st;
+    var preview = (st.last.sender === S.ownerName ? "Tum: " : "") + msgPreview(st.last);
+    return '<button type="button" class="person' + (sel && sel.id === t.id ? " on" : "") + '" data-thread="' + esc(t.id) + '">' +
+      avatarHtml(t.displayName) +
+      '<span class="grow"><span class="nm">' + esc(t.displayName) + '</span>' +
+      '<span class="pv" style="display:block">' + esc(preview) + "</span></span>" +
+      '<span class="meta"><span class="dt">' + (st.last.ts ? fmtDate(st.last.ts) : "") + "</span><br>" +
+      '<span class="badge">' + fmtNum(st.count) + " msg</span></span></button>";
+  }).join("");
+  if (rows.length > 300)
+    listHtml += '<p class="hint" style="text-align:center">Pehle 300 log dikh rahe hain — search karke baaki dhoondo.</p>';
+  if (!rows.length)
+    listHtml = '<div class="empty">' + (q
+      ? "“" + esc(S.chatSearch) + "” ke liye " + esc(periodLabel()) + " me koi chat nahi mili."
+      : esc(periodLabel()) + " me kisi se chat nahi hui. Upar se month/year badal ke dekho.") + "</div>";
+
+  v.innerHTML =
+    '<div class="chatgrid' + (sel ? " thread-open" : "") + '" id="chatGrid">' +
+      '<div class="chatlist">' +
+        '<input class="search" id="chatSearch" type="search" placeholder="Naam ya message search karo…" value="' + esc(S.chatSearch) + '" aria-label="Chat search">' +
+        '<div class="peoplehead">' + head + "</div>" + listHtml +
+      "</div>" +
+      '<div class="threadpanel" id="threadPanel">' + (sel ? threadHtml(sel) : 
+        '<div class="empty">Left side se kisi ka naam chuno,<br>uski poori chat yahan dikhegi.</div>') +
+      "</div>" +
+    "</div>";
+
+  var search = $("chatSearch");
+  search.addEventListener("input", function(){
+    S.chatSearch = search.value;
+    var pos = search.selectionStart;
+    renderView();
+    var s2 = $("chatSearch");
+    if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
+  });
+  v.querySelectorAll("[data-thread]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.selectedThread = b.getAttribute("data-thread");
+      S.threadLimit = 400;
+      renderView();
+      var msgs = $("msgs");
+      if (msgs) msgs.scrollTop = msgs.scrollHeight;
+    });
+  });
+  wireThread(v);
+}
+
+function threadHtml(t){
+  var msgs = t.messages.filter(function(m){ return inPeriod(m.ts); });
+  var total = msgs.length;
+  var shown = msgs.slice(-S.threadLimit);
+  var hiddenEarlier = total - shown.length;
+  var isGroup = t.participants.length > 2;
+
+  var html = '<div class="threadhead">' +
+    '<button type="button" class="btn backbtn" id="backToList" style="padding:8px 14px">‹ Log</button>' +
+    avatarHtml(t.displayName) +
+    '<div style="flex:1;min-width:0"><h3>' + esc(t.displayName) + "</h3>" +
+    '<div class="sub">' + esc(periodLabel()) + " · " + fmtNum(total) + " messages" +
+    (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div></div>";
+
+  html += '<div class="msgs" id="msgs">';
+  if (!total){
+    html += '<div class="empty">' + esc(periodLabel()) + " me " + esc(t.displayName) +
+      " ke saath koi message nahi hai.<br>Upar month/year badlo ya All time dabao.</div>";
+  }
+  if (hiddenEarlier > 0){
+    html += '<button type="button" class="btn morebtn" id="earlierBtn" style="margin:0 auto 10px">Pehle ke ' +
+      fmtNum(hiddenEarlier) + " messages dikhao</button>";
+  }
+  var lastDay = "";
+  shown.forEach(function(m){
+    if (m.ts){
+      var day = fmtDate(m.ts);
+      if (day !== lastDay){ html += '<div class="daysep">' + esc(day) + "</div>"; lastDay = day; }
+    }
+    html += msgHtml(m, isGroup);
+  });
+  html += "</div>";
+  return html;
+}
+
+function linkify(text){
+  var parts = String(text == null ? "" : text).split(/(https?:\/\/[^\s<>"']+)/g);
+  return parts.map(function(part){
+    if (/^https?:\/\//i.test(part)){
+      var trail = "";
+      var m = /[).,!?;:]+$/.exec(part);
+      if (m){ trail = m[0]; part = part.slice(0, -trail.length); }
+      var href = safeHref(part);
+      if (href) return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(part) + "</a>" + esc(trail);
+    }
+    return esc(part);
+  }).join("");
+}
+function msgHtml(m, isGroup){
+  var me = m.sender && m.sender === S.ownerName;
+  var isCall = /call/i.test(m.type || "");
+  if (isCall && !m.text){
+    return '<div class="sysmsg">' + esc(m.sender || "") + " · Call" +
+      (m.ts ? " · " + fmtTime(m.ts) : "") + "</div>";
+  }
+  var inner = "";
+  if (isGroup && !me && m.sender) inner += '<div class="sender">' + esc(m.sender) + "</div>";
+  m.photos.forEach(function(uri){
+    inner += '<img class="ph" data-media="' + esc(uri) + '" alt="Chat photo" loading="lazy">';
+  });
+  m.videos.forEach(function(uri){
+    inner += '<video class="ph" data-media="' + esc(uri) + '" controls preload="metadata" playsinline></video>';
+  });
+  m.audio.forEach(function(uri){
+    inner += '<audio data-media="' + esc(uri) + '" controls preload="metadata"></audio>';
+  });
+  if (m.share){
+    var link = safeHref(m.share.link);
+    var isReel = link && /\/reels?\//i.test(link);
+    inner += '<span class="sharechip"><span class="play">▶</span>' +
+      (isReel ? "Reel" : "Post") + " share kiya" +
+      (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Instagram par kholo ↗</a>' : "") +
+      "</span>";
+    if (m.share.text) inner += '<div class="bubble">' + linkify(m.share.text) + "</div>";
+  }
+  if (m.text) inner += '<div class="bubble">' + linkify(m.text) + "</div>";
+  if (!inner) inner = '<div class="bubble" style="opacity:.65">Message</div>';
+  if (m.reactions.length){
+    inner += '<div class="react">' + m.reactions.map(function(r){
+      return esc(r.reaction) + (r.actor ? " " + esc(r.actor) : "");
+    }).join(" · ") + "</div>";
+  }
+  inner += '<div class="time">' + (m.ts ? fmtTime(m.ts) : "") + "</div>";
+  return '<div class="msg ' + (me ? "me" : "them") + '">' + inner + "</div>";
+}
+function wireThread(v){
+  var back = $("backToList");
+  if (back) back.addEventListener("click", function(){
+    S.selectedThread = null; renderView();
+  });
+  var earlier = $("earlierBtn");
+  if (earlier) earlier.addEventListener("click", function(){
+    S.threadLimit += 800; renderView();
+  });
+  v.querySelectorAll("img.ph").forEach(function(img){
+    img.addEventListener("click", function(){ if (img.src) openLightbox(img.src, false); });
+  });
+}
+
+/* ---------------- overview ---------------- */
+function renderOverview(v){
+  var evP = S.events.filter(function(e){ return inPeriod(e.ts); });
+  var msgP = evP.filter(function(e){ return e.type === "message"; }).length;
+  var likeP = evP.filter(function(e){ return e.type === "like"; }).length;
+  var comP = evP.filter(function(e){ return e.type === "comment"; }).length;
+  var peopleP = dict();
+  S.threads.forEach(function(t){
+    if (t.messages.some(function(m){ return inPeriod(m.ts); })) peopleP[t.displayName] = 1;
+  });
+
+  var years = yearsWithCounts().slice().reverse();
+  var maxY = Math.max.apply(null, years.map(function(y){ return y.count; }).concat([1]));
+
+  /* top people in period */
+  var top = S.threads.map(function(t){
+    return { t: t, c: t.messages.filter(function(m){ return inPeriod(m.ts); }).length };
+  }).filter(function(r){ return r.c > 0; }).sort(function(a, b){ return b.c - a.c; }).slice(0, 8);
+
+  /* top liked accounts in period */
+  var likeMap = dict();
+  S.likes.forEach(function(l){
+    if (inPeriod(l.ts) && l.account) likeMap[l.account] = (likeMap[l.account] || 0) + 1;
+  });
+  var topLikes = Object.keys(likeMap).map(function(k){ return { name: k, c: likeMap[k] }; })
+    .sort(function(a, b){ return b.c - a.c; }).slice(0, 8);
+
+  v.innerHTML =
+    '<div class="stats">' +
+      stat(fmtNum(msgP), "Messages · " + periodLabel()) +
+      stat(fmtNum(Object.keys(peopleP).length), "Logon se chat") +
+      stat(fmtNum(likeP), "Likes") +
+      stat(fmtNum(comP), "Comments") +
+      stat(fmtNum(S.followers.length), "Followers (total)") +
+      stat(fmtNum(S.following.length), "Following (total)") +
+    "</div>" +
+    '<div class="cols">' +
+      '<div class="panel"><h3>Saal ke hisaab se activity</h3><p class="hint">Kisi saal par tap karo — usi saal ki chats dikhengi.</p>' +
+        '<div class="yearbars">' + (years.length ? years.map(function(y){
+          return '<button type="button" class="yearbar" data-year="' + y.year + '">' +
+            '<span class="y">' + y.year + '</span>' +
+            '<span class="track"><span class="fill" style="display:block;width:' + Math.max(2, y.count / maxY * 100) + '%"></span></span>' +
+            '<span class="c">' + fmtNum(y.count) + "</span></button>";
+        }).join("") : '<div class="empty">Date wali activity nahi mili.</div>') + "</div></div>" +
+      '<div class="panel"><h3>' + esc(periodLabel()) + ' me sabse zyada chat</h3><p class="hint">Naam par tap karte hi uski chat khul jayegi.</p>' +
+        '<div class="rank">' + (top.length ? top.map(function(r){
+          return '<button type="button" class="rankrow" data-open-thread="' + esc(r.t.id) + '">' +
+            avatarHtml(r.t.displayName) +
+            '<span class="grow"><span class="nm">' + esc(r.t.displayName) + '</span></span>' +
+            '<span class="num">' + fmtNum(r.c) + " msg</span></button>";
+        }).join("") : '<div class="empty">Is period me koi chat nahi.</div>') + "</div></div>" +
+    "</div>" +
+    (topLikes.length ?
+      '<div class="panel" style="margin-top:14px"><h3>' + esc(periodLabel()) + ' me sabse zyada like kiye gaye accounts</h3>' +
+      '<div class="rank">' + topLikes.map(function(r){
+        return '<div class="rankrow">' + avatarHtml(r.name) +
+          '<span class="grow"><span class="nm">' + esc(r.name) + '</span></span>' +
+          '<span class="num">' + fmtNum(r.c) + " likes</span></div>";
+      }).join("") + "</div></div>" : "");
+
+  function stat(val, key){
+    return '<div class="stat" data-tilt><div class="v">' + esc(val) + '</div><div class="k">' + esc(key) + "</div></div>";
+  }
+  v.querySelectorAll("[data-year]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.tab = "chats"; renderTabs();
+      setPeriod(Number(b.getAttribute("data-year")), "all");
+    });
+  });
+  v.querySelectorAll("[data-open-thread]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.selectedThread = b.getAttribute("data-open-thread");
+      S.tab = "chats"; renderTabs(); renderView();
+    });
+  });
+}
+/* ---------------- timeline ---------------- */
+var TYPE_LABEL = { message:"Chat", like:"Like", comment:"Comment", saved:"Saved",
+  follower:"Follower", following:"Following", post:"Post", story:"Story", other:"Activity" };
+var TYPE_ICON = {
+  message:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  like:'<svg width="17" height="17" viewBox="0 0 24 24" fill="#d62976"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  comment:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#962fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  saved:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fa7e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  follower:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f5bd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
+  following:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f5bd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>',
+  post:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#d62976"/></svg>',
+  story:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fa7e1e" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  other:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#962fbf" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
+};
+function renderTimeline(v){
+  var q = S.tlSearch.trim().toLowerCase();
+  var rows = S.events.filter(function(e){
+    if (!inPeriod(e.ts)) return false;
+    if (S.tlType !== "all" && e.type !== S.tlType) return false;
+    if (q && (e.title + " " + e.detail + " " + (e.person || "")).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  var types = ["all","message","like","comment","saved","follower","following","post","story","other"]
+    .filter(function(t){ return t === "all" || S.events.some(function(e){ return e.type === t; }); });
+
+  var shown = rows.slice(0, S.tlLimit);
+  var html = '<div class="panel"><h3>Timeline — ' + esc(periodLabel()) + "</h3>" +
+    '<p class="hint">' + fmtNum(rows.length) + ' cheezein is period me hui. Month/year upar se badlo, sab yahin badal jayega.</p>' +
+    '<input class="search" id="tlSearch" type="search" placeholder="Timeline me search karo…" value="' + esc(S.tlSearch) + '" aria-label="Timeline search">' +
+    '<div class="chips">' + types.map(function(t){
+      return '<button type="button" class="chipbtn' + (S.tlType === t ? " on" : "") + '" data-tltype="' + t + '">' +
+        (t === "all" ? "Sab kuch" : TYPE_LABEL[t]) + "</button>";
+    }).join("") +
+    '<button type="button" class="chipbtn" id="csvBtn">CSV download</button></div>';
+
+  if (!shown.length) html += '<div class="empty">Is period me kuch nahi mila.</div>';
+  var lastDay = "";
+  shown.forEach(function(e){
+    var day = fmtDate(e.ts);
+    if (day !== lastDay){ html += '<div class="tl-day">' + esc(day) + "</div>"; lastDay = day; }
+    var href = safeHref(e.href);
+    html += '<div class="ev"><div class="ic">' + (TYPE_ICON[e.type] || TYPE_ICON.other) + "</div>" +
+      '<div class="grow"><div class="t"><span class="typechip">' + esc(TYPE_LABEL[e.type] || e.type) + "</span>" +
+      esc(e.title) + "</div>" +
+      (e.detail ? '<div class="d">' + esc(e.detail) + "</div>" : "") +
+      (href ? '<div class="d"><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Instagram par kholo ↗</a></div>' : "") +
+      (e.threadId ? '<div class="d"><a href="#" data-open-thread="' + esc(e.threadId) + '">Chat kholo</a></div>' : "") +
+      '</div><div class="when">' + fmtTime(e.ts) + "</div></div>";
+  });
+  if (rows.length > shown.length)
+    html += '<button type="button" class="btn morebtn" id="tlMore">Aur dikhao (' + fmtNum(rows.length - shown.length) + " bache hain)</button>";
+  html += "</div>";
+  v.innerHTML = html;
+
+  var s = $("tlSearch");
+  s.addEventListener("input", function(){
+    S.tlSearch = s.value; S.tlLimit = 300;
+    var pos = s.selectionStart; renderView();
+    var s2 = $("tlSearch"); if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
+  });
+  v.querySelectorAll("[data-tltype]").forEach(function(b){
+    b.addEventListener("click", function(){ S.tlType = b.getAttribute("data-tltype"); S.tlLimit = 300; renderView(); });
+  });
+  var more = $("tlMore");
+  if (more) more.addEventListener("click", function(){ S.tlLimit += 500; renderView(); });
+  v.querySelectorAll("[data-open-thread]").forEach(function(a){
+    a.addEventListener("click", function(ev){
+      ev.preventDefault();
+      S.selectedThread = a.getAttribute("data-open-thread");
+      S.tab = "chats"; renderTabs(); renderView();
+    });
+  });
+  $("csvBtn").addEventListener("click", function(){
+    var lines = ["date,time,type,title,detail,link"];
+    rows.forEach(function(e){
+      function q2(x){
+        var t = String(x == null ? "" : x);
+        if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; /* spreadsheet formula injection guard */
+        return '"' + t.replace(/"/g, '""') + '"';
+      }
+      lines.push([fmtDate(e.ts), fmtTime(e.ts), e.type, q2(e.title), q2(e.detail), q2(e.href || "")].join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "insta-memories-timeline-" + periodLabel().replace(/\s+/g, "-") + ".csv";
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+}
+
+/* ---------------- likes / comments / saved ---------------- */
+function renderLikes(v){
+  var q = S.likeSearch.trim().toLowerCase();
+  var defs = [
+    { id: "likes", label: "Liked posts", n: S.likes.length },
+    { id: "comments", label: "Mere comments", n: S.comments.length },
+    { id: "saved", label: "Saved posts", n: S.saved.length }
+  ];
+  var rows = [];
+  if (S.likeFilter === "likes")
+    rows = S.likes.filter(function(l){ return inPeriod(l.ts); })
+      .map(function(l){ return { ts: l.ts, title: l.account || "Account", detail: "Post like ki thi", href: l.href, person: l.account }; });
+  else if (S.likeFilter === "saved")
+    rows = S.saved.filter(function(l){ return inPeriod(l.ts); })
+      .map(function(l){ return { ts: l.ts, title: l.account || "Account", detail: "Post save ki thi", href: l.href, person: l.account }; });
+  else
+    rows = S.comments.filter(function(c){ return inPeriod(c.ts); })
+      .map(function(c){ return { ts: c.ts, title: c.text, detail: c.owner ? c.owner + " ki post par comment" : "Comment", href: c.href, person: c.owner }; });
+  if (q) rows = rows.filter(function(r){ return (r.title + " " + r.detail).toLowerCase().indexOf(q) !== -1; });
+
+  var shown = rows.slice(0, S.likeLimit);
+  var html = '<div class="panel"><h3>Likes &amp; Comments — ' + esc(periodLabel()) + "</h3>" +
+    '<p class="hint">Purane likes aur comments bhi month/year ke hisaab se. Account ke naam ke saath date dikhegi.</p>' +
+    '<div class="chips">' + defs.map(function(d){
+      return '<button type="button" class="chipbtn' + (S.likeFilter === d.id ? " on" : "") + '" data-lf="' + d.id + '">' +
+        d.label + " (" + fmtNum(d.n) + ")</button>";
+    }).join("") + "</div>" +
+    '<input class="search" id="likeSearch" type="search" placeholder="Account ya comment search karo…" value="' + esc(S.likeSearch) + '" aria-label="Search likes and comments">';
+
+  if (!shown.length)
+    html += '<div class="empty">' + esc(periodLabel()) + " me yahan kuch nahi hai." +
+      (S.likeFilter === "likes" && !S.likes.length ? "<br>Is export me likes wali file nahi mili." : "") + "</div>";
+  shown.forEach(function(r){
+    var href = safeHref(r.href);
+    html += '<div class="ev">' + avatarHtml(r.person || r.title) +
+      '<div class="grow"><div class="t">' + esc(r.title) + "</div>" +
+      '<div class="d">' + esc(r.detail) +
+      (href ? ' · <a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Post kholo ↗</a>' : "") +
+      '</div></div><div class="when">' + (r.ts ? fmtDate(r.ts) : "date nahi") + "</div></div>";
+  });
+  if (rows.length > shown.length)
+    html += '<button type="button" class="btn morebtn" id="likeMore">Aur dikhao (' + fmtNum(rows.length - shown.length) + " bache hain)</button>";
+  html += "</div>";
+  v.innerHTML = html;
+
+  v.querySelectorAll("[data-lf]").forEach(function(b){
+    b.addEventListener("click", function(){ S.likeFilter = b.getAttribute("data-lf"); S.likeLimit = 300; renderView(); });
+  });
+  var s = $("likeSearch");
+  s.addEventListener("input", function(){
+    S.likeSearch = s.value; S.likeLimit = 300;
+    var pos = s.selectionStart; renderView();
+    var s2 = $("likeSearch"); if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
+  });
+  var more = $("likeMore");
+  if (more) more.addEventListener("click", function(){ S.likeLimit += 500; renderView(); });
+}
+
+/* ---------------- people ---------------- */
+function renderPeople(v){
+  var q = S.peopleSearch.trim().toLowerCase();
+  var followingSet = dict();
+  S.following.forEach(function(f){ followingSet[f.name.toLowerCase()] = 1; });
+  var followerSet = dict();
+  S.followers.forEach(function(f){ followerSet[f.name.toLowerCase()] = 1; });
+
+  function listHtml(arr, otherSet, otherLabel){
+    var rows = arr.filter(function(p){
+      if (!inPeriod(p.ts) && p.ts) return false;
+      if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+    if (!rows.length) return '<div class="empty">Yahan koi nahi mila.</div>';
+    return '<div class="rank">' + rows.slice(0, 500).map(function(p){
+      var href = safeHref(p.href);
+      return '<div class="rankrow">' + avatarHtml(p.name) +
+        '<span class="grow"><span class="nm">' + esc(p.name) + "</span>" +
+        '<span class="mt" style="display:block">' + (p.ts ? fmtDate(p.ts) : "") +
+        (otherSet[p.name.toLowerCase()] ? " · " + otherLabel : "") + "</span></span>" +
+        (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Profile ↗</a>' : "") +
+        "</div>";
+    }).join("") + "</div>" +
+    (rows.length > 500 ? '<p class="hint" style="text-align:center">Pehle 500 dikh rahe hain — search karo.</p>' : "");
+  }
+
+  v.innerHTML =
+    '<input class="search" id="peopleSearch" type="search" placeholder="Naam search karo…" value="' + esc(S.peopleSearch) + '" aria-label="People search" style="background:var(--panel)">' +
+    '<div class="cols">' +
+      '<div class="panel"><h3>Followers (' + fmtNum(S.followers.length) + ')</h3>' +
+        '<p class="hint">Jinhone tumhe follow kiya' + (S.period.year !== "all" || S.period.month !== "all" ? " — " + esc(periodLabel()) + " wale" : "") + ".</p>" +
+        listHtml(S.followers, followingSet, "tum bhi follow karte ho") + "</div>" +
+      '<div class="panel"><h3>Following (' + fmtNum(S.following.length) + ')</h3>' +
+        '<p class="hint">Jinko tum follow karte ho' + (S.period.year !== "all" || S.period.month !== "all" ? " — " + esc(periodLabel()) + " me follow kiye" : "") + ".</p>" +
+        listHtml(S.following, followerSet, "wo bhi follow karta/karti hai") + "</div>" +
+    "</div>";
+  var s = $("peopleSearch");
+  s.addEventListener("input", function(){
+    S.peopleSearch = s.value;
+    var pos = s.selectionStart; renderView();
+    var s2 = $("peopleSearch"); if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
+  });
+}
+
+/* ---------------- media ---------------- */
+function mediaKindOf(path){
+  var p = normPath(path);
+  if (/profile/.test(p)) return "profile";
+  if (/stor/.test(p)) return "story";
+  if (/message|inbox/.test(p)) return "chat";
+  if (/post|reel|igtv/.test(p)) return "post";
+  return "other";
+}
+function renderMedia(v){
+  var defs = [
+    { id: "all", label: "Sab" }, { id: "post", label: "Posts" },
+    { id: "story", label: "Stories" }, { id: "chat", label: "Chat photos/videos" },
+    { id: "profile", label: "Profile photo" }
+  ];
+  var items = Object.keys(S.mediaIndex).map(function(k){
+    var e = S.mediaIndex[k];
+    var meta = S.mediaMeta[k] || {};
+    return { path: e.path, key: k, kind: meta.kind || mediaKindOf(e.path),
+             ts: meta.ts || null, caption: meta.caption || "" };
+  }).filter(function(it){
+    if (S.mediaFilter !== "all" && it.kind !== S.mediaFilter) return false;
+    if ((S.period.year !== "all" || S.period.month !== "all") && !inPeriod(it.ts)) return false;
+    return true;
+  }).sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+
+  var shown = items.slice(0, S.mediaLimit);
+  var html = '<div class="panel"><h3>Photos / Videos — ' + esc(periodLabel()) + "</h3>" +
+    '<p class="hint">' + fmtNum(items.length) + ' media files. Tap karne par badi dikhegi. Bina date wali files sirf All time me dikhti hain.</p>' +
+    '<div class="chips">' + defs.map(function(d){
+      return '<button type="button" class="chipbtn' + (S.mediaFilter === d.id ? " on" : "") + '" data-mf="' + d.id + '">' + d.label + "</button>";
+    }).join("") + "</div>";
+  if (!shown.length) html += '<div class="empty">Is period/filter me koi photo-video nahi mila.</div>';
+  html += '<div class="mediagrid">' + shown.map(function(it){
+    var ext = extOf(it.path);
+    var cap = (it.ts ? fmtDate(it.ts) : "") + (it.caption ? " · " + it.caption : "");
+    var inner;
+    if (isVideoExt(ext))
+      inner = '<video data-media="' + esc(it.path) + '" muted preload="metadata" playsinline></video>';
+    else if (isAudioExt(ext))
+      inner = '<span style="display:flex;align-items:center;justify-content:center;height:100%;font-weight:800;color:var(--muted)">Voice note</span>';
+    else
+      inner = '<img data-media="' + esc(it.path) + '" alt="' + esc(it.caption || "Instagram media") + '" loading="lazy">';
+    return '<button type="button" class="mediacell" data-media-open="' + esc(it.path) + '" aria-label="Media kholo">' +
+      inner + (cap ? '<span class="cap">' + esc(cap.slice(0, 80)) + "</span>" : "") + "</button>";
+  }).join("") + "</div>";
+  if (items.length > shown.length)
+    html += '<button type="button" class="btn morebtn" id="mediaMore">Aur dikhao (' + fmtNum(items.length - shown.length) + " bache hain)</button>";
+  html += "</div>";
+  v.innerHTML = html;
+
+  v.querySelectorAll("[data-mf]").forEach(function(b){
+    b.addEventListener("click", function(){ S.mediaFilter = b.getAttribute("data-mf"); S.mediaLimit = 120; renderView(); });
+  });
+  var more = $("mediaMore");
+  if (more) more.addEventListener("click", function(){ S.mediaLimit += 200; renderView(); });
+  v.querySelectorAll("[data-media-open]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var path = b.getAttribute("data-media-open");
+      var entry = findMedia(path);
+      if (!entry) return;
+      mediaUrl(entry).then(function(url){
+        if (url) openLightbox(url, isVideoExt(extOf(path)), isAudioExt(extOf(path)));
+      });
+    });
+  });
+}
+
+/* ---------------- files ---------------- */
+function fmtSize(n){
+  if (!n) return "";
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  return (n / 1048576).toFixed(1) + " MB";
+}
+function renderFiles(v){
+  var q = S.fileSearch.trim().toLowerCase();
+  var rows = S.files.filter(function(f){ return !q || f.path.toLowerCase().indexOf(q) !== -1; });
+  var open = S.files.filter(function(f){ return f.path === S.openFile; })[0];
+
+  var html = '<div class="panel"><h3>Export ki saari files (' + fmtNum(S.files.length) + ")</h3>" +
+    '<p class="hint">Jo kuch file ke andar tha, sab yahan hai. Kisi JSON/HTML file par tap karke uska andar ka data padh sakte ho.</p>' +
+    '<input class="search" id="fileSearch" type="search" placeholder="File search karo… (jaise message, likes, followers)" value="' + esc(S.fileSearch) + '" aria-label="File search">';
+  if (open){
+    html += '<div style="margin-bottom:14px"><b style="word-break:break-all">' + esc(open.path) + "</b> " +
+      '<button type="button" class="chipbtn" id="closeFile" style="margin-left:8px">Band karo</button>';
+    if (open.error) html += '<div class="err on">Ye file padh nahi payi: ' + esc(open.error) + "</div>";
+    else if (open.parsed != null){
+      var txt = JSON.stringify(open.parsed, null, 2);
+      if (txt.length > 200000) txt = txt.slice(0, 200000) + "\n… (bahut badi file hai, aage ka hissa kata hai)";
+      html += '<pre class="raw">' + esc(txt) + "</pre>";
+    } else if (open.extractedText != null){
+      html += '<pre class="raw">' + esc(open.extractedText.slice(0, 200000)) + "</pre>";
+    } else if (open.text != null){
+      html += '<pre class="raw">' + esc(open.text.slice(0, 200000)) + "</pre>";
+    } else if (open.media){
+      var ext = extOf(open.path);
+      if (isVideoExt(ext)) html += '<div><video data-media="' + esc(open.path) + '" controls style="max-width:100%;border-radius:14px"></video></div>';
+      else if (isAudioExt(ext)) html += '<div><audio data-media="' + esc(open.path) + '" controls></audio></div>';
+      else html += '<div><img data-media="' + esc(open.path) + '" alt="" style="max-width:100%;border-radius:14px"></div>';
+    }
+    html += "</div>";
+  }
+  html += rows.slice(0, 600).map(function(f){
+    return '<button type="button" class="filerow" data-file="' + esc(f.path) + '">' +
+      '<span class="grow"><span class="fp">' + esc(f.path) + "</span>" +
+      '<span class="fm" style="display:block">' + esc(f.kind.toUpperCase()) +
+      (f.size ? " · " + fmtSize(f.size) : "") + (f.error ? " · padh nahi payi" : "") + "</span></span>" +
+      "<span>›</span></button>";
+  }).join("");
+  if (rows.length > 600) html += '<p class="hint" style="text-align:center">Pehli 600 files — search karke baaki dhoondo.</p>';
+  if (!rows.length) html += '<div class="empty">Aisi koi file nahi mili.</div>';
+  html += "</div>";
+  v.innerHTML = html;
+
+  var s = $("fileSearch");
+  s.addEventListener("input", function(){
+    S.fileSearch = s.value;
+    var pos = s.selectionStart; renderView();
+    var s2 = $("fileSearch"); if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
+  });
+  v.querySelectorAll("[data-file]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.openFile = b.getAttribute("data-file");
+      renderView();
+      window.scrollTo(0, 0);
+    });
+  });
+  var cf = $("closeFile");
+  if (cf) cf.addEventListener("click", function(){ S.openFile = null; renderView(); });
+}
+
+/* ---------------- lightbox ---------------- */
+function openLightbox(url, isVideo, isAudio){
+  var body = $("lightboxBody");
+  if (isVideo) body.innerHTML = '<video src="' + esc(url) + '" controls autoplay playsinline></video>';
+  else if (isAudio) body.innerHTML = '<audio src="' + esc(url) + '" controls autoplay></audio>';
+  else body.innerHTML = '<img src="' + esc(url) + '" alt="Badi photo">';
+  $("lightbox").classList.add("on");
+}
+function closeLightbox(){
+  $("lightbox").classList.remove("on");
+  $("lightboxBody").innerHTML = "";
+}
+
+/* ---------------- wire up ---------------- */
+document.addEventListener("DOMContentLoaded", function(){
+  var drop = $("drop");
+  $("pickFiles").addEventListener("click", function(){ $("fileInput").click(); });
+  $("pickFolder").addEventListener("click", function(){ $("folderInput").click(); });
+  $("fileInput").addEventListener("change", function(e){ loadFiles(e.target.files); e.target.value = ""; });
+  $("folderInput").addEventListener("change", function(e){ loadFiles(e.target.files); e.target.value = ""; });
+  ["dragenter", "dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    if (e.dataTransfer && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files);
+  });
+  document.addEventListener("dragover", function(e){ e.preventDefault(); });
+  document.addEventListener("drop", function(e){ e.preventDefault(); });
+
+  $("yearSel").addEventListener("change", function(){
+    var val = this.value;
+    setPeriod(val === "all" ? "all" : Number(val), S.period.month);
+  });
+  $("monthSel").addEventListener("change", function(){
+    var val = this.value;
+    var month = val === "all" ? "all" : Number(val);
+    var year = S.period.year;
+    if (month !== "all" && year === "all"){
+      /* month chuna par saal nahi — sabse recent saal jisme wo month hai */
+      var years = yearsWithCounts().map(function(y){ return y.year; });
+      for (var i = 0; i < years.length; i++){
+        if (monthCounts(years[i])[month] > 0){ year = years[i]; break; }
+      }
+    }
+    setPeriod(year, month);
+  });
+  $("prevMonth").addEventListener("click", function(){ stepMonth(-1); });
+  $("nextMonth").addEventListener("click", function(){ stepMonth(1); });
+  $("allTimeBtn").addEventListener("click", function(){ setPeriod("all", "all"); });
+  function lockApp(){
+    if ($("app").classList.contains("on")) $("lockscreen").classList.add("on");
+  }
+  $("lockBtn").addEventListener("click", lockApp);
+  $("unlockBtn").addEventListener("click", function(){ $("lockscreen").classList.remove("on"); });
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) lockApp(); /* dusri app/tab par jaate hi chats chhup jayein */
+  });
+  $("resetBtn").addEventListener("click", function(){
+    /* wipe: saare blob URLs revoke + DOM saaf, data memory se gaya */
+    if (S) Object.keys(S.mediaIndex).forEach(function(k){
+      var en = S.mediaIndex[k];
+      if (en.url) URL.revokeObjectURL(en.url);
+    });
+    closeLightbox();
+    $("lockscreen").classList.remove("on");
+    $("view").innerHTML = "";
+    S = freshState();
+    threadMap = dict();
+    $("app").classList.remove("on");
+    $("landing").style.display = "";
+    $("progress").classList.remove("on");
+    window.scrollTo(0, 0);
+  });
+  $("lightboxClose").addEventListener("click", closeLightbox);
+  $("lightbox").addEventListener("click", function(e){ if (e.target === this) closeLightbox(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLightbox(); });
+
+  /* 3D tilt + parallax — sirf mouse wale devices par, reduced-motion par band */
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (finePointer && !reducedMotion){
+    var ticking = false, lastEv = null;
+    document.addEventListener("pointermove", function(e){
+      lastEv = e;
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        ticking = false;
+        var ev = lastEv; if (!ev) return;
+        document.documentElement.style.setProperty("--mx", (ev.clientX / window.innerWidth - .5).toFixed(3));
+        document.documentElement.style.setProperty("--my", (ev.clientY / window.innerHeight - .5).toFixed(3));
+        var card = ev.target.closest ? ev.target.closest("[data-tilt]") : null;
+        document.querySelectorAll("[data-tilt]").forEach(function(el){
+          if (el !== card && el.style.transform) el.style.transform = "";
+        });
+        if (card){
+          var r = card.getBoundingClientRect();
+          var px = (ev.clientX - r.left) / r.width - .5;
+          var py = (ev.clientY - r.top) / r.height - .5;
+          card.style.transform = "perspective(900px) rotateX(" + (-py * 7).toFixed(2) + "deg) rotateY(" +
+            (px * 9).toFixed(2) + "deg) translateY(-3px)";
+        }
+      });
+    }, { passive: true });
+  }
+});
+</script>
+</body>
+</html>
