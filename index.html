@@ -379,6 +379,11 @@
   .privacypanel ul{margin:0;padding-left:19px;color:var(--muted);font-size:14px;line-height:1.6}
   .privacypanel li{margin-bottom:5px}
   .privacypanel li b{color:var(--ink)}
+  .phonepanel ol{margin:0;padding-left:19px;color:var(--muted);font-size:14px;line-height:1.6}
+  .phonepanel ol li{margin-bottom:5px}
+  .phonepanel ol li b{color:var(--ink)}
+  .phonepanel .phone-note{margin:10px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .phonepanel .phone-note b{color:var(--ink)}
   .modal{position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;padding:16px;
     background:rgba(10,7,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     overflow-y:auto}
@@ -718,6 +723,19 @@
       <div class="step" data-tilt><b><span class="n">3</span><span data-i18n="step3T">ZIP yahan daal do</span></b>
         <p data-i18n="step3P">Instagram kuch der me download link dega. ZIP download karke upar daal do — phir month/year switch karke kisi bhi time ki chats dekho.</p></div>
     </div>
+    <div class="privacypanel phonepanel">
+      <div class="shield"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+      <div>
+        <h3 data-i18n="phoneH">Phone par bhi dekho — aise khulega</h3>
+        <span data-i18n="phoneBody"><ol>
+          <li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li>
+          <li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li>
+          <li><b>File chuno:</b> upar <b>“ZIP / JSON / HTML file chuno”</b> button tap karo (phone par drag &amp; drop nahi chalta) aur Downloads se apni ZIP select kar do. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li>
+          <li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Reels, Messages, Search, Profile</b> tabs aur upar notifications. Kisi chat par tap karo, wapas jaane ke liye upar wala back button dabao.</li>
+        </ol>
+        <p class="phone-note"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p></span>
+      </div>
+    </div>
     <div class="privacypanel">
       <div class="shield"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
       <div>
@@ -962,6 +980,10 @@ var STR = {
   footNote: {
     en: "Note: a chat that was permanently deleted from Instagram does not appear in the data file either. This viewer shows exactly what is inside your downloaded file.",
     hi: "Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai." },
+  phoneH: { en: "See it on your phone too — here's how", hi: "Phone par bhi dekho — aise khulega" },
+  phoneBody: {
+    en: "<ol><li><b>Open this same page on your phone:</b> send this page's link to your phone (for example, to yourself on WhatsApp) and open it in your phone browser — <b>Chrome</b> on Android or <b>Safari</b> on iPhone. No separate app to download.</li><li><b>Download the ZIP on your phone:</b> use Instagram's download link to save the ZIP on your phone; it will be in your <b>Downloads</b> folder.</li><li><b>Choose the file:</b> tap the <b>“Choose ZIP / JSON / HTML file”</b> button above (drag &amp; drop does not work on phones) and select your ZIP from Downloads. If your export came in several ZIP parts, select all parts together.</li><li><b>The phone layout looks different:</b> just like the Instagram app — <b>Home, Reels, Messages, Search and Profile</b> tabs at the bottom, notifications at the top. Tap any chat to open it, and use the back button at the top to go back.</li></ol><p class=\"phone-note\"><b>Want an app-like icon?</b> In Chrome tap the ⋮ menu → <b>Add to Home screen</b>; in Safari tap Share → <b>Add to Home Screen</b> — then it opens in one tap. A <b>big ZIP</b> may take a little longer to open on a phone, so do not close the tab; for a very large file, a laptop/Windows PC will open it faster.</p>",
+    hi: "<ol><li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li><li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li><li><b>File chuno:</b> upar <b>“ZIP / JSON / HTML file chuno”</b> button tap karo (phone par drag &amp; drop nahi chalta) aur Downloads se apni ZIP select kar do. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li><li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Reels, Messages, Search, Profile</b> tabs aur upar notifications. Kisi chat par tap karo, wapas jaane ke liye upar wala back button dabao.</li></ol><p class=\"phone-note\"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p>" },
   lock: { en: "Lock", hi: "Lock karo" },
   wipe: { en: "Wipe data", hi: "Data wipe karo" },
   lockTipTitle: { en: "What happens when you lock?", hi: "Lock karne par kya hoga?" },
