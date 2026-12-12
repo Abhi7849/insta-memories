@@ -233,6 +233,10 @@
   .ov-toggle{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
     background:var(--panel2);color:var(--ink);font-size:16px;font-weight:800}
   .ov-toggle:hover{background:#363636}
+  .ov-main{cursor:pointer}
+  .ov-main:active{background:var(--hover)}
+  .ov-openchat{display:block;color:#0095f6;font-size:12px;font-weight:800;margin-top:4px;white-space:nowrap}
+  .ov-detail .ov-chatbtn{margin-top:13px;width:100%;justify-content:center}
   .ov-detail{margin:4px 2px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
   .ov-detail h4{margin:0 0 10px;font-size:14.5px}
   .ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -834,6 +838,53 @@
   .profile-actions .feedback-btn{background:var(--grad);color:#fff;border:none;font-weight:800}
   .ov-feedback-cta{margin-bottom:14px}
   .fb-flash{outline:3px solid #ffc531;outline-offset:3px;border-radius:12px}
+
+  /* ---------- Starting me hi: JSON + HTML dono (sabse accurate) ---------- */
+  .bothbox{
+    text-align:left;border:1px solid #3a3a3a;border-radius:14px;background:#111;
+    padding:18px 16px 16px;margin:0 auto 18px;max-width:560px;
+  }
+  .both-badge{
+    display:inline-block;background:var(--grad);color:#fff;font-weight:800;
+    font-size:12.5px;border-radius:99px;padding:4px 12px;margin-bottom:10px;
+  }
+  .bothbox h3{margin:0 0 7px;font-size:19px;line-height:1.3}
+  .bothbox>p{margin:0 0 15px;color:var(--muted);font-size:14px;line-height:1.6;max-width:none}
+  .bothbox>p b{color:var(--ink)}
+  .both-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.both-slots{grid-template-columns:1fr}}
+  .both-slot{
+    display:flex;align-items:center;gap:11px;text-align:left;width:100%;
+    background:#1c1c1c;border:1.5px dashed #4a4a4a;border-radius:12px;
+    padding:13px 13px;color:var(--ink);min-height:68px;
+  }
+  .both-slot:hover{border-color:#8a8a8a;background:#222}
+  .both-slot.done{border:1.5px solid #2ecc71;background:#12241a}
+  .both-slot .slot-num{
+    flex:none;width:30px;height:30px;border-radius:50%;background:var(--grad);
+    color:#fff;font-weight:800;font-size:14px;display:inline-flex;
+    align-items:center;justify-content:center;
+  }
+  .both-slot.done .slot-num{background:#2ecc71}
+  .both-slot .slot-grow{flex:1;min-width:0}
+  .both-slot .slot-grow b{display:block;font-size:15px;line-height:1.3}
+  .both-slot .slot-grow small{
+    display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .both-slot.done .slot-grow small{color:#8fe3bb}
+  .both-slot .slot-check{flex:none;font-size:19px;font-weight:800;color:#2ecc71;visibility:hidden}
+  .both-slot.done .slot-check{visibility:visible}
+  .both-start{
+    width:100%;justify-content:center;margin-top:13px;font-size:15.5px;
+    padding:13px 18px;border-radius:10px;min-height:50px;
+  }
+  .both-start[disabled]{opacity:.45;cursor:not-allowed}
+  .both-status{margin:10px 2px 0!important;font-size:13px!important;text-align:center}
+  .or-div{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto 16px;color:var(--muted);font-size:13px;font-weight:700}
+  .or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--line)}
+  .report .both-line{margin-top:8px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.4);border-radius:10px;padding:9px 12px}
+  .report .one-line{margin-top:8px;background:rgba(255,197,49,.1);border:1px solid rgba(255,197,49,.35);border-radius:10px;padding:9px 12px}
 </style>
 </head>
 <body>
@@ -857,6 +908,32 @@
       </div></div>
       <h2 data-i18n="dropH">Apni Instagram data file yahan daalo</h2>
       <p data-i18n="dropP">ZIP file seedha daal sakte ho — ya ZIP khol ke andar ke JSON / HTML files, ya poora folder. File yahin tumhare browser me khulti hai, kahin upload nahi hoti.</p>
+
+      <!-- Starting me hi sabse accurate option: JSON + HTML dono.
+           Sirf ek bhi chalega, dono mile to jo ek me miss ho wo dusre se aa jata hai. -->
+      <div class="bothbox" id="bothBox">
+        <span class="both-badge" data-i18n="bothBadge">★ Sabse accurate — recommended</span>
+        <h3 data-i18n="bothH">JSON + HTML — dono files select karo</h3>
+        <p data-i18n="bothP">Instagram se data <b>do baar</b> maango — ek baar <b>JSON</b> format me, ek baar <b>HTML</b> format me — aur dono yahan select kar do. Dono milne par har chat, message, photo, reel, like aur follower dono files se mila kar dikhega: <b>jo ek file me miss ho, wo dusri se aa jayega, aur same message do baar nahi dikhega.</b> Sirf <b>JSON</b> ya sirf <b>HTML</b> bhi bilkul chalega — bas dono saath hon to information sabse zyada accurate aur poori hoti hai, kuch miss nahi hota.</p>
+        <div class="both-slots">
+          <button class="both-slot" id="pickJson" type="button">
+            <span class="slot-num">1</span>
+            <span class="slot-grow"><b data-i18n="jsonSlot">JSON file / ZIP chuno</b><small id="jsonSlotSub">JSON format wali ZIP</small></span>
+            <span class="slot-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="both-slot" id="pickHtml" type="button">
+            <span class="slot-num">2</span>
+            <span class="slot-grow"><b data-i18n="htmlSlot">HTML file / ZIP chuno</b><small id="htmlSlotSub">HTML format wali ZIP</small></span>
+            <span class="slot-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+        <button class="btn primary both-start" id="startBoth" type="button" disabled>Dono mila kar dekho</button>
+        <p class="both-status" id="bothStatus" role="status"></p>
+        <input type="file" id="jsonInput" accept=".zip,.json" multiple hidden>
+        <input type="file" id="htmlInput" accept=".zip,.html,.htm" multiple hidden>
+      </div>
+
+      <div class="or-div"><span data-i18n="orOne">ya sirf ek file se dekho — ye bhi chalega</span></div>
       <div class="btnrow">
         <button class="btn primary" id="pickFiles" type="button" data-i18n="pickFiles">ZIP / JSON / HTML file chuno</button>
         <button class="btn" id="pickFolder" type="button" data-i18n="pickFolder">Poora folder chuno</button>
@@ -876,10 +953,10 @@
     <div class="steps">
       <div class="step" data-tilt><b><span class="n">1</span><span data-i18n="step1T">Instagram me data maango</span></b>
         <p data-i18n="step1P">Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → apna account chuno.</p></div>
-      <div class="step" data-tilt><b><span class="n">2</span><span data-i18n="step2T">JSON + All time chuno</span></b>
-        <p data-i18n="step2P">Format me <code>JSON</code> select karo (HTML bhi chalega, par JSON me chats sabse saaf dikhte hain) aur date range <code>All time</code> rakho, taaki purana sab aaye.</p></div>
-      <div class="step" data-tilt><b><span class="n">3</span><span data-i18n="step3T">ZIP yahan daal do</span></b>
-        <p data-i18n="step3P">Instagram kuch der me download link dega. ZIP download karke upar daal do — phir month/year switch karke kisi bhi time ki chats dekho.</p></div>
+      <div class="step" data-tilt><b><span class="n">2</span><span data-i18n="step2T">JSON aur HTML — dono maango</span></b>
+        <p data-i18n="step2P">Sabse accurate ke liye data <b>do baar</b> maango: ek baar format <code>JSON</code>, ek baar <code>HTML</code> — dono me date range <code>All time</code>. Sirf ek format bhi chalega, par dono hon to jo ek me miss ho wo dusre se aa jata hai.</p></div>
+      <div class="step" data-tilt><b><span class="n">3</span><span data-i18n="step3T">Dono ZIP upar select karo</span></b>
+        <p data-i18n="step3P">Instagram kuch der me download link dega. Dono ZIP download karke upar <b>JSON + HTML</b> wale option me select kar do — phir month/year switch karke kisi bhi time ki chats dekho.</p></div>
     </div>
     <div class="privacypanel phonepanel">
       <div class="shield"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
@@ -888,7 +965,7 @@
         <span data-i18n="phoneBody"><ol>
           <li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li>
           <li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li>
-          <li><b>File chuno:</b> upar <b>“ZIP / JSON / HTML file chuno”</b> button tap karo (phone par drag &amp; drop nahi chalta) aur Downloads se apni ZIP select kar do. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li>
+          <li><b>File chuno:</b> upar <b>JSON + HTML</b> wale option me <b>1 · JSON</b> aur <b>2 · HTML</b> tap karke Downloads se dono ZIP select kar do — isse sabse accurate information milegi (sirf ek file bhi chalegi). Phone par drag &amp; drop nahi chalta. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li>
           <li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Search, Reels, Messages, ★ Feedback, Profile</b> tabs aur upar notifications aur ☰ menu (Feedback usme bhi hai). Kisi option par tap karte hi sirf wohi screen khulegi — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh).</li>
         </ol>
         <p class="phone-note"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p></span>
@@ -1135,17 +1212,25 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat. <b>Most accurate:</b> at the start, select <b>both the JSON and HTML</b> files together — whatever one misses, the other fills in. Only JSON or only HTML also works fine.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega. <b>Sabse accurate:</b> starting me <b>JSON + HTML dono</b> files select karo — jo ek me miss ho, wo dusri se aa jayega. Sirf JSON ya sirf HTML bhi bilkul chalega.' },
   feedbackCta: {
     en: "Review / Feedback — give stars, ask for help, share an upgrade idea",
     hi: "Review / Feedback — rating do, help ya naya idea batao" },
   dropH: { en: "Drop your Instagram data file here", hi: "Apni Instagram data file yahan daalo" },
   dropP: {
-    en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. The file opens right here in your browser; it is not uploaded anywhere.",
-    hi: "ZIP file seedha daal sakte ho — ya ZIP khol ke andar ke JSON / HTML files, ya poora folder. File yahin tumhare browser me khulti hai, kahin upload nahi hoti." },
+    en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. Only JSON or only HTML also works; <b>both together give the most accurate, complete information</b>. The file opens right here in your browser; it is not uploaded anywhere.",
+    hi: "ZIP file seedha daal sakte ho — ya ZIP khol ke andar ke JSON / HTML files, ya poora folder. Sirf JSON ya sirf HTML bhi chalega; <b>dono saath hon to information sabse accurate aur poori hoti hai</b>. File yahin tumhare browser me khulti hai, kahin upload nahi hoti." },
   pickFiles: { en: "Choose ZIP / JSON / HTML file", hi: "ZIP / JSON / HTML file chuno" },
   pickFolder: { en: "Choose whole folder", hi: "Poora folder chuno" },
+  bothBadge: { en: "★ Most accurate — recommended", hi: "★ Sabse accurate — recommended" },
+  bothH: { en: "JSON + HTML — select both files", hi: "JSON + HTML — dono files select karo" },
+  bothP: {
+    en: "Request your data from Instagram <b>twice</b> — once in <b>JSON</b> format, once in <b>HTML</b> format — and select both here. Together, every chat, message, photo, reel, like and follower is matched across both files: <b>whatever one file misses, the other fills in, and the same message never shows twice.</b> Only <b>JSON</b> or only <b>HTML</b> also works perfectly well — both together simply make the information the most accurate and complete, with nothing missed.",
+    hi: "Instagram se data <b>do baar</b> maango — ek baar <b>JSON</b> format me, ek baar <b>HTML</b> format me — aur dono yahan select kar do. Dono milne par har chat, message, photo, reel, like aur follower dono files se mila kar dikhega: <b>jo ek file me miss ho, wo dusri se aa jayega, aur same message do baar nahi dikhega.</b> Sirf <b>JSON</b> ya sirf <b>HTML</b> bhi bilkul chalega — bas dono saath hon to information sabse zyada accurate aur poori hoti hai, kuch miss nahi hota." },
+  jsonSlot: { en: "Choose JSON file / ZIP", hi: "JSON file / ZIP chuno" },
+  htmlSlot: { en: "Choose HTML file / ZIP", hi: "HTML file / ZIP chuno" },
+  orOne: { en: "or view with just one file — that works too", hi: "ya sirf ek file se dekho — ye bhi chalega" },
   privacy: {
     en: 'Drag &amp; drop works too. A big ZIP may take a little time to open.<br><b>Got the export in several ZIP parts?</b> Select all parts together (hold Ctrl/Cmd) — otherwise you will see only one part\'s chats, not the full data.',
     hi: 'Drag &amp; drop bhi chalega. Badi ZIP ko khulne me thoda time lag sakta hai.<br><b>Export ke kai ZIP parts aaye hain?</b> Saare parts ek saath select karo (Ctrl/Cmd dabakar) — warna sirf ek part ki chats dikhengi, pura data nahi.' },
@@ -1154,21 +1239,21 @@ var STR = {
   step1P: {
     en: "Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → choose your account.",
     hi: "Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → apna account chuno." },
-  step2T: { en: "Choose JSON + All time", hi: "JSON + All time chuno" },
+  step2T: { en: "Request both JSON and HTML", hi: "JSON aur HTML — dono maango" },
   step2P: {
-    en: "Select <code>JSON</code> as the format (HTML also works, but chats look cleanest in JSON) and keep the date range <code>All time</code>, so everything old is included.",
-    hi: "Format me <code>JSON</code> select karo (HTML bhi chalega, par JSON me chats sabse saaf dikhte hain) aur date range <code>All time</code> rakho, taaki purana sab aaye." },
-  step3T: { en: "Drop the ZIP here", hi: "ZIP yahan daal do" },
+    en: "For the most accurate result, request the data <b>twice</b>: once with format <code>JSON</code>, once with <code>HTML</code> — date range <code>All time</code> both times. Only one format also works, but with both, whatever one misses the other fills in.",
+    hi: "Sabse accurate ke liye data <b>do baar</b> maango: ek baar format <code>JSON</code>, ek baar <code>HTML</code> — dono me date range <code>All time</code>. Sirf ek format bhi chalega, par dono hon to jo ek me miss ho wo dusre se aa jata hai." },
+  step3T: { en: "Select both ZIPs above", hi: "Dono ZIP upar select karo" },
   step3P: {
-    en: "Instagram will give you a download link after a while. Download the ZIP and drop it above — then switch month/year to see chats from any time.",
-    hi: "Instagram kuch der me download link dega. ZIP download karke upar daal do — phir month/year switch karke kisi bhi time ki chats dekho." },
+    en: "Instagram will give you a download link after a while. Download both ZIPs and select them in the <b>JSON + HTML</b> option at the top — then switch month/year to see chats from any time.",
+    hi: "Instagram kuch der me download link dega. Dono ZIP download karke upar <b>JSON + HTML</b> wale option me select kar do — phir month/year switch karke kisi bhi time ki chats dekho." },
   footNote: {
     en: "Note: a chat that was permanently deleted from Instagram does not appear in the data file either. This viewer shows exactly what is inside your downloaded file.",
     hi: "Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai." },
   phoneH: { en: "See it on your phone too — here's how", hi: "Phone par bhi dekho — aise khulega" },
   phoneBody: {
-    en: "<ol><li><b>Open this same page on your phone:</b> send this page's link to your phone (for example, to yourself on WhatsApp) and open it in your phone browser — <b>Chrome</b> on Android or <b>Safari</b> on iPhone. No separate app to download.</li><li><b>Download the ZIP on your phone:</b> use Instagram's download link to save the ZIP on your phone; it will be in your <b>Downloads</b> folder.</li><li><b>Choose the file:</b> tap the <b>“Choose ZIP / JSON / HTML file”</b> button above (drag &amp; drop does not work on phones) and select your ZIP from Downloads. If your export came in several ZIP parts, select all parts together.</li><li><b>The phone layout looks different:</b> just like the Instagram app — <b>Home, Search, Reels, Messages, ★ Feedback and Profile</b> tabs at the bottom, notifications and the ☰ menu (Feedback is in there too) at the top. Tap any option and only that screen opens — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh.</li></ol><p class=\"phone-note\"><b>Want an app-like icon?</b> In Chrome tap the ⋮ menu → <b>Add to Home screen</b>; in Safari tap Share → <b>Add to Home Screen</b> — then it opens in one tap. A <b>big ZIP</b> may take a little longer to open on a phone, so do not close the tab; for a very large file, a laptop/Windows PC will open it faster.</p>",
-    hi: "<ol><li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li><li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li><li><b>File chuno:</b> upar <b>“ZIP / JSON / HTML file chuno”</b> button tap karo (phone par drag &amp; drop nahi chalta) aur Downloads se apni ZIP select kar do. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li><li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Search, Reels, Messages, ★ Feedback, Profile</b> tabs aur upar notifications aur ☰ menu (Feedback usme bhi hai). Kisi option par tap karte hi sirf wohi screen khulegi — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh).</li></ol><p class=\"phone-note\"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p>" },
+    en: "<ol><li><b>Open this same page on your phone:</b> send this page's link to your phone (for example, to yourself on WhatsApp) and open it in your phone browser — <b>Chrome</b> on Android or <b>Safari</b> on iPhone. No separate app to download.</li><li><b>Download the ZIP on your phone:</b> use Instagram's download link to save the ZIP on your phone; it will be in your <b>Downloads</b> folder.</li><li><b>Choose the file:</b> tap <b>1 · JSON</b> and <b>2 · HTML</b> in the <b>JSON + HTML</b> option at the top and select both ZIPs from Downloads — that gives the most accurate information (only one file also works). Drag &amp; drop does not work on phones. If your export came in several ZIP parts, select all parts together.</li><li><b>The phone layout looks different:</b> just like the Instagram app — <b>Home, Search, Reels, Messages, ★ Feedback and Profile</b> tabs at the bottom, notifications and the ☰ menu (Feedback is in there too) at the top. Tap any option and only that screen opens — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh.</li></ol><p class=\"phone-note\"><b>Want an app-like icon?</b> In Chrome tap the ⋮ menu → <b>Add to Home screen</b>; in Safari tap Share → <b>Add to Home Screen</b> — then it opens in one tap. A <b>big ZIP</b> may take a little longer to open on a phone, so do not close the tab; for a very large file, a laptop/Windows PC will open it faster.</p>",
+    hi: "<ol><li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li><li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li><li><b>File chuno:</b> upar <b>JSON + HTML</b> wale option me <b>1 · JSON</b> aur <b>2 · HTML</b> tap karke Downloads se dono ZIP select kar do — isse sabse accurate information milegi (sirf ek file bhi chalegi). Phone par drag &amp; drop nahi chalta. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li><li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Search, Reels, Messages, ★ Feedback, Profile</b> tabs aur upar notifications aur ☰ menu (Feedback usme bhi hai). Kisi option par tap karte hi sirf wohi screen khulegi — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh).</li></ol><p class=\"phone-note\"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p>" },
   lock: { en: "Lock", hi: "Lock karo" },
   wipe: { en: "Wipe data", hi: "Data wipe karo" },
   lockTipTitle: { en: "What happens when you lock?", hi: "Lock karne par kya hoga?" },
@@ -1238,6 +1323,7 @@ function setLang(l){
   if (typeof showLockScreen === "function" && $("lockscreen") &&
       $("lockscreen").classList.contains("on") && SEC.locked) showLockScreen();
   if (typeof refreshHoverTip === "function") refreshHoverTip();
+  if (typeof renderBoth === "function" && $("startBoth")) renderBoth();
   if (typeof S !== "undefined" && S && S.threads && $("app").classList.contains("on")){
     renderProfileSub();
     renderLoadReport();
@@ -1457,7 +1543,9 @@ function freshState(){
     globalSearch: "", searchLimit: 60, searchSort: "best", searchIndex: null,
     highlightMsg: null, threadRange: null,
     report: { totalFiles: 0, messageFiles: 0, rawMessages: 0, dupMessages: 0,
-              failed: [], emptyThreads: 0 },
+              failed: [], emptyThreads: 0,
+              jsonFiles: 0, htmlFiles: 0, jsonMessages: 0, htmlMessages: 0,
+              crossDup: 0, crossDupEvents: 0, htmlOnlyMessages: 0, jsonOnlyMessages: 0 },
     tlSearch: "", tlType: "all", tlLimit: 300,
     ovFilter: "all", ovSearch: "", ovOpen: null, ovShow: {},
     likeFilter: "likes", likeSearch: "", likeLimit: 300,
@@ -1763,6 +1851,9 @@ async function loadFiles(fileList){
       var x = extOf(e.path);
       return x === "json" || x === "html" || x === "htm" || x === "txt";
     });
+    S.report.jsonFiles = textEntries.filter(function(e){ return extOf(e.path) === "json"; }).length;
+    S.report.htmlFiles = textEntries.filter(function(e){
+      var x = extOf(e.path); return x === "html" || x === "htm"; }).length;
     var otherCount = entries.length - textEntries.length -
       entries.filter(function(e){ return isMediaExt(extOf(e.path)); }).length;
 
@@ -1880,6 +1971,81 @@ function participantNames(json){
   }
   return out;
 }
+/* ---- JSON + HTML dono mile to merge helpers ----
+   Dono exports ke root folder ke naam alag hote hain (timestamp wale), isliye
+   chat ki pehchan messages/inbox/<thread> wale hisse se banti hai — tabhi
+   JSON wali chat aur HTML wali wahi chat ek ho jati hai, do nahi dikhti. */
+function canonicalThreadKey(folder){
+  var pth = normPath(folder);
+  var m = /(?:^|\/)(messages\/(?:inbox|message_requests|archived_threads|filtered_threads|ai_conversations)\/[^\/]+)/.exec(pth);
+  if (m) return "thread|" + m[1];
+  m = /(?:^|\/)((?:inbox|message_requests|archived_threads|filtered_threads)\/[^\/]+)/.exec(pth);
+  if (m) return "thread|messages/" + m[1];
+  var base = baseName(pth);
+  if (!base || base === "inbox" || base === "messages" || base === "message_requests") return "";
+  return "thread|" + base;
+}
+function normMsgText(t){
+  return String(t || "").toLowerCase().replace(/\uFE0F/g, "")
+    .replace(/\s+/g, " ").trim().replace(/^you /, "").replace(/\.+$/, "");
+}
+function shareCode(link){
+  if (!link) return "";
+  var m = /instagram\.com\/(?:reels?|p|tv)\/([^\/?#]+)/i.exec(String(link));
+  return m ? m[1].toLowerCase() : "";
+}
+function mediaBases(m){
+  return m.photos.concat(m.videos).concat(m.audio).map(function(u){ return baseName(normPath(u)); });
+}
+/* JSON aur HTML me wahi message hai kya? HTML me time aksar minute tak hi
+   hota hai (seconds nahi), isliye 61 second tak ka farak chalega — par
+   match 1-to-1 hota hai, isliye asli do "ok" messages merge nahi honge. */
+function messagesMatchCross(a, b){
+  if (a.ts && b.ts && Math.abs(a.ts - b.ts) > 61000) return false;
+  var sa = normMsgText(a.sender), sb = normMsgText(b.sender);
+  if (sa && sb && sa !== sb) return false;
+  var ca = a.share ? shareCode(a.share.link) : "", cb = b.share ? shareCode(b.share.link) : "";
+  if (ca && cb && ca === cb) return true;
+  var ma = mediaBases(a), mb = mediaBases(b);
+  var mediaOverlap = ma.some(function(x){ return mb.indexOf(x) !== -1; });
+  var ta = normMsgText(a.text), tb = normMsgText(b.text);
+  if (ta && tb) return ta === tb && (!(ma.length && mb.length) || mediaOverlap);
+  if (ta || tb) return mediaOverlap;
+  if (mediaOverlap) return true;
+  return !!(a.type && a.type !== "Generic" && a.type === b.type &&
+            a.callDuration != null && a.callDuration === b.callDuration);
+}
+/* Dono me mila message: JSON wali zyada detail rakho, jo HTML me extra
+   hai (text/media/share/reaction) wo bhi jod do — kuch miss na ho. */
+function mergeCrossMsg(kept, extra){
+  var base = kept.src === "json" ? kept : extra;
+  var other = base === kept ? extra : kept;
+  kept.text = base.text || other.text || "";
+  kept.sender = base.sender || other.sender || "";
+  kept.ts = base.ts || other.ts || null;
+  kept.type = base.type || other.type || "Generic";
+  kept.callDuration = base.callDuration != null ? base.callDuration : other.callDuration;
+  ["photos", "videos", "audio"].forEach(function(k){
+    var seenB = dict(), out = [];
+    (base[k] || []).concat(other[k] || []).forEach(function(u){
+      var bn = baseName(normPath(u));
+      if (!seenB[bn]){ seenB[bn] = 1; out.push(u); }
+    });
+    kept[k] = out;
+  });
+  if (base.share && other.share){
+    kept.share = { link: base.share.link || other.share.link,
+      text: (base.share.text || "").length >= (other.share.text || "").length
+        ? base.share.text : other.share.text };
+  } else kept.share = base.share || other.share || null;
+  var seenR = dict(), reacts = [];
+  (base.reactions || []).concat(other.reactions || []).forEach(function(r){
+    var k = (r.reaction || "") + "|" + (r.actor || "");
+    if (!seenR[k]){ seenR[k] = 1; reacts.push(r); }
+  });
+  kept.reactions = reacts;
+  kept.src = base.src;
+}
 function parseThread(path, json){
   /* json ya to {participants,messages,title} hai, ya seedha messages ki array */
   var msgsIn = Array.isArray(json) ? json : (json.messages || []);
@@ -1890,8 +2056,9 @@ function parseThread(path, json){
   /* ZIP/folder me folder hi chat ki pehchan hai (message_1..message_10 ek hi chat).
      Sirf alag-alag JSON files chuni hon to har chat ka message_1.json ek hi naam ka
      hota hai — tab participants+title se alag rakho, warna chats aapas me ghul jayengi. */
-  var key = hasFolder ? normPath(folder)
-    : "flat|" + parts.slice().sort().join("|").toLowerCase() + "|" + title.toLowerCase();
+  var ck = hasFolder ? canonicalThreadKey(folder) : "";
+  var key = ck || ("flat|" + (title ? title.toLowerCase()
+    : parts.slice().sort().join("|").toLowerCase()));
   var t = threadMap[key];
   if (!t){
     t = { id: key, title: "", titleVariants: [], threadPath: "",
@@ -1918,7 +2085,7 @@ function parseThread(path, json){
       sender: fix(m.sender_name || m.sender || m.author || ""),
       text: fix(m.content != null ? m.content : (m.text || "")),
       photos: [], videos: [], audio: [], share: null, reactions: [],
-      type: m.type || "Generic",
+      type: m.type || "Generic", src: "json",
       callDuration: m.call_duration != null ? m.call_duration : null
     };
     function addUri(uri){
@@ -1951,7 +2118,9 @@ function parseThread(path, json){
       if (!S.mediaMeta[np]) S.mediaMeta[np] = { ts: msg.ts, caption: "", kind: "chat" };
     });
     t.messages.push(msg);
+    t.hasJson = true;
     S.report.rawMessages++;
+    S.report.jsonMessages++;
   });
 }
 
@@ -2001,7 +2170,7 @@ function parseMediaJson(path, json){
       var np = normPath(node.uri);
       var kind = /(reel|igtv)/.test(path) ? "reel" : /stor/.test(path) ? "story" : "post";
       S.mediaMeta[np] = { ts: ts, caption: fix(node.title || ""), kind: kind };
-      if (ts) S.events.push({ ts: ts, type: kind, sub: kind === "reel" ? "reel" : isVideoExt(extOf(node.uri)) ? "video" : "image",
+      if (ts) S.events.push({ src: "json", ts: ts, type: kind, sub: kind === "reel" ? "reel" : isVideoExt(extOf(node.uri)) ? "video" : "image",
         title: kind === "reel" ? "Reel post ki" : kind === "story" ? "Story lagayi" : "Post kiya",
         titleEn: kind === "reel" ? "Posted a reel" : kind === "story" ? "Added a story" : "Made a post",
         detail: fix(node.title || ""), href: null, person: "" });
@@ -2050,7 +2219,7 @@ function genericEvents(path, json){
         var key = ts + "|" + text;
         if (!seen[key]){
           seen[key] = 1; count++;
-          S.events.push({ ts: ts, type: "other", title: text || label, detail: label, href: href, person: "" });
+          S.events.push({ src: "json-generic", ts: ts, type: "other", title: text || label, detail: label, href: href, person: "" });
         }
       }
     }
@@ -2259,7 +2428,7 @@ function parseHtmlFile(rec){
         }
         return { ts: r.ts, sender: fix(sender), text: fix(lines.join("\n")),
                  photos: r.photos, videos: r.videos, audio: r.audio,
-                 share: r.share, reactions: [], type: "Generic", callDuration: null };
+                 share: r.share, reactions: [], type: "Generic", src: "html", callDuration: null };
       }).filter(function(m){
         return m.text || m.photos.length || m.videos.length || m.audio.length || m.share || m.sender;
       });
@@ -2274,8 +2443,9 @@ function parseHtmlFile(rec){
         });
         var docTitle = fix((doc.title || "").trim());
         if (/^(messages?|instagram|inbox|direct)$/i.test(docTitle)) docTitle = "";
-        var key = folder ? normPath(folder)
-          : "flat|" + senders.slice().sort().join("|").toLowerCase() + "|" + docTitle.toLowerCase();
+        var ck2 = folder ? canonicalThreadKey(folder) : "";
+        var key = ck2 || ("flat|" + (docTitle ? docTitle.toLowerCase()
+          : senders.slice().sort().join("|").toLowerCase()));
         var t = threadMap[key];
         if (!t){
           t = { id: key, title: docTitle || fix(baseName(folder || rec.path).replace(/[_-]+/g, " ")),
@@ -2289,13 +2459,81 @@ function parseHtmlFile(rec){
         }
         msgs.forEach(function(m){
           t.messages.push(m);
+          t.hasHtml = true;
           S.report.rawMessages++;
+          S.report.htmlMessages++;
           if (m.sender && t.participants.indexOf(m.sender) === -1) t.participants.push(m.sender);
         });
         S.report.messageFiles++;
         return;
       }
     }
+  }
+
+  /* HTML me bhi followers / likes / comments / saved / profile ko wahi
+     lists me daalo jisme JSON jata hai — tabhi dono files milne par
+     info poori hoti hai, sirf Timeline ki generic line nahi banti. */
+  var htmlBase = baseName(p);
+  var htmlKind = /^followers/.test(htmlBase) ? "followers"
+    : /^following/.test(htmlBase) ? "following"
+    : /former.*(user|name)|username.*change|profile_change/.test(p) ? "former"
+    : /(personal_information|profile)/.test(p) && !/photo/.test(p) ? "profile"
+    : /liked|likes/.test(p) && !/stor/.test(p) ? "likes"
+    : /comment/.test(p) ? "comments"
+    : /saved/.test(p) ? "saved" : "";
+  if (htmlKind && doc.body){
+    var foundHtml = 0;
+    if (htmlKind === "profile" || htmlKind === "former"){
+      var plines = htmlTextLines(doc.body);
+      for (var pi = 0; pi < plines.length - 1; pi++){
+        var lab = plines[pi].toLowerCase(), val = plines[pi + 1];
+        if (!val || val.length > 80) continue;
+        if (/former|previous|old/.test(lab) && /user ?name/.test(lab)){
+          addFormerUsername(val, null); foundHtml++;
+        } else if (lab === "username" || lab === "user name"){
+          if (htmlKind === "former") addFormerUsername(val, null);
+          else if (!S.profile.username) S.profile.username = val.replace(/^@/, "");
+          foundHtml++;
+        } else if (lab === "name" && htmlKind === "profile"){
+          if (!S.profile.name) S.profile.name = val;
+          foundHtml++;
+        }
+      }
+    } else {
+      doc.querySelectorAll("a[href]").forEach(function(a){
+        var href = a.getAttribute("href") || "";
+        var text = fix((a.textContent || "").trim());
+        var um = /instagram\.com\/([^\/?#]+)/i.exec(href);
+        var uname = um && !/^(p|reel|reels|tv|stories|explore|accounts|direct)$/i.test(um[1])
+          ? decodeURIComponentSafe(um[1]) : "";
+        var ctx = a.parentElement ? htmlTextLines(a.parentElement) : [];
+        var ts2 = null;
+        ctx.forEach(function(line){
+          if (ts2 == null && line.length <= 60) ts2 = parseHtmlDate(line);
+        });
+        if (htmlKind === "followers" || htmlKind === "following"){
+          var nm = text || uname;
+          if (nm && nm.length <= 80){
+            S[htmlKind].push({ name: nm, href: href, ts: ts2 }); foundHtml++;
+          }
+        } else if (htmlKind === "likes" || htmlKind === "saved"){
+          var acc = text || uname;
+          if (acc && acc.length <= 80){
+            S[htmlKind].push({ account: acc, href: href, ts: ts2 }); foundHtml++;
+          }
+        } else if (htmlKind === "comments"){
+          var cands = ctx.filter(function(line){
+            return line !== text && !(line.length <= 60 && parseHtmlDate(line) != null) &&
+              !/^(comment|comments|media owner|owner)$/i.test(line);
+          }).sort(function(x, y){ return y.length - x.length; });
+          if (cands.length){
+            S.comments.push({ text: fix(cands[0]), owner: uname || text, href: href, ts: ts2 });
+            foundHtml++;
+          }
+        }
+      });
+    }
+    if (foundHtml) return;
   }
 
   /* generic: links + nearby date */
@@ -2310,7 +2548,7 @@ function parseHtmlFile(rec){
     if (ts != null && (text || href)){
       var key = ts + "|" + text + "|" + href;
       if (seen[key]) return; seen[key] = 1;
-      S.events.push({ ts: ts, type: "other", title: fix(text) || label, detail: label, href: href, person: "" });
+      S.events.push({ src: "html-generic", ts: ts, type: "other", title: fix(text) || label, detail: label, href: href, person: "" });
     }
   });
 }
@@ -2320,14 +2558,73 @@ function finishParse(){
      sab kuch ek jaisa ho (export ke do parts me same message) — videos/voice/
      call bhi key me hain, taaki asli alag messages na hatein. */
   S.threads.forEach(function(t){
+    /* 1) ek hi format ke andar exact duplicate (export ke do parts) */
     var seen = dict();
     t.messages = t.messages.filter(function(m){
-      var k = [m.ts, m.sender, m.text, m.type || "", m.callDuration || "",
-               m.photos.join(","), m.videos.join(","), m.audio.join(","),
-               m.share ? (m.share.link || "") + "|" + (m.share.text || "") : ""].join("|");
+      /* HTML me time minute tak hi hota hai: ek hi minute me bheje do asli
+         "ok" ek jaise dikhte hain — unhe duplicate samajh kar mat hatao.
+         JSON bhi ho to cross-match ginti sahi kar dega. */
+      if (m.src === "html" && m.ts && m.ts % 60000 === 0 &&
+          !m.photos.length && !m.videos.length && !m.audio.length && !m.share &&
+          (!m.type || m.type === "Generic")) return true;
+      var k = [m.src || "", m.ts, normMsgText(m.sender), normMsgText(m.text),
+               m.type || "", m.callDuration || "",
+               m.photos.map(function(u){ return baseName(normPath(u)); }).sort().join(","),
+               m.videos.map(function(u){ return baseName(normPath(u)); }).sort().join(","),
+               m.audio.map(function(u){ return baseName(normPath(u)); }).sort().join(","),
+               m.share ? (shareCode(m.share.link) || normMsgText(m.share.text)) : ""].join("|");
       if (seen[k]){ S.report.dupMessages++; return false; }
       seen[k] = 1; return true;
     });
+    /* 2) JSON + HTML dono me wahi message: 1-to-1 mila kar ek kar do,
+       zyada detail wali info rakho. Jo sirf ek file me hai wo reh jata
+       hai — dono files se kuch miss nahi hota. */
+    t.messages.sort(function(a, b){
+      return (a.ts || 0) - (b.ts || 0) ||
+        ((a.src === "json" ? 0 : 1) - (b.src === "json" ? 0 : 1));
+    });
+    if (t.hasJson && t.hasHtml){
+      var buckets = dict(), kept = [];
+      t.messages.forEach(function(m){
+        var cands = [];
+        if (m.ts){
+          var minute = Math.floor(m.ts / 60000);
+          [minute - 1, minute, minute + 1].forEach(function(bk){
+            (buckets[bk] || []).forEach(function(c){
+              if (!c._paired && c.src && m.src && c.src !== m.src &&
+                  messagesMatchCross(c, m)) cands.push(c);
+            });
+          });
+        } else {
+          kept.forEach(function(c){
+            if (!c._paired && c.src && m.src && c.src !== m.src &&
+                messagesMatchCross(c, m)) cands.push(c);
+          });
+        }
+        cands.sort(function(a, b){
+          return Math.abs((a.ts || 0) - (m.ts || 0)) - Math.abs((b.ts || 0) - (m.ts || 0));
+        });
+        var match = cands[0] || null;
+        if (match){
+          match._paired = 1;
+          S.report.dupMessages++;
+          S.report.crossDup = (S.report.crossDup || 0) + 1;
+          mergeCrossMsg(match, m);
+        } else {
+          kept.push(m);
+          if (m.ts){
+            var bk2 = Math.floor(m.ts / 60000);
+            (buckets[bk2] = buckets[bk2] || []).push(m);
+          }
+        }
+      });
+      t.messages = kept;
+      t.messages.forEach(function(m){
+        if (m._paired) delete m._paired;
+        else if (m.src === "html") S.report.htmlOnlyMessages = (S.report.htmlOnlyMessages || 0) + 1;
+        else if (m.src === "json") S.report.jsonOnlyMessages = (S.report.jsonOnlyMessages || 0) + 1;
+      });
+    }
     t.messages.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
     if (!t.title) t.title = t.participants.join(", ") || "Chat";
   });
@@ -2434,18 +2731,39 @@ function finishParse(){
   });
 
   /* dedupe people lists */
+  function richFirst(arr){
+    return arr.slice().sort(function(a, b){
+      return ((b.ts ? 2 : 0) + (b.href ? 1 : 0)) - ((a.ts ? 2 : 0) + (a.href ? 1 : 0));
+    });
+  }
   function dedupePeople(arr){
     var seen = dict();
-    return arr.filter(function(x){
+    return richFirst(arr).filter(function(x){
       var k = x.name.toLowerCase();
+      if (seen[k]) return false; seen[k] = 1; return true;
+    }).sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+  }
+  function dedupeList(arr, keyFn){
+    var seen = dict();
+    return richFirst(arr).filter(function(x){
+      var k = keyFn(x);
       if (seen[k]) return false; seen[k] = 1; return true;
     }).sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
   }
   S.followers = dedupePeople(S.followers);
   S.following = dedupePeople(S.following);
-  S.likes.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
-  S.comments.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
-  S.saved.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+  /* JSON + HTML dono me wahi like/save/comment do baar na dikhe */
+  function accountKey(x){
+    return (x.account || "").toLowerCase() + "|" +
+      (x.href ? (shareCode(x.href) || String(x.href).toLowerCase().replace(/[?#].*$/, "")) : "") +
+      "|" + (x.ts ? Math.floor(x.ts / 60000) : "");
+  }
+  S.likes = dedupeList(S.likes, accountKey);
+  S.saved = dedupeList(S.saved, accountKey);
+  S.comments = dedupeList(S.comments, function(x){
+    return normMsgText(x.text) + "|" + (x.owner || "").toLowerCase() + "|" +
+      (x.ts ? Math.floor(x.ts / 60000) : "");
+  });
 
   /* gallery ke liye chat media par naam lagao (kisne bheja, kiske saath chat) */
   S.threads.forEach(function(t){
@@ -2484,6 +2802,40 @@ function finishParse(){
   S.following.forEach(function(f){
     if (f.ts) S.events.push({ ts: f.ts, type: "following", title: f.name + " ko follow kiya", titleEn: "You followed " + f.name, detail: "", href: f.href, person: f.name });
   });
+  /* HTML ki generic timeline entries jo JSON ki structured info se
+     duplicate hain (wahi link / wahi title, wahi minute) — hata do,
+     warna Timeline me har cheez do baar dikhegi. */
+  (function(){
+    function normHref(h){
+      return String(h || "").toLowerCase().replace(/[?#].*$/, "").replace(/\/$/, "");
+    }
+    var byHref = dict(), byTitle = dict();
+    S.events.forEach(function(e){
+      if (e.src === "html-generic") return;
+      if (e.href){
+        var hk = normHref(e.href);
+        (byHref[hk] = byHref[hk] || []).push(e.ts || 0);
+      }
+      var tk = normMsgText(e.title);
+      if (tk && e.ts) byTitle[tk + "|" + Math.floor(e.ts / 60000)] = 1;
+    });
+    S.events = S.events.filter(function(e){
+      if (e.src !== "html-generic") return true;
+      var dup = false;
+      if (e.href && e.ts){
+        var list = byHref[normHref(e.href)] || [];
+        dup = list.some(function(ts){ return ts && Math.abs(ts - e.ts) <= 61000; });
+      }
+      if (!dup && e.ts){
+        var tk = normMsgText(e.title), minute = Math.floor(e.ts / 60000);
+        dup = !!(tk && (byTitle[tk + "|" + (minute - 1)] ||
+                        byTitle[tk + "|" + minute] ||
+                        byTitle[tk + "|" + (minute + 1)]));
+      }
+      if (dup) S.report.crossDupEvents = (S.report.crossDupEvents || 0) + 1;
+      return !dup;
+    });
+  })();
   S.events.sort(function(a, b){ return b.ts - a.ts; });
 }
 /* ---------------- period controls ---------------- */
@@ -2900,6 +3252,32 @@ function renderLoadReport(){
     " — " + fmtNum(r.messageFiles) + L(" chat files and ", " chat files aur kul ") + fmtNum(r.totalFiles) + L(" files in total were read.", " files padhi gayi.") +
     (r.dupMessages ? " " + fmtNum(r.dupMessages) + L(" duplicate messages removed (same message in two parts).", " duplicate messages hataye (do parts me same message tha).") : "") +
     (r.emptyThreads ? " " + fmtNum(r.emptyThreads) + L(" empty chat(s) had no messages.", " khaali chat(s) me koi message nahi tha.") : "");
+  if (r.jsonFiles && r.htmlFiles){
+    html += '<div class="both-line">✓ <b>' +
+      L("JSON + HTML both merged — most accurate.", "JSON + HTML dono mila diye — sabse accurate.") +
+      "</b> " + fmtNum(r.jsonFiles) + " JSON + " + fmtNum(r.htmlFiles) + " HTML " +
+      L("files read · ", "files padhi · ") +
+      fmtNum(r.jsonMessages || 0) + L(" messages in JSON, ", " messages JSON me, ") +
+      fmtNum(r.htmlMessages || 0) + L(" in HTML · ", " HTML me · ") +
+      fmtNum(r.crossDup || 0) +
+      L(" same messages were in both files (shown once, keeping the richer details)",
+        " same messages dono files me the (ek baar dikhaye, zyada detail wali info rakhi)") +
+      (r.htmlOnlyMessages ? " · " + fmtNum(r.htmlOnlyMessages) +
+        L(" extra messages found only in HTML were added",
+          " extra messages sirf HTML me mile, wo bhi add kar diye") : "") +
+      (r.jsonOnlyMessages ? " · " + fmtNum(r.jsonOnlyMessages) +
+        L(" messages found only in JSON were kept",
+          " messages sirf JSON me mile, wo bhi rakhe") : "") +
+      L(". Nothing from either file was dropped.", ". Dono files se kuch bhi drop nahi kiya.") +
+      "</div>";
+  } else if (r.jsonFiles || r.htmlFiles){
+    html += '<div class="one-line">' + (r.jsonFiles
+      ? L("Only the <b>JSON</b> file was given — that works fine. Add the <b>HTML</b> file too (request the data once more in HTML format, then select both at the start) and anything JSON missed will be filled in — that is the most accurate way.",
+          "Sirf <b>JSON</b> file mili — bilkul chalega. <b>HTML</b> wali file bhi add kar do (data ek baar HTML format me maang kar, starting me dono select karo) to jo JSON me miss hua wo bhi aa jayega — yahi sabse accurate tareeka hai.")
+      : L("Only the <b>HTML</b> file was given — that works fine. Add the <b>JSON</b> file too (request the data once more in JSON format, then select both at the start) and anything HTML missed will be filled in — that is the most accurate way.",
+          "Sirf <b>HTML</b> file mili — bilkul chalega. <b>JSON</b> wali file bhi add kar do (data ek baar JSON format me maang kar, starting me dono select karo) to jo HTML me miss hua wo bhi aa jayega — yahi sabse accurate tareeka hai.")) +
+      "</div>";
+  }
   warnings.forEach(function(w){ html += "<div>" + esc(w) + "</div>"; });
   if (failedMsgs.length)
     html += "<ul>" + failedMsgs.slice(0, 8).map(function(f){
@@ -3660,6 +4038,9 @@ function connDetailHtml(r){
   }
   return '<div class="ov-detail" data-ovdetail-panel="' + esc(r.t.id) + '">' +
     "<h4>" + esc(L("Relation detail — ", "Relation detail — ") + r.name) + "</h4>" +
+    '<button type="button" class="btn primary ov-chatbtn" data-open-thread="' + esc(r.t.id) + '">' +
+      esc(L("Open chat with ", "Chat kholo — ") + r.name) + " ›</button>" +
+    '<div style="height:12px"></div>' +
     '<div class="ov-grid">' +
       cell(L("Relation type", "Relation type"), connCatLabel(r.cat),
            L("Connection score ", "Connection score ") + r.score + "/100 · " + connScoreLabel(r.score)) +
@@ -3728,7 +4109,8 @@ function connRowHtml(r, kind, rank){
   var open = S.ovOpen === kind + "|" + r.t.id;
   var medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "";
   return '<div class="ovrow" data-ovrow="' + esc(kind + "|" + r.t.id) + '"><div class="ovrow-top">' +
-    '<button type="button" class="ov-main" data-open-thread="' + esc(r.t.id) + '">' +
+    '<button type="button" class="ov-main" data-open-thread="' + esc(r.t.id) +
+      '" aria-label="' + esc(L("Open chat with ", "Chat kholo — ") + r.name) + '">' +
       (rank ? '<span class="ov-rank' + (rank <= 3 ? " r" + rank : "") + '" aria-label="' +
               esc(L("Rank ", "Rank ") + rank) + '">' + (medal || rank) + "</span>" : "") +
       avatarHtml(r.name) +
@@ -3743,7 +4125,8 @@ function connRowHtml(r, kind, rank){
         '<span class="ov-split" aria-hidden="true"><i style="width:' + r.sentPct + '%"></i></span>' +
       "</span>" +
       '<span class="ov-score"><span class="sc">' + r.score + "/100</span>" +
-        '<span class="sclab">' + esc(connScoreLabel(r.score)) + "</span></span>" +
+        '<span class="sclab">' + esc(connScoreLabel(r.score)) + "</span>" +
+        '<span class="ov-openchat">' + esc(L("Open chat ›", "Chat kholo ›")) + "</span></span>" +
     "</button>" +
     '<button type="button" class="ov-toggle" data-ovdetail="' + esc(kind + "|" + r.t.id) +
       '" aria-expanded="' + (open ? "true" : "false") + '" aria-label="' +
@@ -3844,8 +4227,8 @@ function renderOverview(v){
       esc(L("Overview — your connections", "Overview — tumhare connections")) +
       ' <span class="ov-count">' + esc(periodLabel()) + "</span></h3>" +
       '<p class="hint">' + L(
-        "Who you have a mutual conversation with, who is one-sided, who totally ignores you but you still keep texting them — and a connection score for everyone, from messages sent and received. Tap a name to open the chat; tap <b>+</b> for that person's full relation detail.",
-        "Kiske saath mutual conversation hai, kiske saath one-sided text hai, kaun totally ignore karta hai phir bhi tum wahi text karte rehte ho — aur bheje/mile messages se har kisi ka connection score. Naam par tap karte hi chat khulegi; <b>+</b> dabane par us insaan ki poori relation detail dikhegi.") + "</p>" +
+        "Who you have a mutual conversation with, who is one-sided, who totally ignores you but you still keep texting them — and a connection score for everyone, from messages sent and received. <b>Tap any person / row and their chat opens directly</b>; tap <b>+</b> only for that person's relation detail.",
+        "Kiske saath mutual conversation hai, kiske saath one-sided text hai, kaun totally ignore karta hai phir bhi tum wahi text karte rehte ho — aur bheje/mile messages se har kisi ka connection score. <b>Kisi bhi insaan / row par tap karte hi uski chat seedha khul jayegi</b>; <b>+</b> dabane par sirf us insaan ki relation detail dikhegi.") + "</p>" +
       '<p class="hint">' + L(
         "Only real messages count (real text, photo, video, voice, reel share) — “Liked a message” and emoji-only messages do not. Group chats (" + fmtNum(conn.groups) + ") are not in this list" +
         (smallCount ? ", and " + fmtNum(smallCount) + " chat(s) with under 4 messages are too small to label mutual/one-sided (they are still in the scoreboard)" : "") +
@@ -3892,8 +4275,8 @@ function renderOverview(v){
     "</div>" +
     ovSection("score",
       L("Connection Scoreboard — best connection on top", "Connection Scoreboard — best connection sabse upar"),
-      esc(L("Ranked by connection score. 🥇🥈🥉 are your top 3. Every row shows sent, received and score; tap + for ratio, last chat, active days, who starts and the full score explanation.",
-            "Connection score ke hisaab se rank. 🥇🥈🥉 tumhare top 3 hain. Har row me bheje, mile aur score dikhta hai; ratio, last chat, active days, kaun start karta hai aur score ki poori wajah ke liye + dabao.")),
+      esc(L("Ranked by connection score. 🥇🥈🥉 are your top 3. Tap any row and that person's chat opens directly. Tap + only for relation detail — ratio, last chat, active days, who starts and the full score explanation.",
+            "Connection score ke hisaab se rank. 🥇🥈🥉 tumhare top 3 hain. Kisi bhi row par tap karte hi us insaan ki chat seedha khul jayegi. Sirf relation detail ke liye + dabao — ratio, last chat, active days, kaun start karta hai aur score ki poori wajah.")),
       byScore,
       L("No 1-to-1 chats found in this period.", "Is period me koi 1-to-1 chat nahi mili.")) +
     ovSection("mutual",
@@ -3981,7 +4364,9 @@ function renderOverview(v){
     });
   });
   v.querySelectorAll("[data-open-thread]").forEach(function(b){
-    b.addEventListener("click", function(){
+    b.addEventListener("click", function(ev){
+      /* + wala button sirf detail ke liye hai, chat nahi kholega */
+      if (ev.target && ev.target.closest && ev.target.closest("[data-ovdetail]")) return;
       navBegin();
       S.selectedThread = b.getAttribute("data-open-thread");
       S.quick = "all"; S.chatType = "all"; S.mediaType = "all";
@@ -4014,7 +4399,9 @@ function renderOverview(v){
     });
   });
   v.querySelectorAll("[data-ovdetail]").forEach(function(b){
-    b.addEventListener("click", function(){
+    b.addEventListener("click", function(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
       var id = b.getAttribute("data-ovdetail");
       S.ovOpen = S.ovOpen === id ? null : id;
       renderView();
@@ -5454,6 +5841,12 @@ var SHORT_TIPS = {
               "Poora page Hinglish me ho jayega. Chats waisi hi rahengi."],
   "id:pickFiles": ["Choose the Instagram ZIP (JSON/HTML also work). It opens only in this browser, never uploaded. Several ZIP parts? Select all together.",
                    "Instagram wali ZIP chuno (JSON/HTML bhi chalega). File sirf browser me khulti hai, upload nahi hoti. Kai ZIP parts hon to saare ek saath select karo."],
+  "id:pickJson": ["Select the ZIP you downloaded in JSON format (several parts? select all). Then select the HTML one too — both together are most accurate. Only JSON also works.",
+                  "JSON format me download ki hui ZIP select karo (kai parts hon to saare). Phir HTML wali bhi select karo — dono saath sabse accurate. Sirf JSON bhi chalega."],
+  "id:pickHtml": ["Select the ZIP you downloaded in HTML format (several parts? select all). Whatever JSON missed, this fills in. Only HTML also works.",
+                  "HTML format me download ki hui ZIP select karo (kai parts hon to saare). Jo JSON me miss hua, ye bhar degi. Sirf HTML bhi chalega."],
+  "id:startBoth": ["Opens both files merged: same message shows once, anything only in one file is still added. Nothing is uploaded.",
+                   "Dono files mila kar khulegi: same message ek baar dikhega, jo sirf ek file me hai wo bhi add hoga. Kuch upload nahi hota."],
   "id:pickFolder": ["Already unzipped the export? Choose that folder.",
                     "ZIP khol rakhi hai? Wo folder chuno."],
   "id:drop": ["Drag your Instagram ZIP here, or use the buttons. Nothing is uploaded.",
@@ -5923,6 +6316,41 @@ function renderFeedbackLanding(){
   wireFeedback(el);
 }
 
+/* ---------------- starting wala JSON + HTML dono option ---------------- */
+var BOTH_FILES = { json: [], html: [] };
+function renderBoth(){
+  if (!BOTH_FILES || !$("startBoth")) return;
+  var j = BOTH_FILES.json, h = BOTH_FILES.html;
+  $("pickJson").classList.toggle("done", !!j.length);
+  $("pickHtml").classList.toggle("done", !!h.length);
+  $("jsonSlotSub").textContent = j.length
+    ? "✓ " + j.map(function(f){ return f.name; }).join(", ")
+    : L("ZIP in JSON format", "JSON format wali ZIP");
+  $("htmlSlotSub").textContent = h.length
+    ? "✓ " + h.map(function(f){ return f.name; }).join(", ")
+    : L("ZIP in HTML format", "HTML format wali ZIP");
+  var btn = $("startBoth");
+  btn.disabled = !(j.length || h.length);
+  btn.textContent = (j.length && h.length)
+    ? L("View both merged — most accurate ✓", "Dono mila kar dekho — sabse accurate ✓")
+    : j.length
+      ? L("View with JSON only (HTML can be added too)", "Sirf JSON se dekho (HTML bhi add kar sakte ho)")
+      : h.length
+        ? L("View with HTML only (JSON can be added too)", "Sirf HTML se dekho (JSON bhi add kar sakte ho)")
+        : L("View both merged", "Dono mila kar dekho");
+  $("bothStatus").textContent = (j.length && h.length)
+    ? L("Both selected ✓ — tap the button above. The same message will show once; anything only in one file will still be added.",
+        "Dono select ho gaye ✓ — upar wala button dabao. Same message ek baar dikhega; jo sirf ek file me hai wo bhi add ho jayega.")
+    : j.length
+      ? L("JSON selected ✓. Add the HTML file too for the most accurate information — or start with JSON only, that also works.",
+          "JSON select ho gaya ✓. Sabse accurate information ke liye HTML file bhi add kar do — ya sirf JSON se shuru karo, wo bhi chalega.")
+      : h.length
+        ? L("HTML selected ✓. Add the JSON file too for the most accurate information — or start with HTML only, that also works.",
+            "HTML select ho gaya ✓. Sabse accurate information ke liye JSON file bhi add kar do — ya sirf HTML se shuru karo, wo bhi chalega.")
+        : L("Tip: you can also drag both ZIPs here together.",
+            "Tip: dono ZIP ek saath yahan drag karke bhi daal sakte ho.");
+}
+
 /* ---------------- wire up ---------------- */
 document.addEventListener("DOMContentLoaded", function(){
   applyStaticLang();
@@ -5931,6 +6359,19 @@ document.addEventListener("DOMContentLoaded", function(){
     b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
   });
   var drop = $("drop");
+  $("pickJson").addEventListener("click", function(){ $("jsonInput").click(); });
+  $("pickHtml").addEventListener("click", function(){ $("htmlInput").click(); });
+  $("jsonInput").addEventListener("change", function(e){
+    BOTH_FILES.json = Array.prototype.slice.call(e.target.files); e.target.value = ""; renderBoth();
+  });
+  $("htmlInput").addEventListener("change", function(e){
+    BOTH_FILES.html = Array.prototype.slice.call(e.target.files); e.target.value = ""; renderBoth();
+  });
+  $("startBoth").addEventListener("click", function(){
+    var all = BOTH_FILES.json.concat(BOTH_FILES.html);
+    if (all.length) loadFiles(all);
+  });
+  renderBoth();
   $("pickFiles").addEventListener("click", function(){ $("fileInput").click(); });
   $("pickFolder").addEventListener("click", function(){ $("folderInput").click(); });
   $("fileInput").addEventListener("change", function(e){ loadFiles(e.target.files); e.target.value = ""; });
