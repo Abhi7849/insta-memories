@@ -193,6 +193,96 @@
   .rankrow .grow{flex:1;min-width:0}
   .rankrow .num{font-weight:800;color:var(--accent)}
 
+  /* overview: connection / relation analysis */
+  .ov-panel{margin-bottom:14px}
+  .ov-panel h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ov-count{background:var(--grad);color:#fff;border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:800}
+  .ov-how{margin-top:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+  .ov-how summary{cursor:pointer;font-weight:800;font-size:14px;min-height:28px}
+  .ov-how p,.ov-how li{color:var(--muted);font-size:13.5px;line-height:1.6}
+  .ov-how ul{margin:6px 0;padding-left:19px}
+  .ov-how b{color:var(--ink)}
+  .ov-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:700;margin:2px 0 10px}
+  .ov-legend i{display:inline-block;width:22px;height:8px;border-radius:99px;vertical-align:middle;margin-right:6px}
+  .ov-legend .lg-me{background:linear-gradient(90deg,#d62976,#962fbf)}
+  .ov-legend .lg-them{background:#0095f6}
+  .ovrow{border-bottom:1px solid var(--line);padding:6px 0}
+  .ovrow:last-child{border-bottom:none}
+  .ovrow-top{display:flex;align-items:center;gap:6px}
+  .ov-main{flex:1;min-width:0;display:flex;align-items:center;gap:11px;background:none;border:none;
+    text-align:left;padding:7px 4px;border-radius:10px;color:var(--ink)}
+  .ov-main:hover{background:var(--hover)}
+  .ov-main .avatar{width:42px;height:42px;font-size:16px}
+  .ov-rank{flex:none;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;
+    justify-content:center;font-weight:800;font-size:14px;background:var(--panel2);color:var(--muted);
+    border:1px solid var(--line)}
+  .ov-rank.r1{background:linear-gradient(145deg,#ffe58a,#d4a017);color:#3a2a00;border-color:#ffe58a;
+    box-shadow:0 4px 14px rgba(212,160,23,.45)}
+  .ov-rank.r2{background:linear-gradient(145deg,#f2f2f2,#9aa0a6);color:#222;border-color:#e8e8e8}
+  .ov-rank.r3{background:linear-gradient(145deg,#f0b27a,#a35b22);color:#2e1800;border-color:#f0b27a}
+  .ov-main .grow{flex:1;min-width:0}
+  .ov-nm{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ov-meta{color:var(--muted);font-size:12.8px;line-height:1.5;margin-top:1px;word-break:break-word}
+  .ov-meta b{color:var(--ink)}
+  .ov-split{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#0095f6;margin-top:7px;max-width:520px}
+  .ov-split i{display:block;height:100%;background:linear-gradient(90deg,#d62976,#962fbf)}
+  .ov-score{flex:none;text-align:center;min-width:62px}
+  .ov-score .sc{display:inline-block;background:var(--grad);color:#fff;font-weight:800;font-size:15px;
+    border-radius:99px;padding:4px 11px;line-height:1.25}
+  .ov-score .sclab{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-top:3px;line-height:1.3}
+  .ov-toggle{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel2);color:var(--ink);font-size:16px;font-weight:800}
+  .ov-toggle:hover{background:#363636}
+  .ov-detail{margin:4px 2px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .ov-detail h4{margin:0 0 10px;font-size:14.5px}
+  .ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .ov-cell{background:#000;border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}
+  .ov-cell .k{color:var(--muted);font-size:11.8px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  .ov-cell .v{font-size:16.5px;font-weight:800;margin-top:3px;word-break:break-word}
+  .ov-cell .d{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:2px}
+  .ov-scorebreak{margin-top:13px}
+  .ov-scorebreak h4{margin-bottom:4px}
+  .ov-scorebreak p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 9px}
+  .ov-part{display:grid;grid-template-columns:minmax(118px,190px) 1fr 64px;gap:10px;align-items:center;
+    font-size:13px;font-weight:700;padding:4px 0}
+  .ov-part .track{height:10px;background:#000;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .ov-part .fill{height:100%;background:var(--grad);border-radius:99px;min-width:2px}
+  .ov-part .pts{text-align:right;color:var(--muted)}
+  .ov-subhead{font-size:17px;margin:20px 0 12px}
+  @media (max-width:560px){
+    .ov-score{min-width:54px}
+    .ov-score .sc{font-size:13.5px;padding:4px 8px}
+    .ov-grid{grid-template-columns:1fr 1fr}
+    .ov-part{grid-template-columns:104px 1fr 54px;gap:7px;font-size:12.3px}
+  }
+
+  /* review / feedback (local only — copy ya GitHub issue) */
+  .fb-section{margin-top:18px;text-align:left}
+  .fb-section .hint{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 14px}
+  .fb-stars{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+  .fb-star{background:none;border:none;font-size:34px;line-height:1;padding:4px 3px;color:#4a4457;min-height:48px}
+  .fb-star.on{color:#ffc531;text-shadow:0 2px 12px rgba(255,197,49,.45)}
+  .fb-star:hover{transform:scale(1.12)}
+  .fb-ratinglab{font-weight:800;font-size:14px;margin-left:8px}
+  .fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.fb-grid{grid-template-columns:1fr}}
+  .fb-field label{display:block;font-weight:800;font-size:13.5px;margin-bottom:6px}
+  .fb-field select,.fb-field textarea,.fb-preview{
+    width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+    border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.55;font-family:inherit}
+  .fb-field textarea{min-height:92px;resize:vertical}
+  .fb-field select{min-height:46px}
+  .fb-field select:focus,.fb-field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .fb-previewlab{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+  .fb-preview{min-height:118px;resize:vertical;background:#000;color:var(--muted)}
+  .fb-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .fb-btns .btn{text-decoration:none;justify-content:center}
+  .fb-msg{font-size:13.8px;font-weight:700;line-height:1.55;margin-top:11px;display:none;
+    border-radius:12px;padding:10px 13px}
+  .fb-msg.on{display:block}
+  .fb-msg.ok{background:#123528;color:#8fe3bb;border:1px solid #1f5c40}
+  .fb-msg.err{background:#3a171d;color:#ffb4b4;border:1px solid #5c2430}
+
   /* chats */
   .chatgrid{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
   @media (max-width:820px){.chatgrid{grid-template-columns:1fr}}
@@ -690,7 +780,7 @@
     <div class="hero">
       <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Timeline / Files</b> tabs. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
     </div>
 
     <div class="drop" id="drop" data-tilt>
@@ -748,6 +838,7 @@
         </ul></span>
       </div>
     </div>
+    <div id="feedbackLanding"></div>
     <p class="foot" data-i18n="footNote">Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai.</p>
   </section>
 
@@ -953,8 +1044,8 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Timeline / Files</b> tabs at the top. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Timeline / Files</b> tabs. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
   dropH: { en: "Drop your Instagram data file here", hi: "Apni Instagram data file yahan daalo" },
   dropP: {
     en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. The file opens right here in your browser; it is not uploaded anywhere.",
@@ -1047,6 +1138,7 @@ function setLang(l){
   try { localStorage.setItem("insta-memories-lang", LANG); } catch(e){}
   try { history.replaceState(null, "", "#lang=" + LANG); } catch(e){}
   applyStaticLang();
+  if (typeof renderFeedbackLanding === "function") renderFeedbackLanding();
   if (typeof renderSecDialog === "function" && $("secDialog") &&
       $("secDialog").classList.contains("on")) renderSecDialog();
   if (typeof showLockScreen === "function" && $("lockscreen") &&
@@ -1271,6 +1363,7 @@ function freshState(){
     report: { totalFiles: 0, messageFiles: 0, rawMessages: 0, dupMessages: 0,
               failed: [], emptyThreads: 0 },
     tlSearch: "", tlType: "all", tlLimit: 300,
+    ovFilter: "all", ovSearch: "", ovOpen: null, ovShow: {},
     likeFilter: "likes", likeSearch: "", likeLimit: 300,
     peopleSearch: "",
     mediaFilter: "all", mediaType: "all", mediaSearch: "", mediaLimit: 120,
@@ -2388,6 +2481,7 @@ var NAV_ICONS = {
   heart: '<path d="M12 20.5C6 16.5 3 13.3 3 9.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.8c0 3.5-3 6.7-9 10.7z"/>',
   more: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
 };
 function navIcon(name, size){
@@ -2412,6 +2506,7 @@ var BOTTOM_NAV = [
   { tab: "people",   icon: "profile", label: "Profile" }
 ];
 var TOP_TABS = [
+  { id: "overview", icon: "chart",  label: "Overview" },
   { id: "timeline", icon: "clock",  label: "Timeline" },
   { id: "files",    icon: "folder", label: "Files" }
 ];
@@ -2489,7 +2584,7 @@ function renderStories(){
   hydrateMedia(row);
 }
 function renderTabs(){
-  var counts = { timeline: S.events.length, files: S.files.length };
+  var counts = { overview: S.threads.length, timeline: S.events.length, files: S.files.length };
   $("tabs").innerHTML = TOP_TABS.map(function(t){
     return '<button type="button" class="tab' + (S.tab === t.id ? " on" : "") + '" data-tab="' + t.id + '">' +
       navIcon(t.icon, 19) + "<span>" + t.label + "</span>" +
@@ -3133,7 +3228,253 @@ function wireThread(v){
   });
 }
 
-/* ---------------- overview ---------------- */
+/* ---------------- overview: connection / relation analysis ----------------
+   Har 1-1 chat ke liye: tumne kitne bheje, unhone kitne bheje, ratio,
+   reply balance, last chat, active days, conversation kaun start karta
+   hai, aur inhi numbers se 0-100 Connection Score.
+   Count sirf real messages hote hain (real text + photo/video/voice/reel
+   share) — "Liked a message" aur sirf-emoji wale msgs count nahi hote.
+   Group chats is analysis se bahar hain. */
+function isOwnerSender(name){
+  if (!name) return false;
+  if (name === S.ownerName) return true;
+  if ((S.ownerAliases || []).indexOf(name) !== -1) return true;
+  if (S.profile.name && name === S.profile.name) return true;
+  if (S.profile.username && nameKey(name) === nameKey(S.profile.username)) return true;
+  return false;
+}
+function isCountableMsg(m){
+  return isRealText(m) || m.photos.length > 0 || m.videos.length > 0 ||
+         m.audio.length > 0 || !!m.share;
+}
+function connectionAnalysis(){
+  var rows = [], groups = 0;
+  S.threads.forEach(function(t){
+    var others = (t.participants || []).filter(function(n){ return !isOwnerSender(n); });
+    var formerKeys = dict();
+    (t.formerNames || []).forEach(function(c){
+      formerKeys[nameKey(c.former)] = 1; formerKeys[nameKey(c.current)] = 1;
+    });
+    /* username badla ho to purana+naya naam ek hi insaan hai, group nahi */
+    var isGroup = others.length > 1 &&
+      !(others.length === 2 && others.every(function(n){ return formerKeys[nameKey(n)]; }));
+    if (isGroup){ groups++; return; }
+
+    var sent = 0, received = 0, firstTs = null, lastTs = null, lastMe = null;
+    var lastSentTs = null, lastReceivedTs = null;
+    var days = dict(), startsMe = 0, startsThem = 0, prevTs = null;
+    var seq = [];
+    t.messages.forEach(function(m){
+      if (!inPeriod(m.ts) || !isCountableMsg(m) || !m.sender) return;
+      var me = isOwnerSender(m.sender);
+      if (me){ sent++; if (m.ts) lastSentTs = m.ts; }
+      else { received++; if (m.ts) lastReceivedTs = m.ts; }
+      seq.push({ me: me, ts: m.ts || null });
+      if (m.ts){
+        if (firstTs == null || m.ts < firstTs) firstTs = m.ts;
+        if (lastTs == null || m.ts >= lastTs){ lastTs = m.ts; lastMe = me; }
+        var d = new Date(m.ts);
+        days[d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate()] = 1;
+        /* 12 ghante se zyada gap ke baad pehla message = nayi conversation start */
+        if (prevTs == null || m.ts - prevTs > 12 * 3600 * 1000){
+          if (me) startsMe++; else startsThem++;
+        }
+        prevTs = m.ts;
+      }
+    });
+    var total = sent + received;
+    if (!total) return;
+    var activeDays = Object.keys(days).length;
+    var balance = total ? (2 * Math.min(sent, received)) / total : 0;
+    /* aakhir me bina reply ke tumhare lagatar kitne msgs gaye */
+    var streak = 0, streakStartTs = null;
+    for (var i = seq.length - 1; i >= 0; i--){
+      if (!seq[i].me) break;
+      streak++; streakStartTs = seq[i].ts;
+    }
+    /* Connection Score (0-100) = chat ki matra 45 + reply balance 40 + active days 15.
+       Balance ke pure number tabhi milte hain jab messages kaafi hon
+       (total/(total+20) wala hissa), warna 2-2 msgs par bhi score bada lagta. */
+    /* reply hi na aaye to sirf bhejte rehne se score nahi badhna chahiye:
+       balance jitna kam, chat/active-days wale number utne hi kat jate hain */
+    var gate = 0.1 + 0.9 * Math.sqrt(balance);
+    var volPts = Math.min(45, 45 * Math.log1p(total) / Math.log1p(1000)) * gate;
+    var balPts = 40 * balance * (total / (total + 20));
+    var dayPts = Math.min(15, 15 * Math.log1p(activeDays) / Math.log1p(100)) * gate;
+    var score = Math.max(0, Math.min(100, Math.round(volPts + balPts + dayPts)));
+
+    var reason = "";
+    var ignored = (sent >= 10 && received === 0) ||
+                  (sent >= 15 && received / Math.max(1, sent) <= 0.05) ||
+                  (streak >= 10 && streakStartTs && lastTs &&
+                   lastTs - streakStartTs >= 7 * 86400000);
+    if (ignored)
+      reason = received === 0 ? "never"
+             : (sent >= 15 && received / Math.max(1, sent) <= 0.05) ? "almost" : "stopped";
+    var cat = ignored ? "ignored"
+            : (sent >= 2 && received >= 2 && balance >= 0.5) ? "mutual"
+            : total >= 4 ? "onesided" : "small";
+    rows.push({ t: t, name: t.displayName || t.title || "?", sent: sent,
+      received: received, total: total, balance: balance,
+      sentPct: Math.round(sent / total * 100), recvPct: Math.round(received / total * 100),
+      activeDays: activeDays, firstTs: firstTs, lastTs: lastTs, lastMe: lastMe,
+      lastSentTs: lastSentTs, lastReceivedTs: lastReceivedTs,
+      streak: streak, streakStartTs: streakStartTs,
+      startsMe: startsMe, startsThem: startsThem,
+      score: score, parts: { volume: volPts, balance: balPts, days: dayPts },
+      cat: cat, reason: reason });
+  });
+  return { rows: rows, groups: groups };
+}
+function connScoreLabel(score){
+  if (score >= 80) return L("Very strong", "Bahut strong");
+  if (score >= 60) return L("Strong", "Strong");
+  if (score >= 40) return L("Medium", "Medium");
+  if (score >= 20) return L("Weak", "Kamzor");
+  return L("Very weak", "Bahut kamzor");
+}
+function connCatLabel(cat){
+  if (cat === "mutual") return L("Mutual conversation", "Mutual conversation");
+  if (cat === "onesided") return L("One-sided text", "One-sided text");
+  if (cat === "ignored") return L("Totally ignores", "Totally ignores");
+  return L("Very few messages", "Bahut kam messages");
+}
+function connDetailHtml(r){
+  var ratio, ratioD;
+  if (r.sent > 0 && r.received > 0){
+    ratio = "1 : " + (r.received / r.sent).toFixed(2).replace(/0$/, "");
+    ratioD = L("For every 10 messages you send, they send about ",
+               "Tumhare har 10 msgs par unke lagbhag ") +
+             String(Math.round(r.received / r.sent * 100) / 10).replace(/\.0$/, "") + ".";
+  } else if (r.received === 0){
+    ratio = fmtNum(r.sent) + " : 0";
+    ratioD = L("No reply came in this period.", "Is period me reply aaya hi nahi.");
+  } else {
+    ratio = "0 : 1";
+    ratioD = L("Only they texted; you sent nothing in this period.",
+               "Sirf unhone text kiya; tumne is period me kuch nahi bheja.");
+  }
+  var balPct = Math.round(r.balance * 100);
+  var balD = balPct >= 80 ? L("Both sides text almost equally.", "Dono taraf se lagbhag barabar text hota hai.")
+           : balPct >= 50 ? L("Both sides text, one side a bit more.", "Dono taraf se text hota hai, ek taraf thoda zyada.")
+           : balPct >= 20 ? L("One side texts much more than the other.", "Ek taraf dusri taraf se bahut zyada text karti hai.")
+           : L("Almost completely one-sided.", "Lagbhag poori tarah one-sided hai.");
+  var startsTotal = r.startsMe + r.startsThem;
+  var startsD = startsTotal
+    ? L("You start ", "Tum ") + Math.round(r.startsMe / startsTotal * 100) +
+      L("% of conversations, they start ", "% conversation start karte ho, wo ") +
+      Math.round(r.startsThem / startsTotal * 100) +
+      L("% (a gap of 12+ hours counts as a new conversation).",
+        "% (12+ ghante ke gap ke baad wali chat nayi conversation gini hai).")
+    : "";
+  var streakD = r.streak > 0
+    ? (r.lastReceivedTs
+        ? L("Last reply from them: ", "Unka last reply: ") + fmtDate(r.lastReceivedTs) + "."
+        : L("They never replied in this period.", "Is period me unhone kabhi reply nahi kiya."))
+    : L("The last message in this period was theirs.", "Is period ka last message unka tha.");
+  function cell(k, v, d){
+    return '<div class="ov-cell"><div class="k">' + esc(k) + '</div><div class="v">' +
+      esc(v) + '</div>' + (d ? '<div class="d">' + esc(d) + "</div>" : "") + "</div>";
+  }
+  function part(lab, pts, max){
+    return '<div class="ov-part"><span>' + esc(lab) + '</span>' +
+      '<span class="track"><span class="fill" style="display:block;width:' +
+      Math.max(2, pts / max * 100) + '%"></span></span>' +
+      '<span class="pts">' + pts.toFixed(1) + " / " + max + "</span></div>";
+  }
+  return '<div class="ov-detail" data-ovdetail-panel="' + esc(r.t.id) + '">' +
+    "<h4>" + esc(L("Relation detail — ", "Relation detail — ") + r.name) + "</h4>" +
+    '<div class="ov-grid">' +
+      cell(L("Relation type", "Relation type"), connCatLabel(r.cat),
+           L("Connection score ", "Connection score ") + r.score + "/100 · " + connScoreLabel(r.score)) +
+      cell(L("You sent", "Tumne bheje"), fmtNum(r.sent) + " msg",
+           r.sentPct + L("% of this chat", "% is chat ka")) +
+      cell(L("You received", "Tumhe mile (unhone bheje)"), fmtNum(r.received) + " msg",
+           r.recvPct + L("% of this chat", "% is chat ka")) +
+      cell(L("Sent : Received ratio", "Bheje : Mile ratio"), ratio, ratioD) +
+      cell(L("Reply balance", "Reply balance"), balPct + "%", balD) +
+      cell(L("Last chat", "Last chat"),
+           r.lastTs ? fmtDate(r.lastTs) : "—",
+           r.lastTs ? (r.lastMe ? L("Last message was yours · ", "Last message tumhara tha · ")
+                                : L("Last message was theirs · ", "Last message unka tha · ")) +
+                      fmtTime(r.lastTs) : "") +
+      cell(L("First chat in period", "Period me pehli chat"),
+           r.firstTs ? fmtDate(r.firstTs) : "—", periodLabel()) +
+      cell(L("Active days", "Active days"), fmtNum(r.activeDays) + L(" days", " din"),
+           L("Days on which you two actually chatted.", "Jin dino tum dono ki asal me chat hui.")) +
+      cell(L("Who starts", "Conversation kaun start karta hai"),
+           L("You ", "Tum ") + fmtNum(r.startsMe) + " · " + L("Them ", "Wo ") + fmtNum(r.startsThem),
+           startsD) +
+      cell(L("Unanswered at the end", "Aakhir me bina reply ke"),
+           r.streak ? fmtNum(r.streak) + L(" of your msgs", " tumhare msgs") : "0",
+           streakD) +
+    "</div>" +
+    '<div class="ov-scorebreak"><h4>' +
+      esc(L("Why is the connection score " + r.score + "/100?",
+            "Connection score " + r.score + "/100 kyun hai?")) + "</h4>" +
+      "<p>" + esc(L("Score = how much you chatted (45) + reply balance (40) + active days (15). Here: " +
+                    fmtNum(r.total) + " messages in total, " + balPct + "% reply balance, " +
+                    fmtNum(r.activeDays) + " active days. With very few messages the balance part gives fewer points, so a tiny chat cannot look like a strong connection. And if replies barely come, the chat/active-days points are cut down too — only sending messages does not build a connection.",
+                    "Score = kitni chat hui (45) + reply balance (40) + active days (15). Yahan: kul " +
+                    fmtNum(r.total) + " messages, " + balPct + "% reply balance, " +
+                    fmtNum(r.activeDays) + " active days. Bahut kam messages par balance ke pure number nahi milte, taaki chhoti si chat strong connection na lage. Aur reply lagbhag na aaye to chat/active-days wale number bhi kat jate hain — sirf bhejte rehne se connection nahi banta.")) + "</p>" +
+      part(L("How much chat", "Kitni chat hui"), r.parts.volume, 45) +
+      part(L("Reply balance", "Reply balance"), r.parts.balance, 40) +
+      part(L("Active days", "Active days"), r.parts.days, 15) +
+    "</div></div>";
+}
+function connRowHtml(r, kind, rank){
+  var extra = "";
+  if (kind === "mutual")
+    extra = L("Reply balance ", "Reply balance ") + Math.round(r.balance * 100) + "%" +
+      (r.lastTs ? " · " + L("last chat ", "last chat ") + fmtDate(r.lastTs) : "");
+  else if (kind === "onesided")
+    extra = r.sent > r.received
+      ? L("You text more — ", "Tum zyada text karte ho — ") + r.sentPct + "% " +
+        L("of the messages are yours", "messages tumhare hain")
+      : L("They text more — ", "Wo zyada text karte hain — ") + r.recvPct + "% " +
+        L("of the messages are theirs", "messages unke hain");
+  else if (kind === "ignored"){
+    if (r.reason === "never")
+      extra = L("Never replied, still you sent ", "Kabhi reply nahi kiya, phir bhi tumne ") +
+        fmtNum(r.sent) + L(" messages", " msgs bheje");
+    else if (r.reason === "almost")
+      extra = L("Almost no replies — only ", "Lagbhag reply nahi — sirf ") + fmtNum(r.received) +
+        L(" replies to your ", " reply tumhare ") + fmtNum(r.sent) + L(" messages", " msgs par");
+    else
+      extra = L("Replies stopped — your last ", "Reply band ho gaya — tumhare last ") +
+        fmtNum(r.streak) + L(" messages went unanswered", " msgs bina reply ke gaye") +
+        (r.lastReceivedTs ? " · " + L("last reply ", "last reply ") + fmtDate(r.lastReceivedTs) : "");
+  } else
+    extra = L("Reply balance ", "Reply balance ") + Math.round(r.balance * 100) + "% · " +
+      fmtNum(r.activeDays) + L(" active days", " active days") +
+      (r.lastTs ? " · " + L("last chat ", "last chat ") + fmtDate(r.lastTs) : "");
+  var open = S.ovOpen === kind + "|" + r.t.id;
+  var medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "";
+  return '<div class="ovrow" data-ovrow="' + esc(kind + "|" + r.t.id) + '"><div class="ovrow-top">' +
+    '<button type="button" class="ov-main" data-open-thread="' + esc(r.t.id) + '">' +
+      (rank ? '<span class="ov-rank' + (rank <= 3 ? " r" + rank : "") + '" aria-label="' +
+              esc(L("Rank ", "Rank ") + rank) + '">' + (medal || rank) + "</span>" : "") +
+      avatarHtml(r.name) +
+      '<span class="grow"><span class="ov-nm">' + esc(r.name) +
+        (rank ? ' <span style="color:var(--muted);font-size:12.5px">#' + rank + "</span>" : "") + "</span>" +
+        formerNamesHtml(r.t) +
+        '<span class="ov-meta" style="display:block">' +
+          L("You sent ", "Tumne bheje ") + "<b>" + fmtNum(r.sent) + "</b> · " +
+          L("Received ", "Mile ") + "<b>" + fmtNum(r.received) + "</b> · " +
+          L("Total ", "Kul ") + fmtNum(r.total) + " msg</span>" +
+        '<span class="ov-meta" style="display:block">' + esc(extra) + "</span>" +
+        '<span class="ov-split" aria-hidden="true"><i style="width:' + r.sentPct + '%"></i></span>' +
+      "</span>" +
+      '<span class="ov-score"><span class="sc">' + r.score + "/100</span>" +
+        '<span class="sclab">' + esc(connScoreLabel(r.score)) + "</span></span>" +
+    "</button>" +
+    '<button type="button" class="ov-toggle" data-ovdetail="' + esc(kind + "|" + r.t.id) +
+      '" aria-expanded="' + (open ? "true" : "false") + '" aria-label="' +
+      esc(L("Relation detail for ", "Relation detail: ") + r.name) + '">' +
+      (open ? "−" : "+") + "</button>" +
+    "</div>" + (open ? connDetailHtml(r) : "") + "</div>";
+}
 function renderOverview(v){
   var evP = S.events.filter(function(e){ return inPeriod(e.ts); });
   var msgP = evP.filter(function(e){ return e.type === "message"; }).length;
@@ -3161,7 +3502,145 @@ function renderOverview(v){
     .sort(function(a, b){ return b.c - a.c; }).slice(0, 8);
 
   var qc = quickCounts();
-  v.innerHTML =
+
+  /* ---- Overview: mutual / one-sided / ignores / connection scoreboard ---- */
+  if (!S.ovShow) S.ovShow = {};
+  var conn = connectionAnalysis();
+  var byScore = conn.rows.slice().sort(function(a, b){
+    return b.score - a.score || b.total - a.total;
+  });
+  var mutualRows = conn.rows.filter(function(r){ return r.cat === "mutual"; })
+    .sort(function(a, b){ return b.score - a.score || b.total - a.total; });
+  var oneRows = conn.rows.filter(function(r){ return r.cat === "onesided"; })
+    .sort(function(a, b){
+      return Math.abs(b.sent - b.received) - Math.abs(a.sent - a.received) || b.total - a.total;
+    });
+  var ignRows = conn.rows.filter(function(r){ return r.cat === "ignored"; })
+    .sort(function(a, b){ return (b.sent + b.streak) - (a.sent + a.streak) || b.sent - a.sent; });
+  var smallCount = conn.rows.filter(function(r){ return r.cat === "small"; }).length;
+  var ovQ = (S.ovSearch || "").trim().toLowerCase();
+  function ovMatch(r){ return !ovQ || threadNameHay(r.t).indexOf(ovQ) !== -1; }
+  var ovDefs = [
+    { id: "all",     lab: L("All", "Sab") },
+    { id: "score",   lab: L("Connection Scoreboard", "Connection Scoreboard") },
+    { id: "mutual",  lab: L("Mutual conversation", "Mutual conversation") },
+    { id: "onesided",lab: L("One-sided text", "One-sided text") },
+    { id: "ignored", lab: L("Totally ignores", "Totally ignores") }
+  ];
+  var ovCounts = { all: conn.rows.length, score: byScore.length, mutual: mutualRows.length,
+                   onesided: oneRows.length, ignored: ignRows.length };
+  if (!ovCounts.hasOwnProperty(S.ovFilter)) S.ovFilter = "all";
+  function ovSection(kind, title, hint, rows, emptyText){
+    if (S.ovFilter !== "all" && S.ovFilter !== kind) return "";
+    var shown = rows.filter(ovMatch);
+    var expanded = !!S.ovShow[kind] || !!ovQ;
+    var limit = expanded ? shown.length : Math.min(10, shown.length);
+    var html = '<div class="panel ov-panel" id="ov-' + kind + '"><h3>' + esc(title) +
+      ' <span class="ov-count">' + fmtNum(rows.length) + "</span></h3>" +
+      '<p class="hint">' + hint + "</p>" +
+      '<div class="ov-legend"><span><i class="lg-me"></i>' + esc(L("You sent", "Tumne bheje")) +
+      '</span><span><i class="lg-them"></i>' + esc(L("They sent (you received)", "Unhone bheje (tumhe mile)")) +
+      "</span></div>";
+    if (!shown.length)
+      html += '<div class="empty">' + esc(ovQ
+        ? L("Nobody in this list matches your search.", "Is list me search se koi nahi mila.")
+        : emptyText) + "</div>";
+    else {
+      html += shown.slice(0, limit).map(function(r, i){
+        return connRowHtml(r, kind, kind === "score" ? rows.indexOf(r) + 1 : 0);
+      }).join("");
+      if (shown.length > 10)
+        html += '<button type="button" class="btn morebtn" data-ovmore="' + kind + '">' +
+          (S.ovShow[kind]
+            ? L("Show less", "Kam dikhao")
+            : L("Show all ", "Saare dikhao (") + fmtNum(shown.length) + (LANG === "en" ? "" : ")")) +
+          "</button>";
+    }
+    return html + "</div>";
+  }
+  function ovStat(filter, val, key){
+    return '<button type="button" class="stat" data-ovfilter="' + filter + '">' +
+      '<div class="v">' + esc(val) + '</div><div class="k">' + esc(key) + "</div></button>";
+  }
+  var isAllTime = S.period.year === "all" && S.period.month === "all";
+  var connectionHtml =
+    '<div class="panel ov-panel" id="ovTop"><h3>' +
+      esc(L("Overview — your connections", "Overview — tumhare connections")) +
+      ' <span class="ov-count">' + esc(periodLabel()) + "</span></h3>" +
+      '<p class="hint">' + L(
+        "Who you have a mutual conversation with, who is one-sided, who totally ignores you but you still keep texting them — and a connection score for everyone, from messages sent and received. Tap a name to open the chat; tap <b>+</b> for that person's full relation detail.",
+        "Kiske saath mutual conversation hai, kiske saath one-sided text hai, kaun totally ignore karta hai phir bhi tum wahi text karte rehte ho — aur bheje/mile messages se har kisi ka connection score. Naam par tap karte hi chat khulegi; <b>+</b> dabane par us insaan ki poori relation detail dikhegi.") + "</p>" +
+      '<p class="hint">' + L(
+        "Only real messages count (real text, photo, video, voice, reel share) — “Liked a message” and emoji-only messages do not. Group chats (" + fmtNum(conn.groups) + ") are not in this list" +
+        (smallCount ? ", and " + fmtNum(smallCount) + " chat(s) with under 4 messages are too small to label mutual/one-sided (they are still in the scoreboard)" : "") +
+        ". These are only the numbers inside your file — they do not tell why someone replied less. A deleted chat is not in the export at all.",
+        "Sirf real messages gine hain (real text, photo, video, voice, reel share) — “Liked a message” aur sirf-emoji wale msgs nahi gine. Group chats (" + fmtNum(conn.groups) + ") is list me nahi hain" +
+        (smallCount ? ", aur 4 se kam messages wali " + fmtNum(smallCount) + " chat(s) itni chhoti hain ki mutual/one-sided nahi kaha ja sakta (scoreboard me wo phir bhi hain)" : "") +
+        ". Ye sirf tumhari file ke numbers hain — kisi ne kam reply kyun kiya, ye inse pata nahi chalta. Deleted chat export me aati hi nahi.") + "</p>" +
+      (isAllTime ? "" :
+        '<p class="hint"><b>' + esc(L("Right now only " + periodLabel() + " is counted.",
+                                      "Abhi sirf " + periodLabel() + " gina ja raha hai.")) + "</b> " +
+        '<button type="button" class="chipbtn" data-ov-alltime="1">' +
+        esc(L("See All time instead", "All time dekho")) + "</button></p>") +
+      '<div class="stats" style="margin-bottom:4px">' +
+        ovStat("score", fmtNum(conn.rows.length), L("People analysed ›", "Log analyse hue ›")) +
+        ovStat("mutual", fmtNum(mutualRows.length), L("Mutual conversation ›", "Mutual conversation ›")) +
+        ovStat("onesided", fmtNum(oneRows.length), L("One-sided text ›", "One-sided text ›")) +
+        ovStat("ignored", fmtNum(ignRows.length), L("Totally ignores ›", "Totally ignores ›")) +
+      "</div>" +
+      '<input class="search" id="ovSearch" type="search" style="margin:10px 0 12px" placeholder="' +
+        esc(L("Search a person in Overview…", "Overview me kisi ko search karo…")) +
+        '" value="' + esc(S.ovSearch || "") + '" aria-label="Overview search">' +
+      '<div class="chips" style="margin-bottom:2px">' + ovDefs.map(function(d){
+        return '<button type="button" class="chipbtn' + (S.ovFilter === d.id ? " on" : "") +
+          '" data-ovfilter="' + d.id + '">' + esc(d.lab) +
+          '<span class="cnt">' + fmtNum(ovCounts[d.id]) + "</span></button>";
+      }).join("") + "</div>" +
+      '<details class="ov-how"><summary>' +
+        esc(L("How is the connection score made?", "Connection score kaise banta hai?")) + "</summary>" +
+        "<ul>" +
+        "<li><b>" + esc(L("How much chat — 45 points:", "Kitni chat hui — 45 number:")) + "</b> " +
+          esc(L("more sent + received messages, more points (1000+ messages = full 45).",
+                "bheje + mile messages jitne zyada, number utne zyada (1000+ msgs = pure 45).")) + "</li>" +
+        "<li><b>" + esc(L("Reply balance — 40 points:", "Reply balance — 40 number:")) + "</b> " +
+          esc(L("both sides texting equally gives the most. With very few messages these points stay low, so a tiny chat cannot look strong.",
+                "dono taraf se barabar text par sabse zyada number. Bahut kam messages par ye number kam rehte hain, taaki chhoti chat strong na lage.")) + "</li>" +
+        "<li><b>" + esc(L("Active days — 15 points:", "Active days — 15 number:")) + "</b> " +
+          esc(L("chatting on many different days beats one long day (100+ days = full 15).",
+                "kai alag-alag dino baat hona ek lambe din se behtar hai (100+ din = pure 15).")) + "</li>" +
+        "<li>" + esc(L("If replies barely come, the other points are cut down too — sending alone does not build a connection, so a never-reply chat stays near the bottom of the scoreboard.",
+                       "Reply lagbhag na aaye to baaki number bhi kat jate hain — sirf bhejne se connection nahi banta, isliye kabhi-reply-na-karne wali chat scoreboard me neeche hi rehti hai.")) + "</li>" +
+        "<li>" + esc(L("Mutual = both sent at least 2 and the balance is at least 50% (roughly between 1:3 and 3:1). One-sided = the balance is below that. Totally ignores = 10+ messages from you with no reply, or 15+ with replies at 5% or less, or your last 10+ messages spread over a week or more went unanswered.",
+                       "Mutual = dono ne kam se kam 2-2 msgs bheje aur balance kam se kam 50% hai (lagbhag 1:3 se 3:1 ke beech). One-sided = balance isse kam hai. Totally ignores = tumhare 10+ msgs par ek bhi reply nahi, ya 15+ msgs par reply 5% ya usse kam, ya tumhare last 10+ msgs ek hafte ya zyada samay me bina reply ke gaye.")) + "</li>" +
+        "</ul></details>" +
+    "</div>" +
+    ovSection("score",
+      L("Connection Scoreboard — best connection on top", "Connection Scoreboard — best connection sabse upar"),
+      esc(L("Ranked by connection score. 🥇🥈🥉 are your top 3. Every row shows sent, received and score; tap + for ratio, last chat, active days, who starts and the full score explanation.",
+            "Connection score ke hisaab se rank. 🥇🥈🥉 tumhare top 3 hain. Har row me bheje, mile aur score dikhta hai; ratio, last chat, active days, kaun start karta hai aur score ki poori wajah ke liye + dabao.")),
+      byScore,
+      L("No 1-to-1 chats found in this period.", "Is period me koi 1-to-1 chat nahi mili.")) +
+    ovSection("mutual",
+      L("Mutual conversation", "Mutual conversation"),
+      esc(L("Both of you text each other — neither side is carrying the chat alone.",
+            "Tum dono ek-dusre ko text karte ho — chat koi ek taraf se nahi kheench raha.")),
+      mutualRows,
+      L("No mutual conversation in this period.", "Is period me koi mutual conversation nahi mili.")) +
+    ovSection("onesided",
+      L("One-sided text", "One-sided text"),
+      esc(L("One side texts much more than the other. The row says which side — you, or them.",
+            "Ek taraf dusri taraf se bahut zyada text karti hai. Row me likha hai kaun si taraf — tum, ya wo.")),
+      oneRows,
+      L("No one-sided chat in this period.", "Is period me koi one-sided chat nahi mili.")) +
+    ovSection("ignored",
+      L("Totally ignores — you still keep texting there", "Totally ignores — phir bhi tum wahi text karte rehte ho"),
+      esc(L("They barely or never reply, and your messages keep going there. This is only what the numbers in your file show.",
+            "Wo lagbhag ya bilkul reply nahi karte, aur tumhare messages wahi jaate rehte hain. Ye sirf tumhari file ke numbers dikha rahe hain.")),
+      ignRows,
+      L("Nobody is totally ignoring you in this period.", "Is period me koi tumhe totally ignore nahi kar raha.")) +
+    '<h3 class="ov-subhead">' + esc(L("Totals — ", "Totals — ") + periodLabel()) + "</h3>";
+
+  v.innerHTML = connectionHtml +
     '<div class="stats">' +
       stat(fmtNum(msgP), "Messages · " + periodLabel()) +
       stat(fmtNum(Object.keys(peopleP).length), L("People chatted with", "Logon se chat")) +
@@ -3195,7 +3674,8 @@ function renderOverview(v){
         return '<div class="rankrow">' + avatarHtml(r.name) +
           '<span class="grow"><span class="nm">' + esc(r.name) + '</span></span>' +
           '<span class="num">' + fmtNum(r.c) + " likes</span></div>";
-      }).join("") + "</div></div>" : "");
+      }).join("") + "</div></div>" : "") +
+    feedbackHtml();
 
   function stat(val, key){
     return '<div class="stat" data-tilt><div class="v">' + esc(val) + '</div><div class="k">' + esc(key) + "</div></div>";
@@ -3218,6 +3698,50 @@ function renderOverview(v){
       S.selectedThread = b.getAttribute("data-open-thread");
       S.tab = "chats"; renderTabs(); renderView();
     });
+  });
+  /* Overview connection controls */
+  v.querySelectorAll("[data-ovfilter]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.ovFilter = b.getAttribute("data-ovfilter");
+      renderView();
+      var top = $("ovTop");
+      if (top) top.scrollIntoView({ block: "start" });
+    });
+  });
+  v.querySelectorAll("[data-ovmore]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-ovmore");
+      S.ovShow[k] = !S.ovShow[k];
+      renderView();
+      var sec = $("ov-" + k);
+      if (sec && !S.ovShow[k]) sec.scrollIntoView({ block: "start" });
+    });
+  });
+  v.querySelectorAll("[data-ovdetail]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-ovdetail");
+      S.ovOpen = S.ovOpen === id ? null : id;
+      renderView();
+      if (S.ovOpen){
+        var row = null;
+        v.querySelectorAll("[data-ovrow]").forEach(function(el){
+          if (!row && el.getAttribute("data-ovrow") === id) row = el;
+        });
+        if (row) row.scrollIntoView({ block: "nearest" });
+      }
+    });
+  });
+  v.querySelectorAll("[data-ov-alltime]").forEach(function(b){
+    b.addEventListener("click", function(){ setPeriod("all", "all"); });
+  });
+  wireFeedback(v);
+  var ovSearch = $("ovSearch");
+  if (ovSearch) ovSearch.addEventListener("input", function(){
+    S.ovSearch = ovSearch.value;
+    var pos = ovSearch.selectionStart;
+    renderView();
+    var s2 = $("ovSearch");
+    if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
   });
 }
 /* ---------------- timeline ---------------- */
@@ -3702,6 +4226,7 @@ function uiState(){
     tlType: S.tlType, tlSearch: S.tlSearch, likeFilter: S.likeFilter,
     likeSearch: S.likeSearch, peopleSearch: S.peopleSearch,
     mediaType: S.mediaType, mediaFilter: S.mediaFilter, mediaSearch: S.mediaSearch,
+    ovFilter: S.ovFilter, ovSearch: S.ovSearch, ovOpen: S.ovOpen, ovShow: S.ovShow,
     fileSearch: S.fileSearch, openFile: S.openFile, scrollY: window.scrollY || 0 };
 }
 function mediaTotalSize(){
@@ -3872,7 +4397,8 @@ function restoreFromSnapshot(snap, ui){
   if (ui){
     ["period","tab","selectedThread","quick","chatType","chatSearch","globalSearch",
      "searchSort","tlType","tlSearch","likeFilter","likeSearch","peopleSearch",
-     "mediaType","mediaFilter","mediaSearch","fileSearch","openFile"]
+     "mediaType","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","ovShow",
+     "fileSearch","openFile"]
       .forEach(function(k){ if (ui[k] !== undefined) S[k] = ui[k]; });
   }
   $("landing").style.display = "none";
@@ -4354,9 +4880,9 @@ function tipFor(el){
       chats: ["chat", "Messages", "Messages",
         "All your conversations, person by person. Tap a name to open that chat — by default only real text messages show inside (“Liked a message”, emoji-only and reel-share messages stay hidden). Use the filter above for images, videos, reels or voice.",
         "Tumhari saari baatcheet, ek-ek insaan ke hisaab se. Naam par tap karte hi uski chat khulegi — andar by default sirf real text messages dikhenge (“Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge). Images, videos, reels ya voice ke liye upar wala filter dabao."],
-      overview: ["eye", "Home (Overview)", "Home (Overview)",
-        "A summary: total messages, people, images, videos, reels, likes — plus activity by year and who you chatted with most.",
-        "Ek summary: kul messages, log, images, videos, reels, likes — saath me saal ke hisaab se activity aur sabse zyada chat kiske saath hui."],
+      overview: ["eye", "Overview", "Overview",
+        "Mutual conversations, one-sided text, people who totally ignore you, and a Connection Scoreboard (best connection on top, medals for the top 3) from messages sent and received — plus totals and activity by year. Tap + on any person for their full relation detail.",
+        "Mutual conversation, one-sided text, totally ignore karne wale log, aur bheje/mile messages se bana Connection Scoreboard (best connection sabse upar, top 3 ko medal) — saath me totals aur saal ki activity. Kisi insaan par + dabane se uski poori relation detail dikhegi."],
       timeline: ["clock", "Timeline", "Timeline",
         "Everything in date order — chats, likes, comments, follows, posts — like a diary of your Instagram life in the selected period. You can also download it as CSV.",
         "Sab kuch date ke order me — chats, likes, comments, follows, posts — chune hue period me tumhari Instagram life ki diary jaisa. CSV download bhi kar sakte ho."],
@@ -4570,6 +5096,13 @@ function tipKey(el){
   if ((v = attr("data-more")) != null) return "more:" + v;
   if ((v = attr("data-ssort")) != null) return "ssort:" + v;
   if (attr("data-open-msg") != null) return "open-msg";
+  if (attr("data-fb-star") != null) return "fb-star";
+  if (attr("data-fb-copy") != null) return "fb-copy";
+  if (attr("data-fb-github") != null) return "fb-github";
+  if (attr("data-fb-clear") != null) return "fb-clear";
+  if (attr("data-ovdetail") != null) return "ovdetail";
+  if (attr("data-ovmore") != null) return "ovmore";
+  if ((v = attr("data-ovfilter")) != null) return "ovfilter:" + v;
   if (attr("data-open-thread") != null) return "open-thread";
   if (attr("data-thread") != null) return "open-chat";
   if (attr("data-year") != null) return "year";
@@ -4649,8 +5182,31 @@ var SHORT_TIPS = {
                   "Sirf voice notes. Play dabakar sun sakte ho."],
   "tab:chats": ["Chats person by person. Tap a name to open; only real text shows by default.",
                 "Chats insaan ke hisaab se. Naam tap karte hi khulegi; default sirf real text dikhega."],
-  "tab:overview": ["Summary: totals, activity by year, most-chatted people.",
-                   "Summary: kul numbers, saal ki activity, sabse zyada chat wale log."],
+  "tab:overview": ["Mutual, one-sided, totally ignores, and the Connection Scoreboard with medals for the top 3.",
+                   "Mutual, one-sided, totally ignores, aur Connection Scoreboard — top 3 ko medal."],
+  "fb-star": ["Tap to give stars. Tap the same star again to remove the rating. Nothing is sent from this page.",
+              "Star dabakar rating do. Wahi star dobara dabane se rating hat jayegi. Is page se kuch bheja nahi jata."],
+  "fb-copy": ["Copies your feedback text. Paste it anywhere you like — this page sends nothing itself.",
+              "Tumhara feedback text copy ho jayega. Jahan chaho paste kar do — ye page khud kuch nahi bhejta."],
+  "fb-github": ["Opens a GitHub issue in a new tab, feedback already filled in. It is sent only when you press Submit there.",
+                "GitHub issue naye tab me khulega, feedback pehle se bhara hua. Wahan Submit dabane par hi jayega."],
+  "fb-clear": ["Clears the rating and everything typed in the feedback form.",
+               "Rating aur feedback form me likha sab saaf ho jayega."],
+  "ovdetail": ["Relation detail: sent, received, ratio, last chat, active days, who starts, reply balance and why the score is what it is.",
+               "Relation detail: bheje, mile, ratio, last chat, active days, kaun start karta hai, reply balance aur score ki wajah."],
+  "ovmore": ["Shows everyone in this list.", "Is list ke saare log dikhenge."],
+  "ovfilter:all": ["All Overview lists together: scoreboard, mutual, one-sided and ignores.",
+                   "Overview ki saari lists ek saath: scoreboard, mutual, one-sided aur ignores."],
+  "ovfilter:score": ["Best connection on top, medals for the top 3, with sent/received and score.",
+                     "Best connection sabse upar, top 3 ko medal, bheje/mile aur score ke saath."],
+  "ovfilter:mutual": ["Only people you have a mutual conversation with.",
+                      "Sirf wo log jinke saath mutual conversation hai."],
+  "ovfilter:onesided": ["Only one-sided chats — the row says which side texts more.",
+                        "Sirf one-sided chats — row me likha hai kaun zyada text karta hai."],
+  "ovfilter:ignored": ["Only people who totally ignore you while you keep texting there.",
+                       "Sirf wo log jo totally ignore karte hain, phir bhi tum wahi text karte rehte ho."],
+  "id:ovSearch": ["Type a name — every Overview list filters to that person.",
+                  "Naam type karo — Overview ki har list usi insaan par filter ho jayegi."],
   "tab:timeline": ["Everything in date order, like a diary. CSV download too.",
                    "Sab kuch date order me, diary jaisa. CSV download bhi hai."],
   "tab:likes": ["Liked posts, your comments and saved posts, with dates.",
@@ -4790,9 +5346,213 @@ function wireHoverTips(){
   $("hoverTip").addEventListener("pointerleave", scheduleHideTip);
 }
 
+/* ---------------- review / feedback ----------------
+   Ye page local-only hai, koi server nahi hai — isliye yahan koi
+   "Submit" nahi hota aur kuch bhi apne aap kahin nahi jata.
+   Feedback copy karke kahin bhi bhej sakte ho, ya GitHub issue
+   khol sakte ho (title/body pehle se bhara milega; wahan Submit
+   dabane par hi feedback jayega). Chats/personal data isme kabhi
+   shamil nahi hota — preview me jo dikhta hai, bas wahi jayega. */
+var FB = { rating: 0, help: "none", helpDetail: "", idea: "" };
+var FB_GITHUB_ISSUE = "https://github.com/Abhi7849/insta-memories/issues/new";
+function fbHelpOptions(){
+  return [
+    { id: "none",  lab: L("No help needed — just a review / idea", "Help nahi chahiye — sirf review / idea hai") },
+    { id: "file",  lab: L("My file / ZIP is not opening", "Meri file / ZIP khul nahi rahi") },
+    { id: "chat",  lab: L("I cannot find a chat / person", "Chat / insaan nahi mil raha") },
+    { id: "media", lab: L("Photos / videos / reels are not showing", "Photos / videos / reels nahi dikh rahe") },
+    { id: "phone", lab: L("Problem on phone", "Phone par dikkat hai") },
+    { id: "other", lab: L("Something else", "Kuch aur") }
+  ];
+}
+function fbRatingLabel(n){
+  return ["", L("Very bad", "Bahut kharab"), L("Not good", "Achha nahi"),
+          L("Okay", "Theek-thaak"), L("Good", "Achha"),
+          L("Very good", "Bahut badhiya")][n] || "";
+}
+function fbText(){
+  var stars = FB.rating
+    ? "★★★★★".slice(0, FB.rating) + "☆☆☆☆☆".slice(0, 5 - FB.rating) +
+      " (" + FB.rating + "/5 — " + fbRatingLabel(FB.rating) + ")"
+    : L("Not rated", "Rating nahi di");
+  var helpLab = fbHelpOptions().filter(function(o){ return o.id === FB.help; })[0];
+  var lines = [
+    L("Insta Memories — Review / Feedback", "Insta Memories — Review / Feedback"),
+    L("Rating: ", "Rating: ") + stars,
+    L("Help needed: ", "Help chahiye: ") + (helpLab ? helpLab.lab : FB.help)
+  ];
+  if (FB.helpDetail.trim())
+    lines.push(L("Help detail: ", "Help ki detail: ") + FB.helpDetail.trim());
+  if (FB.idea.trim())
+    lines.push(L("Upgrade idea: ", "Upgrade idea: ") + FB.idea.trim());
+  return lines.join("\n");
+}
+function fbIsEmpty(){
+  return !FB.rating && !FB.helpDetail.trim() && !FB.idea.trim() && FB.help === "none";
+}
+function feedbackHtml(){
+  var stars = [1, 2, 3, 4, 5].map(function(n){
+    return '<button type="button" class="fb-star' + (FB.rating >= n ? " on" : "") +
+      '" data-fb-star="' + n + '" aria-label="' + n + ' / 5" aria-pressed="' +
+      (FB.rating === n ? "true" : "false") + '">★</button>';
+  }).join("");
+  return '<section class="panel fb-section" aria-label="' +
+    esc(L("Review and feedback", "Review aur feedback")) + '">' +
+    "<h3>" + esc(L("Review / Feedback — help make it better",
+                   "Review / Feedback — ise aur behtar banane me help karo")) + "</h3>" +
+    '<p class="hint">' + L(
+      "Give stars, tell us where you need help, or suggest an upgrade. <b>Please note:</b> this page has no server, so nothing is sent from here automatically and there is no Submit button on this page. Copy your feedback and send it anywhere you like, or open a GitHub issue — it opens in a new tab with your feedback already filled in, and it is sent only when you press Submit there (a GitHub account is needed for that). Your chats and personal data are never included; only what you see in the preview below goes. Please do not write personal chat details in the feedback.",
+      "Stars do, batao kis cheez me help chahiye, ya naya upgrade idea do. <b>Dhyaan do:</b> is page ka koi server nahi hai, isliye yahan se kuch bhi apne aap nahi jata aur is page par Submit button bhi nahi hai. Feedback copy karke jahan chaho bhej do, ya GitHub issue kholo — wo naye tab me tumhara feedback pehle se bhara hua khulega, aur wahan Submit dabane par hi jayega (uske liye GitHub account chahiye). Tumhari chats aur personal data isme kabhi shamil nahi hota; neeche preview me jo dikhta hai, bas wahi jayega. Feedback me personal chat ki baatein mat likho.") + "</p>" +
+    '<div class="fb-stars" role="group" aria-label="' + esc(L("Your rating", "Tumhari rating")) + '">' +
+      stars + '<span class="fb-ratinglab" data-fb-ratinglab>' +
+      esc(FB.rating ? FB.rating + "/5 — " + fbRatingLabel(FB.rating)
+                    : L("Tap a star to rate", "Rating ke liye star dabao")) + "</span></div>" +
+    '<div class="fb-grid">' +
+      '<div class="fb-field"><label>' + esc(L("Help needed with", "Kis cheez me help chahiye")) + "</label>" +
+        '<select data-fb-help aria-label="' + esc(L("Help needed with", "Kis cheez me help chahiye")) + '">' +
+        fbHelpOptions().map(function(o){
+          return '<option value="' + o.id + '"' + (FB.help === o.id ? " selected" : "") +
+            ">" + esc(o.lab) + "</option>";
+        }).join("") + "</select>" +
+        '<label style="margin-top:12px">' + esc(L("Help detail (optional)", "Help ki detail (optional)")) + "</label>" +
+        '<textarea data-fb-helpdetail maxlength="2000" placeholder="' +
+          esc(L("Example: my ZIP opens but one chat is missing…",
+                "Example: ZIP khul rahi hai par ek chat nahi mil rahi…")) + '">' +
+          esc(FB.helpDetail) + "</textarea></div>" +
+      '<div class="fb-field"><label>' + esc(L("Upgrade idea — what new feature do you want?",
+                                               "Upgrade idea — kaunsa naya feature chahiye?")) + "</label>" +
+        '<textarea data-fb-idea maxlength="2000" style="min-height:172px" placeholder="' +
+          esc(L("Example: show who replies fastest…",
+                "Example: kaun sabse fast reply karta hai, ye dikhao…")) + '">' +
+          esc(FB.idea) + "</textarea></div>" +
+    "</div>" +
+    '<div class="fb-previewlab">' + esc(L("Preview — exactly this will be copied / filled in the GitHub issue:",
+                                          "Preview — bilkul yehi copy hoga / GitHub issue me bharega:")) + "</div>" +
+    '<textarea class="fb-preview" data-fb-preview readonly aria-label="' +
+      esc(L("Feedback preview", "Feedback preview")) + '">' + esc(fbText()) + "</textarea>" +
+    '<div class="fb-btns">' +
+      '<button type="button" class="btn primary" data-fb-copy>' +
+        esc(L("Copy feedback", "Feedback copy karo")) + "</button>" +
+      '<a class="btn" data-fb-github target="_blank" rel="noreferrer" href="' +
+        esc(FB_GITHUB_ISSUE) + '">' +
+        esc(L("Open GitHub issue ↗", "GitHub issue kholo ↗")) + "</a>" +
+      '<button type="button" class="btn" data-fb-clear>' +
+        esc(L("Clear", "Saaf karo")) + "</button>" +
+    "</div>" +
+    '<div class="fb-msg" data-fb-msg role="alert"></div>' +
+  "</section>";
+}
+function fbSync(){
+  var text = fbText();
+  var title = "[Feedback] " + (FB.rating ? FB.rating + "/5 stars" : "Insta Memories") +
+    (FB.help !== "none" ? " — help needed" : FB.idea.trim() ? " — upgrade idea" : " — review");
+  var href = FB_GITHUB_ISSUE + "?title=" + encodeURIComponent(title) +
+             "&body=" + encodeURIComponent(text);
+  document.querySelectorAll(".fb-section").forEach(function(sec){
+    sec.querySelectorAll("[data-fb-star]").forEach(function(b){
+      var n = Number(b.getAttribute("data-fb-star"));
+      b.classList.toggle("on", FB.rating >= n);
+      b.setAttribute("aria-pressed", FB.rating === n ? "true" : "false");
+    });
+    var lab = sec.querySelector("[data-fb-ratinglab]");
+    if (lab) lab.textContent = FB.rating
+      ? FB.rating + "/5 — " + fbRatingLabel(FB.rating)
+      : L("Tap a star to rate", "Rating ke liye star dabao");
+    var prev = sec.querySelector("[data-fb-preview]");
+    if (prev) prev.value = text;
+    var gh = sec.querySelector("[data-fb-github]");
+    if (gh) gh.href = href;
+    /* dusri jagah (landing/overview) wale form ko bhi same rakho */
+    var sel = sec.querySelector("[data-fb-help]");
+    if (sel && sel.value !== FB.help) sel.value = FB.help;
+    var hd = sec.querySelector("[data-fb-helpdetail]");
+    if (hd && hd.value !== FB.helpDetail && document.activeElement !== hd) hd.value = FB.helpDetail;
+    var idEl = sec.querySelector("[data-fb-idea]");
+    if (idEl && idEl.value !== FB.idea && document.activeElement !== idEl) idEl.value = FB.idea;
+  });
+}
+function fbShowMsg(sec, text, ok){
+  document.querySelectorAll(".fb-section").forEach(function(s2){
+    var m = s2.querySelector("[data-fb-msg]");
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = "fb-msg" + (text ? " on " + (ok ? "ok" : "err") : "");
+  });
+}
+function wireFeedback(root){
+  if (!root) return;
+  root.querySelectorAll(".fb-section").forEach(function(sec){
+    if (sec.getAttribute("data-fb-wired")) return;
+    sec.setAttribute("data-fb-wired", "1");
+    sec.querySelectorAll("[data-fb-star]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var n = Number(b.getAttribute("data-fb-star"));
+        FB.rating = FB.rating === n ? 0 : n; /* same star dobara = rating hatao */
+        fbSync();
+      });
+    });
+    var sel = sec.querySelector("[data-fb-help]");
+    if (sel) sel.addEventListener("change", function(){ FB.help = sel.value; fbSync(); });
+    var hd = sec.querySelector("[data-fb-helpdetail]");
+    if (hd) hd.addEventListener("input", function(){ FB.helpDetail = hd.value; fbSync(); });
+    var idEl = sec.querySelector("[data-fb-idea]");
+    if (idEl) idEl.addEventListener("input", function(){ FB.idea = idEl.value; fbSync(); });
+    var copyBtn = sec.querySelector("[data-fb-copy]");
+    if (copyBtn) copyBtn.addEventListener("click", function(){
+      if (fbIsEmpty()){
+        fbShowMsg(sec, L("First give a rating or write something — then copy.",
+                         "Pehle rating do ya kuch likho — phir copy karo."), false);
+        return;
+      }
+      var text = fbText();
+      function done(){
+        fbShowMsg(sec, L("Feedback copied. Paste it anywhere — WhatsApp, Instagram, GitHub, wherever you like.",
+                         "Feedback copy ho gaya. Jahan chaho paste kar do — WhatsApp, Instagram, GitHub, kahin bhi."), true);
+      }
+      function fallback(){
+        var prev = sec.querySelector("[data-fb-preview]");
+        if (prev){
+          prev.focus(); prev.select();
+          try { if (document.execCommand("copy")){ done(); return; } } catch(e){}
+        }
+        fbShowMsg(sec, L("Copy did not work in this browser — select the preview text above and copy it manually.",
+                         "Is browser me copy nahi hua — upar preview wala text select karke khud copy kar lo."), false);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    });
+    var gh = sec.querySelector("[data-fb-github]");
+    if (gh) gh.addEventListener("click", function(ev){
+      if (fbIsEmpty()){
+        ev.preventDefault();
+        fbShowMsg(sec, L("First give a rating or write something — then open the GitHub issue.",
+                         "Pehle rating do ya kuch likho — phir GitHub issue kholo."), false);
+      } else {
+        fbShowMsg(sec, L("GitHub is opening in a new tab with your feedback filled in. Press Submit there to send it — nothing is sent until you do. This page and your loaded data stay right here.",
+                         "GitHub naye tab me tumhara feedback bhara hua khul raha hai. Wahan Submit dabane par hi feedback jayega — usse pehle kuch nahi jata. Ye page aur tumhara khula data yahin rahega."), true);
+      }
+    });
+    var clearBtn = sec.querySelector("[data-fb-clear]");
+    if (clearBtn) clearBtn.addEventListener("click", function(){
+      FB = { rating: 0, help: "none", helpDetail: "", idea: "" };
+      fbSync();
+      fbShowMsg(sec, "", true);
+    });
+  });
+  fbSync();
+}
+function renderFeedbackLanding(){
+  var el = $("feedbackLanding");
+  if (!el) return;
+  el.innerHTML = feedbackHtml();
+  wireFeedback(el);
+}
+
 /* ---------------- wire up ---------------- */
 document.addEventListener("DOMContentLoaded", function(){
   applyStaticLang();
+  renderFeedbackLanding();
   document.querySelectorAll("[data-lang]").forEach(function(b){
     b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
   });
