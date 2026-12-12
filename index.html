@@ -1028,6 +1028,73 @@
   .or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--line)}
   .report .both-line{margin-top:8px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.4);border-radius:10px;padding:9px 12px}
   .report .one-line{margin-top:8px;background:rgba(255,197,49,.1);border:1px solid rgba(255,197,49,.35);border-radius:10px;padding:9px 12px}
+
+  /* ---------- naye features: demo / offline / follow-back / CSV / print ---------- */
+  .demo-row{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:16px}
+  .demo-btn{border:1.5px dashed #4a4a4a;background:#141414;padding:11px 22px;font-size:15px;border-radius:999px}
+  .demo-btn:hover{border-color:var(--accent);background:#1c1c1c}
+  .demo-note,.offline-note{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:560px;text-align:center}
+  .offline-note{margin:14px auto 0;background:#111;border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-align:left}
+  .offline-note b{color:var(--ink)}
+  .demo-banner{border:1px dashed var(--accent);background:rgba(214,41,118,.10)}
+  .demo-banner .btn{margin-top:10px}
+  .people-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+  @media (max-width:560px){.people-stats{grid-template-columns:1fr}}
+  .pstat-card{background:#111;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:left;color:var(--ink);width:100%}
+  .pstat-card:hover{border-color:#4a4a4a}
+  .pstat-card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .pstat-card .v{font-size:26px;font-weight:800;line-height:1.15}
+  .pstat-card .k{font-weight:800;font-size:14px;margin-top:2px}
+  .pstat-card .d{color:var(--muted);font-size:12.8px;line-height:1.5;margin-top:3px}
+  .pstat-card.notback .v{color:#ff8f6b}
+  .pstat-card.mutual .v{color:#5ee0a0}
+  .pstat-card.fans .v{color:#6bc5ff}
+  .people-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+  .people-tools .lab{font-weight:800;font-size:13.5px;color:var(--muted)}
+  .people-tools .btn{padding:8px 14px;font-size:13.5px;min-height:40px}
+  .people-msg{font-size:13.5px;font-weight:700;color:#8fe3bb}
+  .relbadge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:800;margin-left:8px;vertical-align:1px}
+  .relbadge.notback{background:#3a2117;color:#ffb59a;border:1px solid #5c3823}
+  .relbadge.mutual{background:#123528;color:#8fe3bb;border:1px solid #1f5c40}
+  .relbadge.fans{background:#12283a;color:#9ad4ff;border:1px solid #1f4560}
+  .thread-exports{display:flex;gap:7px;flex-wrap:wrap;flex:none}
+  .thread-exports .btn{padding:8px 13px;font-size:13.5px;min-height:40px}
+  .chatlist-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .chatlist-tools .btn{padding:8px 14px;font-size:13.5px;min-height:40px}
+  /* print / PDF preview: safed sheet, print me sirf yehi */
+  #printOverlay{position:fixed;inset:0;z-index:95;background:rgba(10,7,16,.78);display:none;overflow-y:auto;padding:18px 12px 40px}
+  #printOverlay.on{display:block}
+  .print-toolbar{max-width:820px;margin:0 auto 14px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;
+    background:#1a1a1a;border:1px solid #333;border-radius:14px;padding:13px 15px}
+  .print-toolbar .pt-title{font-weight:800;font-size:15.5px;flex:1;min-width:190px}
+  .print-toolbar .pt-hint{width:100%;color:var(--muted);font-size:13px;line-height:1.6}
+  .print-toolbar .pt-hint b{color:var(--ink)}
+  #printSheet{max-width:820px;margin:0 auto;background:#fff;color:#16121d;border-radius:10px;
+    padding:34px 36px 40px;font-family:Georgia,"Times New Roman",serif}
+  @media (max-width:560px){#printSheet{padding:24px 18px 30px}}
+  #printSheet h1{font-size:25px;margin:0 0 4px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  #printSheet .ps-sub{color:#5c5566;font-size:13.5px;line-height:1.6;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+    border-bottom:2px solid #16121d;padding-bottom:13px;margin-bottom:6px}
+  #printSheet .ps-day{text-align:center;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;
+    font-size:12.5px;color:#5c5566;margin:20px 0 9px}
+  #printSheet .ps-msg{margin:0 0 9px;line-height:1.55;font-size:15px;word-break:break-word}
+  #printSheet .ps-who{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:800;font-size:13px}
+  #printSheet .ps-me .ps-who{color:#b3125f}
+  #printSheet .ps-time{color:#8a8296;font-size:12px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  #printSheet .ps-react{color:#5c5566;font-size:13px;margin:-5px 0 9px 14px}
+  #printSheet .ps-media{color:#5c5566;font-style:italic}
+  #printSheet img.ps-img{max-width:min(320px,80%);border-radius:10px;display:block;margin:5px 0}
+  #printSheet .sharechip{background:#f0eef4;border-color:#ddd6e4;color:#16121d}
+  #printSheet .ps-foot{margin-top:26px;border-top:1px solid #ddd6e4;padding-top:11px;color:#8a8296;
+    font-size:12px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+  @media print{
+    body{background:#fff!important;padding:0!important}
+    .wrap,#lockscreen,#secDialog,#lightbox,#hoverTip{display:none!important}
+    #printOverlay{position:static;display:block!important;background:#fff;padding:0;overflow:visible}
+    .print-toolbar{display:none!important}
+    #printSheet{max-width:none;border-radius:0;padding:0}
+    #printSheet .ps-msg{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
@@ -1081,6 +1148,11 @@
         <button class="btn primary" id="pickFiles" type="button" data-i18n="pickFiles">ZIP / JSON / HTML file chuno</button>
         <button class="btn" id="pickFolder" type="button" data-i18n="pickFolder">Poora folder chuno</button>
       </div>
+      <div class="demo-row">
+        <button class="btn demo-btn" id="demoBtn" type="button" data-i18n="demoBtn">▶ Pehle demo try karo — sample data se</button>
+        <p class="demo-note" data-i18n="demoNote">File nahi hai abhi? Demo me nakli (sample) chats, followers aur following ke saath saare features try karo — kuch upload nahi hota, aur demo data tumhara asli data nahi hai.</p>
+      </div>
+      <p class="offline-note" data-i18n="offlineNote"><b>Offline bhi chalega:</b> page ek baar khul jaye, uske baad apni file bina internet ke bhi khol sakte ho — saara kaam tumhare device par hota hai, data kahin upload nahi hota. (Pehli baar page aur ZIP library load hone ke liye internet chahiye.)</p>
       <p class="privacy" data-i18n="privacy">Drag &amp; drop bhi chalega. Badi ZIP ko khulne me thoda time lag sakta hai.<br>
       <b>Export ke kai ZIP parts aaye hain?</b> Saare parts ek saath select karo (Ctrl/Cmd dabakar) — warna sirf ek part ki chats dikhengi, pura data nahi.</p>
       <input type="file" id="fileInput" accept=".zip,.json,.html,.htm" multiple hidden>
@@ -1335,6 +1407,16 @@
 </div>
 <div class="hovertip" id="hoverTip" role="tooltip" aria-hidden="true"></div>
 
+<div id="printOverlay" role="dialog" aria-modal="true" aria-label="Print / PDF preview">
+  <div class="print-toolbar">
+    <span class="pt-title" data-i18n="printTitle">PDF preview — poori chat</span>
+    <button class="btn primary" id="printHtmlBtn" type="button" data-i18n="printHtml">PDF ke liye HTML download karo</button>
+    <button class="btn" id="printCloseBtn" type="button" data-i18n="printClose">Band karo</button>
+    <span class="pt-hint" data-i18n="printHint">PDF banane ke liye <b>HTML download karo</b>, use browser me kholo, phir browser ke menu se <b>Print → Save as PDF</b> karo — sirf neeche wali safed sheet PDF me aayegi. Isi page ko browser se print karne par bhi sirf yehi sheet print hogi.</span>
+  </div>
+  <div id="printSheet"></div>
+</div>
+
 <script>
 "use strict";
 /* ================================================================
@@ -1355,8 +1437,8 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Memories / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. The new <b>Memories</b> tab has On This Day from past years, a random-memory shuffle, your chat rhythm and activity heatmap, fastest replies, top emojis and words, old mutual chats to revive, and a downloadable Wrapped card — and any chat can be exported as a .txt file. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas — and inside it, the <b>Feedbacks</b> section shows who gave what feedback. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat. <b>Most accurate:</b> at the start, select <b>both the JSON and HTML</b> files together — whatever one misses, the other fills in. Only JSON or only HTML also works fine.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Memories / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Naye <b>Memories</b> tab me pichhle saalon ka On This Day, random memory shuffle, chat rhythm aur activity heatmap, sabse tez replies, top emoji/words, revive karne layak purani mutual chats aur download hone wala Wrapped card hai — aur koi bhi chat .txt file me export ho sakti hai. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega. <b>Sabse accurate:</b> starting me <b>JSON + HTML dono</b> files select karo — jo ek me miss ho, wo dusri se aa jayega. Sirf JSON ya sirf HTML bhi bilkul chalega.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Memories / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. The new <b>Memories</b> tab has On This Day from past years, a random-memory shuffle, your chat rhythm and activity heatmap, fastest replies, top emojis and words, old mutual chats to revive, and a downloadable Wrapped card — and any chat can be exported as a .txt file. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas — and inside it, the <b>Feedbacks</b> section shows who gave what feedback. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat. <b>Most accurate:</b> at the start, select <b>both the JSON and HTML</b> files together — whatever one misses, the other fills in. Only JSON or only HTML also works fine. <b>New:</b> in <b>Profile</b> see <b>who doesn\'t follow you back</b> (mutual and fans too), export any chat as <b>TXT / CSV / print-PDF</b>, download followers/following <b>CSV lists</b>, or tap <b>Try the demo</b> to explore with sample data first — and garbled emoji like ðŸ˜‚ are repaired automatically.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Memories / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Naye <b>Memories</b> tab me pichhle saalon ka On This Day, random memory shuffle, chat rhythm aur activity heatmap, sabse tez replies, top emoji/words, revive karne layak purani mutual chats aur download hone wala Wrapped card hai — aur koi bhi chat .txt file me export ho sakti hai. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega. <b>Sabse accurate:</b> starting me <b>JSON + HTML dono</b> files select karo — jo ek me miss ho, wo dusri se aa jayega. Sirf JSON ya sirf HTML bhi bilkul chalega. <b>Naya:</b> <b>Profile</b> me dekho <b>kaun follow back nahi karta</b> (mutual aur fans bhi), koi bhi chat <b>TXT / CSV / print-PDF</b> me export karo, followers/following ki <b>CSV list</b> download karo, ya pehle <b>demo try karo</b> sample data se — aur bigde hue emoji (ðŸ˜‚ jaise) khud theek ho jate hain.' },
   feedbackCta: {
     en: "Review / Feedback — give stars, ask for help, share an upgrade idea",
     hi: "Review / Feedback — rating do, help ya naya idea batao" },
@@ -1418,8 +1500,8 @@ var STR = {
   secBtn: { en: "PIN / Privacy", hi: "PIN / Privacy" },
   privacyH: { en: "Privacy: your data never leaves this device", hi: "Privacy: tumhara data device se bahar jata hi nahi" },
   privacyBody: {
-    en: "<ul><li><b>No upload, no server, no account.</b> The file opens inside your browser only — chats are never sent anywhere, so nobody outside can see or steal them.</li><li>The page has <b>CSP security</b> (<code>connect-src 'none'</code>) — the browser itself blocks data from being sent to the internet.</li><li>After the file opens, use the <b>PIN / Privacy</b> button for an optional <b>PIN lock</b>: locking encrypts the data with <b>AES-256</b>, and only the correct PIN opens it.</li><li>Switching tab/app <b>auto-locks</b> the screen, and <b>Wipe data</b> clears everything from memory.</li></ul>",
-    hi: "<ul><li><b>Koi upload nahi, koi server nahi, koi account nahi.</b> File yahin tumhare browser ke andar khulti hai — chats kahin bheji hi nahi jaati, isliye bahar se koi unhe dekh ya chura hi nahi sakta.</li><li>Page me <b>CSP security</b> lagi hai (<code>connect-src 'none'</code>) — browser khud data ko internet par bhejne se rokta hai.</li><li>File khulne ke baad <b>PIN / Privacy</b> button se optional <b>PIN lock</b> laga sakte ho: lock karte hi data <b>AES-256 encryption</b> se band ho jata hai, sahi PIN bina nahi khulta.</li><li>Tab/app badalte hi screen <b>auto-lock</b> ho jati hai, aur <b>Data wipe karo</b> dabate hi sab memory se saaf.</li></ul>" },
+    en: "<ul><li><b>No upload, no server, no account.</b> The file opens inside your browser only — chats are never sent anywhere, so nobody outside can see or steal them.</li><li>The page has <b>CSP security</b> (<code>connect-src 'none'</code>) — the browser itself blocks data from being sent to the internet.</li><li>After the file opens, use the <b>PIN / Privacy</b> button for an optional <b>PIN lock</b>: locking encrypts the data with <b>AES-256</b>, and only the correct PIN opens it.</li><li>Switching tab/app <b>auto-locks</b> the screen, and <b>Wipe data</b> clears everything from memory.</li><li><b>Offline:</b> once the page has loaded, your file opens without internet too — parsing happens on this device. Only the first load (page font/ZIP library) needs internet.</li></ul>",
+    hi: "<ul><li><b>Koi upload nahi, koi server nahi, koi account nahi.</b> File yahin tumhare browser ke andar khulti hai — chats kahin bheji hi nahi jaati, isliye bahar se koi unhe dekh ya chura hi nahi sakta.</li><li>Page me <b>CSP security</b> lagi hai (<code>connect-src 'none'</code>) — browser khud data ko internet par bhejne se rokta hai.</li><li>File khulne ke baad <b>PIN / Privacy</b> button se optional <b>PIN lock</b> laga sakte ho: lock karte hi data <b>AES-256 encryption</b> se band ho jata hai, sahi PIN bina nahi khulta.</li><li>Tab/app badalte hi screen <b>auto-lock</b> ho jati hai, aur <b>Data wipe karo</b> dabate hi sab memory se saaf.</li><li><b>Offline:</b> page ek baar khul jaye to file bina internet ke bhi khulti hai — saara kaam isi device par hota hai. Sirf pehli baar (page font/ZIP library) internet chahiye.</li></ul>" },
   secTitle: { en: "PIN lock and privacy", hi: "PIN lock aur privacy" },
   secExplain: {
     en: "<ul class=\"explain\"><li><b>Data never leaves this device:</b> there is no upload, server or account. The file opens only inside this browser, so a hacker sitting outside cannot reach your chats — they are not out there at all, only on your device.</li><li><b>CSP security:</b> the page sets <code>connect-src 'none'</code> — the browser itself blocks any data from being sent to the internet. (The page font/library load from the internet; your file never goes anywhere.)</li><li><b>PIN encryption:</b> setting a PIN encrypts the data with <b>AES-256-GCM</b>. When you lock, the real chats are cleared from the screen and from memory — only the sealed (encrypted) data remains, and it opens only with the correct PIN. The PIN is never saved or sent anywhere.</li><li><b>Auto-lock:</b> switching tab/app locks it; below you can also set a time to auto-lock when unused.</li><li><b>Honestly:</b> if you forget the PIN, the data cannot be recovered — you will have to add the file again. And if the device itself has malware, or someone is watching the unlocked screen, no website can protect you; lock or wipe when you are done.</li></ul>",
@@ -1438,7 +1520,20 @@ var STR = {
   forgotPin: { en: "Forgot your PIN?", hi: "PIN bhool gaye?" },
   searchPh: {
     en: "Search messages… type anything, related messages will appear",
-    hi: "Message search karo… kuch bhi type karo, related messages aa jayenge" }
+    hi: "Message search karo… kuch bhi type karo, related messages aa jayenge" },
+  demoBtn: { en: "▶ Try the demo first — with sample data", hi: "▶ Pehle demo try karo — sample data se" },
+  demoNote: {
+    en: "No file yet? The demo uses fake (sample) chats, followers and following so you can try every feature — nothing is uploaded, and demo data is not your real data.",
+    hi: "File nahi hai abhi? Demo me nakli (sample) chats, followers aur following ke saath saare features try karo — kuch upload nahi hota, aur demo data tumhara asli data nahi hai." },
+  offlineNote: {
+    en: "<b>Works offline too:</b> once this page has loaded, you can open your file without internet — everything happens on your device and data is never uploaded. (Internet is needed the first time, to load the page and its ZIP library.)",
+    hi: "<b>Offline bhi chalega:</b> page ek baar khul jaye, uske baad apni file bina internet ke bhi khol sakte ho — saara kaam tumhare device par hota hai, data kahin upload nahi hota. (Pehli baar page aur ZIP library load hone ke liye internet chahiye.)" },
+  printTitle: { en: "PDF preview — full chat", hi: "PDF preview — poori chat" },
+  printHtml: { en: "Download HTML for PDF", hi: "PDF ke liye HTML download karo" },
+  printClose: { en: "Close", hi: "Band karo" },
+  printHint: {
+    en: "To make a PDF, <b>download the HTML</b>, open it in your browser, then use the browser menu <b>Print → Save as PDF</b> — only the white sheet below goes into the PDF. Printing this page from the browser also prints only this sheet.",
+    hi: "PDF banane ke liye <b>HTML download karo</b>, use browser me kholo, phir browser ke menu se <b>Print → Save as PDF</b> karo — sirf neeche wali safed sheet PDF me aayegi. Isi page ko browser se print karne par bhi sirf yehi sheet print hogi." }
 };
 function applyStaticLang(){
   document.querySelectorAll("[data-i18n]").forEach(function(el){
@@ -1491,17 +1586,54 @@ var CP1252 = {"€":0x80,"‚":0x82,"ƒ":0x83,"„":0x84,"…":0x85,"†":0x86,"
   "‰":0x89,"Š":0x8A,"‹":0x8B,"Œ":0x8C,"Ž":0x8E,"‘":0x91,"’":0x92,"“":0x93,"”":0x94,
   "•":0x95,"–":0x96,"—":0x97,"˜":0x98,"™":0x99,"š":0x9A,"›":0x9B,"œ":0x9C,"ž":0x9E,"Ÿ":0x9F};
 function fix(s){
-  if (typeof s !== "string") return s;
-  if (!/[ÃâðÂ]/.test(s)) return s;
-  var bytes = new Uint8Array(s.length);
-  for (var i = 0; i < s.length; i++){
-    var code = s.charCodeAt(i);
-    if (code < 256) bytes[i] = code;
-    else if (CP1252[s[i]] != null) bytes[i] = CP1252[s[i]];
-    else return s; /* asli unicode text hai, chhedo mat */
+  if (typeof s !== "string" || !s) return s;
+  /* Instagram JSON UTF-8 ko latin-1/cp1252 mojibake bana deta hai:
+     😂 -> "ðŸ˜‚", ❤️ -> "â¤ï¸", Hindi -> "à¤¹à¤¾à¤¯".
+     Purana fix poori string ek saath decode karta tha — asli emoji/Hindi
+     mila ho to fail ho jata tha. Ab sirf mojibake wale hisse (valid UTF-8
+     byte sequence) theek hote hain, baaki text jaisa hai waisa rehta hai.
+     Double-encoded (do baar bigda) text ke liye 3 pass tak. */
+  if (!/[ÃâðÂà-ï]/.test(s)) return s;
+  var dec = null;
+  try { dec = new TextDecoder("utf-8", { fatal: true }); } catch(e){ return s; }
+  function byteOf(ch){
+    var c = ch.charCodeAt(0);
+    if (c < 256) return c;
+    return CP1252[ch] != null ? CP1252[ch] : -1;
   }
-  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); }
-  catch(e){ return s; }
+  for (var pass = 0; pass < 3; pass++){
+    var out = "", changed = false, i = 0;
+    while (i < s.length){
+      var b = byteOf(s[i]);
+      var need = (b >= 0xC2 && b <= 0xDF) ? 1
+               : (b >= 0xE0 && b <= 0xEF) ? 2
+               : (b >= 0xF0 && b <= 0xF4) ? 3 : 0;
+      var done = false;
+      if (need && i + need < s.length){
+        var bytes = new Uint8Array(need + 1);
+        bytes[0] = b;
+        var okSeq = true;
+        for (var j = 1; j <= need; j++){
+          var cb = byteOf(s[i + j]);
+          if (cb < 0x80 || cb > 0xBF){ okSeq = false; break; }
+          bytes[j] = cb;
+        }
+        if (okSeq){
+          try {
+            var ch = dec.decode(bytes);
+            /* control character bane to ye mojibake nahi tha, chhedo mat */
+            if (ch && ch.charCodeAt(0) > 31 && ch.charCodeAt(0) !== 127){
+              out += ch; i += need + 1; changed = true; done = true;
+            }
+          } catch(e){ /* invalid sequence — asli text hai */ }
+        }
+      }
+      if (!done){ out += s[i]; i++; }
+    }
+    s = out;
+    if (!changed) break;
+  }
+  return s;
 }
 function fmtNum(n){ return Number(n||0).toLocaleString("en-IN"); }
 function fmtDate(ts){
@@ -1693,7 +1825,7 @@ function freshState(){
     ovFilter: "all", ovSearch: "", ovOpen: null, ovShow: {},
     memPick: null, memHideNames: false, memCache: null, memMsg: "",
     likeFilter: "likes", likeSearch: "", likeLimit: 300,
-    peopleSearch: "",
+    peopleSearch: "", peopleFilter: "all", isDemo: false,
     mediaFilter: "all", mediaType: "all", mediaSearch: "", mediaLimit: 120,
     galleryCache: null,
     fileSearch: "", openFile: null
@@ -3134,7 +3266,7 @@ function navItemHtml(item, cls){
 var NAVHIST = { list: [], idx: -1, applying: false, navigating: false, scrollGuardUntil: 0 };
 var NAV_FIELDS = ["tab","focused","quick","chatType","mediaType","selectedThread",
   "globalSearch","searchSort","chatSearch","tlType","tlSearch","likeFilter","likeSearch",
-  "peopleSearch","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","fileSearch","openFile",
+  "peopleSearch","peopleFilter","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","fileSearch","openFile",
   "memPick","memHideNames"];
 function navSnapshot(){
   var snap = { period: { year: S.period.year, month: S.period.month },
@@ -3386,6 +3518,17 @@ function renderLoadReport(){
   /* Pura data aaya ya nahi — saaf-saaf batao, chup-chaap aadha mat dikhao. */
   var r = S.report, el = $("loadReport");
   if (!el) return;
+  if (S.isDemo){
+    el.innerHTML = '<div class="report ok demo-banner"><b>' +
+      L("Demo mode — sample data. ", "Demo mode — sample data. ") + "</b>" +
+      L("These chats, followers and following are made up so you can try every feature (Overview, Memories, who doesn’t follow back, TXT/CSV/print-PDF export). This is not your real data and nothing was uploaded. When you are ready, exit the demo and drop your own Instagram file.",
+        "Ye chats, followers aur following nakli (sample) hain taaki tum saare features try kar sako (Overview, Memories, kaun follow back nahi karta, TXT/CSV/print-PDF export). Ye tumhara asli data nahi hai aur kuch upload nahi hua. Ready ho to demo band karke apni Instagram file daal do.") +
+      '<br><button type="button" class="btn primary" id="exitDemoBtn">' +
+      L("Exit demo — add my own file", "Demo band karo — apni file daalo") + "</button></div>";
+    var xb = $("exitDemoBtn");
+    if (xb) xb.addEventListener("click", wipeAll);
+    return;
+  }
   var warnings = [];
   if (!r.messageFiles)
     warnings.push(L("No chat files (messages/inbox) were found in this file. If Instagram gave the export in several ZIP parts, select all parts together and drop them again — one part contains only some of the data.", "Is file me chats wali files (messages/inbox) mili hi nahi. Agar Instagram ne export kai ZIP parts me diya tha, to saare parts ek saath select karke dobara daalo — ek part me sirf kuch data hota hai."));
@@ -3807,7 +3950,9 @@ function renderChats(v){
   var listBlock =
     '<div class="chatlist">' +
       '<input class="search" id="chatSearch" type="search" placeholder="' + L("Search name or message…", "Naam ya message search karo…") + '" value="' + esc(S.chatSearch) + '" aria-label="Chat search">' +
-      '<div class="peoplehead">' + head + "</div>" + listHtml +
+      '<div class="peoplehead">' + head + "</div>" +
+      '<div class="chatlist-tools"><button type="button" class="btn" id="chatListCsvBtn">' +
+        L("Chat list CSV ↓", "Chat list CSV ↓") + "</button></div>" + listHtml +
     "</div>";
   var threadBlock =
     '<div class="threadpanel" id="threadPanel">' + (sel ? threadHtml(sel) :
@@ -3827,6 +3972,8 @@ function renderChats(v){
       "</div>";
   }
 
+  var chatListCsv = $("chatListCsvBtn");
+  if (chatListCsv) chatListCsv.addEventListener("click", exportChatListCsv);
   var morePeople = $("morePeopleBtn");
   if (morePeople) morePeople.addEventListener("click", function(){
     S.chatListLimit += 300; renderView();
@@ -3902,8 +4049,14 @@ function threadHtml(t){
     '<div class="sub">' + esc(periodLabel()) + " · " + fmtNum(total) + " " +
     (S.chatType === "all" ? "messages" : (TYPE_UNIT[S.chatType] || "messages") + L(" (showing only these)", " (sirf ye dikh rahe hain)")) +
     (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div>" +
-    '<button type="button" class="btn thread-export" id="exportChatBtn" style="padding:8px 14px">' +
-    esc(L("Export chat (.txt)", "Chat export karo (.txt)")) + "</button></div>";
+    '<span class="thread-exports">' +
+    '<button type="button" class="btn thread-export" id="exportChatBtn" title="' +
+      esc(L("Download this chat as a .txt file", "Ye chat .txt file me download karo")) + '">TXT ↓</button>' +
+    '<button type="button" class="btn thread-export" id="exportChatCsvBtn" title="' +
+      esc(L("Download this chat as a CSV file (Excel/Sheets)", "Ye chat CSV file me download karo (Excel/Sheets)")) + '">CSV ↓</button>' +
+    '<button type="button" class="btn thread-export" id="printChatBtn" title="' +
+      esc(L("PDF preview sheet of this chat — save as PDF from your browser", "Is chat ki PDF preview sheet — browser se Save as PDF karo")) + '">' +
+      esc(L("PDF sheet", "PDF sheet")) + "</button></span></div>";
 
   html += '<div class="msgs" id="msgs">';
   if (!total){
@@ -3999,10 +4152,20 @@ function msgHtml(m, isGroup, idx){
     (idx != null ? ' data-msg-idx="' + idx + '"' : "") + ">" + inner + "</div>";
 }
 function wireThread(v){
+  function selThread(){
+    return S.threads.filter(function(x){ return x.id === S.selectedThread; })[0];
+  }
   var exportBtn = $("exportChatBtn");
   if (exportBtn) exportBtn.addEventListener("click", function(){
-    var t = S.threads.filter(function(x){ return x.id === S.selectedThread; })[0];
-    if (t) exportThreadTxt(t);
+    var t = selThread(); if (t) exportThreadTxt(t);
+  });
+  var exportCsvBtn = $("exportChatCsvBtn");
+  if (exportCsvBtn) exportCsvBtn.addEventListener("click", function(){
+    var t = selThread(); if (t) exportThreadCsv(t);
+  });
+  var printBtn = $("printChatBtn");
+  if (printBtn) printBtn.addEventListener("click", function(){
+    var t = selThread(); if (t) openPrintChat(t);
   });
   var back = $("backToList");
   if (back) back.addEventListener("click", function(){
@@ -4976,6 +5139,202 @@ function exportThreadTxt(t){
     "insta-memories-" + name + "-" + periodLabel().replace(/[^a-z0-9]+/gi, "-") + ".txt");
 }
 
+/* ---------------- CSV export (chat / chat list / people list) ----------------
+   Excel/Sheets me emoji sahi khule isliye BOM ke saath UTF-8 CSV. */
+function csvCell(v){
+  v = String(v == null ? "" : v);
+  return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+}
+function downloadCsv(filename, rows){
+  var text = rows.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n");
+  downloadBlob(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }), filename);
+}
+function exportName(t){
+  return String(t.displayName || t.title || "chat")
+    .replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "chat";
+}
+function msgTypeLabel(m){
+  var kinds = [];
+  if (m.text) kinds.push("text");
+  if (m.photos.length) kinds.push("photo");
+  if (m.videos.length) kinds.push("video");
+  if (m.audio.length) kinds.push("voice");
+  if (m.share) kinds.push(isReelLink(m.share.link) ? "reel" : "post-share");
+  if (m.callDuration) kinds.push("call");
+  return kinds.join("+") || "message";
+}
+function msgPlainText(m){
+  var bits = [];
+  if (m.text) bits.push(m.text);
+  if (m.photos.length) bits.push("[Photo × " + m.photos.length + "]");
+  if (m.videos.length) bits.push("[Video × " + m.videos.length + "]");
+  if (m.audio.length) bits.push("[Voice note × " + m.audio.length + "]");
+  if (m.share) bits.push("[Reel/post share" + (m.share.link ? ": " + m.share.link : "") + "]" +
+    (m.share.text ? " " + m.share.text : ""));
+  if (m.callDuration) bits.push("[Call: " + m.callDuration + " sec]");
+  return bits.join(" ") || "[Message]";
+}
+function exportThreadCsv(t){
+  var rows = [["date", "time", "sender", "message", "type", "reactions", "link"]];
+  t.messages.forEach(function(m){
+    if (!inPeriod(m.ts) || !msgMatchesType(m, S.chatType)) return;
+    rows.push([
+      m.ts ? fmtDate(m.ts) : "", m.ts ? fmtTime(m.ts) : "",
+      m.sender || "", msgPlainText(m), msgTypeLabel(m),
+      (m.reactions || []).map(function(rr){
+        return rr.reaction + (rr.actor ? " " + rr.actor : "");
+      }).join(" · "),
+      (m.share && m.share.link) || ""
+    ]);
+  });
+  downloadCsv("insta-memories-" + exportName(t) + "-" +
+    periodLabel().replace(/[^a-z0-9]+/gi, "-") + ".csv", rows);
+}
+function exportChatListCsv(){
+  var rows = [["name", "participants", "messages_in_period", "total_messages",
+               "first_message", "last_message", "period"]];
+  S.threads.slice().sort(function(a, b){
+    return (b.messages.length - a.messages.length);
+  }).forEach(function(t){
+    var st = threadPeriodStats(t, "all");
+    var first = t.messages.filter(function(m){ return m.ts; })[0];
+    var last = t.messages.filter(function(m){ return m.ts; }).pop();
+    rows.push([t.displayName || t.title || "", (t.participants || []).join("; "),
+      st.count, t.messages.length,
+      first ? fmtDateTime(first.ts) : "", last ? fmtDateTime(last.ts) : "",
+      periodLabel()]);
+  });
+  downloadCsv("insta-memories-chat-list-" +
+    periodLabel().replace(/[^a-z0-9]+/gi, "-") + ".csv", rows);
+}
+/* Follow-back hisaab: followers vs following ka pura (all-time) snapshot.
+   Month/year filter yahan nahi lagta — list aaj ki haalat dikhati hai. */
+function peopleSets(){
+  var followerSet = dict(), followingSet = dict();
+  S.followers.forEach(function(f){ followerSet[f.name.toLowerCase()] = f; });
+  S.following.forEach(function(f){ followingSet[f.name.toLowerCase()] = f; });
+  return {
+    followers: S.followers, following: S.following,
+    mutual: S.following.filter(function(f){ return followerSet[f.name.toLowerCase()]; }),
+    notback: S.following.filter(function(f){ return !followerSet[f.name.toLowerCase()]; }),
+    fans: S.followers.filter(function(f){ return !followingSet[f.name.toLowerCase()]; })
+  };
+}
+function peopleKindLabel(kind){
+  return {
+    followers: L("Followers", "Followers"), following: L("Following", "Following"),
+    mutual: L("Mutual", "Mutual"),
+    notback: L("Not following back", "Follow back nahi karte"),
+    fans: L("Fans (you don’t follow back)", "Fans (tum follow back nahi karte)")
+  }[kind] || kind;
+}
+function exportPeopleCsv(kind){
+  var sets = peopleSets();
+  var arr = sets[kind] || [];
+  var rows = [["username", "relationship", "since", "profile_url"]];
+  arr.forEach(function(p){
+    rows.push([p.name, peopleKindLabel(kind), p.ts ? fmtDate(p.ts) : "",
+               safeHref(p.href) || ""]);
+  });
+  downloadCsv("insta-memories-" + kind + ".csv", rows);
+}
+
+/* ---------------- print / PDF: safed sheet preview ----------------
+   Print me sirf sheet aati hai (@media print). App ke andar print window
+   na khule to printable HTML download karke browser se PDF banta hai. */
+var PRINT_DOWNLOAD_HTML = "", PRINT_DOWNLOAD_NAME = "chat.html";
+function printSheetHtml(t, forDownload){
+  var msgs = t.messages.filter(function(m){
+    return inPeriod(m.ts) && msgMatchesType(m, S.chatType);
+  });
+  var html = "<h1>" + esc(t.displayName || t.title || "Chat") + "</h1>" +
+    '<div class="ps-sub">' + esc(periodLabel()) + " · " + fmtNum(msgs.length) +
+    " messages" +
+    (t.participants && t.participants.length
+      ? "<br>" + esc(L("People: ", "Log: ")) + esc(t.participants.join(", ")) : "") +
+    "<br>" + esc(L("Exported from Insta Memories on ", "Insta Memories se export — ")) +
+    esc(fmtDate(Date.now())) +
+    (S.isDemo ? " · " + esc(L("Demo sample data", "Demo sample data")) : "") + "</div>";
+  var lastDay = "";
+  msgs.forEach(function(m){
+    if (m.ts && fmtDate(m.ts) !== lastDay){
+      lastDay = fmtDate(m.ts);
+      html += '<div class="ps-day">— ' + esc(lastDay) + " —</div>";
+    }
+    var me = isOwnerSender(m.sender);
+    html += '<p class="ps-msg' + (me ? " ps-me" : "") + '">' +
+      '<span class="ps-who">' + esc(m.sender || "?") + "</span> " +
+      '<span class="ps-time">' + esc(m.ts ? fmtTime(m.ts) : "") + "</span><br>";
+    if (!forDownload) m.photos.forEach(function(uri){
+      html += '<img class="ps-img" data-media="' + esc(uri) + '" alt="' +
+        esc(L("Chat photo", "Chat photo")) + '">';
+    });
+    var bits = [];
+    if (m.text) bits.push(esc(m.text).replace(/\n/g, "<br>"));
+    if (m.photos.length && forDownload)
+      bits.push('<span class="ps-media">[Photo × ' + m.photos.length + "]</span>");
+    if (m.videos.length)
+      bits.push('<span class="ps-media">[Video × ' + m.videos.length + "]</span>");
+    if (m.audio.length)
+      bits.push('<span class="ps-media">[Voice note × ' + m.audio.length + "]</span>");
+    if (m.share) bits.push('<span class="ps-media">[' +
+      (isReelLink(m.share.link) ? "Reel" : "Post") + " share" +
+      (m.share.link ? ": " + esc(m.share.link) : "") + "]</span>" +
+      (m.share.text ? " " + esc(m.share.text) : ""));
+    if (m.callDuration)
+      bits.push('<span class="ps-media">[Call: ' + esc(m.callDuration) + " sec]</span>");
+    html += (bits.join(" ") || '<span class="ps-media">[Message]</span>') + "</p>";
+    if (m.reactions && m.reactions.length)
+      html += '<div class="ps-react">' + m.reactions.map(function(rr){
+        return esc(rr.reaction) + (rr.actor ? " " + esc(rr.actor) : "");
+      }).join(" · ") + "</div>";
+  });
+  if (!msgs.length)
+    html += '<p class="ps-msg">' +
+      esc(L("No messages in the selected period.", "Chune hue period me koi message nahi hai.")) + "</p>";
+  html += '<div class="ps-foot">' +
+    esc(L("Made on your device with Insta Memories. Photos show in the print preview; videos/voice notes are listed as placeholders.",
+          "Tumhare device par Insta Memories se bana. Photos print preview me dikhti hain; videos/voice notes placeholder ke roop me likhe hain.")) +
+    "</div>";
+  return html;
+}
+function openPrintChat(t){
+  var sheet = $("printSheet"), overlay = $("printOverlay");
+  if (!sheet || !overlay) return;
+  sheet.innerHTML = printSheetHtml(t, false);
+  hydrateMedia(sheet);
+  PRINT_DOWNLOAD_NAME = "insta-memories-" + exportName(t) + "-print.html";
+  PRINT_DOWNLOAD_HTML = "<!doctype html><html lang=\"" + (LANG === "en" ? "en" : "hi") +
+    "\"><head><meta charset=\"utf-8\"><title>" +
+    esc(t.displayName || t.title || "Chat") + " — Insta Memories</title><style>" +
+    "body{margin:0;background:#fff;color:#16121d;font-family:Georgia,serif}" +
+    "#printSheet{max-width:820px;margin:0 auto;padding:34px 36px 40px}" +
+    "#printSheet h1{font-size:25px;margin:0 0 4px;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}" +
+    "#printSheet .ps-sub{color:#5c5566;font-size:13.5px;line-height:1.6;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;border-bottom:2px solid #16121d;padding-bottom:13px;margin-bottom:6px}" +
+    "#printSheet .ps-day{text-align:center;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:800;font-size:12.5px;color:#5c5566;margin:20px 0 9px}" +
+    "#printSheet .ps-msg{margin:0 0 9px;line-height:1.55;font-size:15px;word-break:break-word}" +
+    "#printSheet .ps-who{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:800;font-size:13px}" +
+    "#printSheet .ps-me .ps-who{color:#b3125f}" +
+    "#printSheet .ps-time{color:#8a8296;font-size:12px;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}" +
+    "#printSheet .ps-react{color:#5c5566;font-size:13px;margin:-5px 0 9px 14px}" +
+    "#printSheet .ps-media{color:#5c5566;font-style:italic}" +
+    "#printSheet .ps-foot{margin-top:26px;border-top:1px solid #ddd6e4;padding-top:11px;color:#8a8296;font-size:12px;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6}" +
+    "@media print{#printSheet{padding:0}.ps-msg{break-inside:avoid}}" +
+    "</style></head><body><div id=\"printSheet\">" +
+    printSheetHtml(t, true) + "</div></body></html>";
+  overlay.classList.add("on");
+  overlay.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+}
+function closePrintChat(){
+  var overlay = $("printOverlay");
+  if (overlay) overlay.classList.remove("on");
+  var sheet = $("printSheet");
+  if (sheet) sheet.innerHTML = "";
+  PRINT_DOWNLOAD_HTML = "";
+  document.body.style.overflow = "";
+}
+
 function memCardHtml(it, badge, extraClass){
   var name = it.t.displayName || it.t.title || "?";
   var sender = it.m.sender || "";
@@ -5530,11 +5889,28 @@ function renderLikes(v){
 /* ---------------- people ---------------- */
 function renderPeople(v){
   var q = S.peopleSearch.trim().toLowerCase();
-  var followingSet = dict();
+  var sets = peopleSets();
+  var followingSet = dict(), followerSet = dict();
   S.following.forEach(function(f){ followingSet[f.name.toLowerCase()] = 1; });
-  var followerSet = dict();
   S.followers.forEach(function(f){ followerSet[f.name.toLowerCase()] = 1; });
+  var filter = S.peopleFilter || "all";
+  if (["all","notback","mutual","fans"].indexOf(filter) === -1) filter = "all";
 
+  function relOf(p){
+    var inF = !!followerSet[p.name.toLowerCase()];
+    var inG = !!followingSet[p.name.toLowerCase()];
+    return inF && inG ? "mutual" : inG ? "notback" : "fans";
+  }
+  function rowHtml(p, showRel){
+    var href = safeHref(p.href);
+    var rel = relOf(p);
+    return '<div class="rankrow">' + avatarHtml(p.name) +
+      '<span class="grow"><span class="nm">' + esc(p.name) + "</span>" +
+      (showRel ? '<span class="relbadge ' + rel + '">' + esc(peopleKindLabel(rel)) + "</span>" : "") +
+      '<span class="mt" style="display:block">' + (p.ts ? fmtDate(p.ts) : "") + "</span></span>" +
+      (href ? '<a href="' + esc(href) + '" rel="noreferrer">Profile ↗</a>' : "") +
+      "</div>";
+  }
   function listHtml(arr, otherSet, otherLabel){
     var rows = arr.filter(function(p){
       if (!inPeriod(p.ts) && p.ts) return false;
@@ -5554,9 +5930,58 @@ function renderPeople(v){
     (rows.length > 500 ? '<p class="hint" style="text-align:center">' + L("Showing the first 500 — search to find the rest.", "Pehle 500 dikh rahe hain — search karo.") + '</p>' : "");
   }
 
-  v.innerHTML =
+  var noData = !S.followers.length && !S.following.length;
+  var oneSide = !noData && (!S.followers.length || !S.following.length);
+  var chips = [
+    ["all", L("All", "Sab")],
+    ["notback", L("Not following back", "Follow back nahi karte")],
+    ["mutual", L("Mutual", "Mutual")],
+    ["fans", L("Fans", "Fans")]
+  ];
+  var counts = { all: S.followers.length + S.following.length,
+                 notback: sets.notback.length, mutual: sets.mutual.length,
+                 fans: sets.fans.length };
+
+  var headHtml =
     '<input class="search" id="peopleSearch" type="search" placeholder="' + L("Search name…", "Naam search karo…") + '" value="' + esc(S.peopleSearch) + '" aria-label="People search" style="background:var(--panel)">' +
-    '<div class="cols">' +
+    '<div class="people-stats">' +
+      '<button type="button" class="pstat-card notback' + (filter === "notback" ? " on" : "") + '" data-pfilter="notback">' +
+        '<span class="v">' + fmtNum(sets.notback.length) + '</span>' +
+        '<span class="k" style="display:block">' + L("Don’t follow you back", "Follow back nahi karte") + "</span>" +
+        '<span class="d" style="display:block">' + L("You follow them, they don’t follow you. Tap to see the list.", "Tum follow karte ho, wo tumhe nahi. List dekhne ke liye tap karo.") + "</span></button>" +
+      '<button type="button" class="pstat-card mutual' + (filter === "mutual" ? " on" : "") + '" data-pfilter="mutual">' +
+        '<span class="v">' + fmtNum(sets.mutual.length) + '</span>' +
+        '<span class="k" style="display:block">' + L("Mutual", "Mutual") + "</span>" +
+        '<span class="d" style="display:block">' + L("You follow each other.", "Dono ek dusre ko follow karte ho.") + "</span></button>" +
+      '<button type="button" class="pstat-card fans' + (filter === "fans" ? " on" : "") + '" data-pfilter="fans">' +
+        '<span class="v">' + fmtNum(sets.fans.length) + '</span>' +
+        '<span class="k" style="display:block">' + L("Fans", "Fans") + "</span>" +
+        '<span class="d" style="display:block">' + L("They follow you; you don’t follow back.", "Wo tumhe follow karte hain; tum follow back nahi karte.") + "</span></button>" +
+    "</div>" +
+    '<div class="chips">' + chips.map(function(c){
+      return '<button type="button" class="chipbtn' + (filter === c[0] ? " on" : "") +
+        '" data-pfilter="' + c[0] + '">' + esc(c[1]) +
+        '<span class="cnt">' + fmtNum(counts[c[0]]) + "</span></button>";
+    }).join("") + "</div>" +
+    '<div class="people-tools"><span class="lab">' + L("Download CSV:", "CSV download:") + "</span>" +
+      '<button type="button" class="btn" data-people-csv="notback">' + L("Not following back", "Follow back nahi") + " ↓</button>" +
+      '<button type="button" class="btn" data-people-csv="followers">Followers ↓</button>' +
+      '<button type="button" class="btn" data-people-csv="following">Following ↓</button>' +
+      '<button type="button" class="btn" data-people-csv="mutual">Mutual ↓</button>' +
+      '<button type="button" class="btn" id="copyNotbackBtn">' + L("Copy not-following-back names", "Follow-back-nahi wale naam copy karo") + "</button>" +
+      '<span class="people-msg" id="peopleMsg" role="status"></span></div>' +
+    (oneSide ? '<div class="report warn">' +
+      L("Only one of the followers/following lists was found in your file, so the follow-back comparison may be incomplete. Add the full export (followers_and_following folder) for the exact list.",
+        "Tumhari file me followers/following me se sirf ek list mili, isliye follow-back comparison adhoora ho sakta hai. Pakki list ke liye pura export (followers_and_following folder) daalo.") +
+      "</div>" : "");
+
+  var bodyHtml;
+  if (noData){
+    bodyHtml = '<div class="panel"><h3>' + L("No followers/following list found", "Followers/following list nahi mili") + "</h3>" +
+      '<p class="hint">' + L("Your file did not contain the followers_and_following lists, so “who doesn’t follow back” cannot be checked from it. Request the data again with all categories (or at least Followers and following) and drop the full ZIP here.",
+        "Tumhari file me followers_and_following wali lists nahi thi, isliye “kaun follow back nahi karta” isse check nahi ho sakta. Data dobara maango saari categories ke saath (ya kam se kam Followers and following) aur poori ZIP yahan daal do.") + "</p></div>";
+  } else if (filter === "all"){
+    bodyHtml = '<div class="cols">' +
       '<div class="panel"><h3>Followers (' + fmtNum(S.followers.length) + ')</h3>' +
         '<p class="hint">' + L("People who followed you", "Jinhone tumhe follow kiya") + (S.period.year !== "all" || S.period.month !== "all" ? " — " + esc(periodLabel()) + L(" ones", " wale") : "") + ".</p>" +
         listHtml(S.followers, followingSet, L("you follow them too", "tum bhi follow karte ho")) + "</div>" +
@@ -5564,6 +5989,66 @@ function renderPeople(v){
         '<p class="hint">' + L("People you follow", "Jinko tum follow karte ho") + (S.period.year !== "all" || S.period.month !== "all" ? " — " + (LANG === "en" ? "followed in " + esc(periodLabel()) : esc(periodLabel()) + " me follow kiye") : "") + ".</p>" +
         listHtml(S.following, followerSet, L("they follow you too", "wo bhi follow karta/karti hai")) + "</div>" +
     "</div>";
+  } else {
+    var arr = sets[filter].filter(function(p){
+      return !q || p.name.toLowerCase().indexOf(q) !== -1;
+    });
+    var hints = {
+      notback: L("You follow them, but they don’t follow you back — compared from the full followers + following lists in your file (month/year filter does not apply here; this is the list as of your export).",
+                 "Tum inhe follow karte ho, par ye follow back nahi karte — tumhari file ki poori followers + following lists se compare karke (month/year filter yahan nahi lagta; ye export ke time ki list hai)."),
+      mutual: L("You follow each other — from the full lists in your file (month/year filter does not apply here).",
+                "Dono ek dusre ko follow karte ho — file ki poori lists se (month/year filter yahan nahi lagta)."),
+      fans: L("They follow you, but you don’t follow them back — from the full lists in your file (month/year filter does not apply here).",
+              "Ye tumhe follow karte hain, par tum follow back nahi karte — file ki poori lists se (month/year filter yahan nahi lagta).")
+    };
+    bodyHtml = '<div class="panel"><h3>' + esc(peopleKindLabel(filter)) +
+      " (" + fmtNum(sets[filter].length) + ")</h3>" +
+      '<p class="hint">' + hints[filter] + "</p>" +
+      (arr.length
+        ? '<div class="rank">' + arr.slice(0, 500).map(function(p){ return rowHtml(p, true); }).join("") + "</div>" +
+          (arr.length > 500 ? '<p class="hint" style="text-align:center">' +
+            L("Showing the first 500 — search or download the CSV for the full list.",
+              "Pehle 500 dikh rahe hain — poori list ke liye search karo ya CSV download karo.") + "</p>" : "")
+        : '<div class="empty">' + (q
+            ? L("Nobody found for that search in this list.", "Is list me us search se koi nahi mila.")
+            : filter === "notback"
+              ? L("Everyone you follow follows you back. Nice!", "Jinko tum follow karte ho, sab follow back karte hain. Badhiya!")
+              : L("Nobody in this list.", "Is list me koi nahi hai.")) + "</div>") +
+      "</div>";
+  }
+
+  v.innerHTML = headHtml + bodyHtml;
+
+  v.querySelectorAll("[data-pfilter]").forEach(function(b){
+    b.addEventListener("click", function(){
+      navBegin();
+      S.peopleFilter = b.getAttribute("data-pfilter");
+      renderView();
+      navPush();
+    });
+  });
+  v.querySelectorAll("[data-people-csv]").forEach(function(b){
+    b.addEventListener("click", function(){
+      exportPeopleCsv(b.getAttribute("data-people-csv"));
+    });
+  });
+  var copyBtn = $("copyNotbackBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var names = sets.notback.map(function(p){ return p.name; }).join("\n");
+    var msg = $("peopleMsg");
+    if (!names){
+      if (msg) msg.textContent = L("Nobody to copy — everyone follows back!",
+                                   "Copy karne ko koi nahi — sab follow back karte hain!");
+      return;
+    }
+    copyTextAny(names, function(){
+      if (msg) msg.textContent = L("Copied ", "Copy ho gaya — ") + fmtNum(sets.notback.length) +
+        L(" names ✓", " naam ✓");
+    }, function(){
+      if (msg) msg.textContent = L("Copy did not work here — download the CSV instead.",
+                                   "Copy yahan nahi hua — CSV download kar lo.");
+    });
+  });
   var s = $("peopleSearch");
   s.addEventListener("input", function(){
     S.peopleSearch = s.value;
@@ -5837,7 +6322,7 @@ function snapshotState(){
     followers: S.followers, following: S.following, events: S.events,
     profile: S.profile, ownerName: S.ownerName, ownerAliases: S.ownerAliases,
     mediaMeta: S.mediaMeta,
-    avatarMap: S.avatarMap, report: S.report,
+    avatarMap: S.avatarMap, report: S.report, isDemo: !!S.isDemo,
     files: S.files.map(function(f){
       return { path: f.path, size: f.size, kind: f.kind, error: f.error || null,
                media: !!f.media, extractedText: f.extractedText || null,
@@ -5851,7 +6336,7 @@ function uiState(){
     quick: S.quick, chatType: S.chatType, chatSearch: S.chatSearch,
     globalSearch: S.globalSearch, searchSort: S.searchSort,
     tlType: S.tlType, tlSearch: S.tlSearch, likeFilter: S.likeFilter,
-    likeSearch: S.likeSearch, peopleSearch: S.peopleSearch,
+    likeSearch: S.likeSearch, peopleSearch: S.peopleSearch, peopleFilter: S.peopleFilter,
     mediaType: S.mediaType, mediaFilter: S.mediaFilter, mediaSearch: S.mediaSearch,
     ovFilter: S.ovFilter, ovSearch: S.ovSearch, ovOpen: S.ovOpen, ovShow: S.ovShow,
     memPick: S.memPick, memHideNames: !!S.memHideNames,
@@ -5900,6 +6385,7 @@ async function buildVault(pin, includeMedia, onProgress){
   return { salt: salt, key: key, vault: vault };
 }
 function clearAppDom(){
+  closePrintChat();
   navClear();
   $("view").innerHTML = "";
   $("searchResults").innerHTML = "";
@@ -5990,7 +6476,7 @@ function restoreFromSnapshot(snap, ui){
   S = freshState();
   threadMap = dict();
   ["threads","likes","comments","saved","followers","following","events",
-   "profile","ownerName","ownerAliases","mediaMeta","avatarMap","report","files"]
+   "profile","ownerName","ownerAliases","mediaMeta","avatarMap","report","files","isDemo"]
     .forEach(function(k){ if (snap[k] != null) S[k] = snap[k]; });
   /* media: encrypted vault se on-demand decrypt, ya rakhi hui original entries */
   if (SEC.vault && SEC.vault.mediaEncrypted){
@@ -6025,7 +6511,7 @@ function restoreFromSnapshot(snap, ui){
   });
   if (ui){
     ["period","tab","focused","selectedThread","quick","chatType","chatSearch","globalSearch",
-     "searchSort","tlType","tlSearch","likeFilter","likeSearch","peopleSearch",
+     "searchSort","tlType","tlSearch","likeFilter","likeSearch","peopleSearch","peopleFilter",
      "mediaType","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","ovShow",
      "memPick","memHideNames","fileSearch","openFile"]
       .forEach(function(k){ if (ui[k] !== undefined) S[k] = ui[k]; });
@@ -6735,6 +7221,8 @@ function tipKey(el){
   if (attr("data-fb-all") != null) return "fb-all";
   if (attr("data-fb-name") != null) return "fb-name";
   if ((v = attr("data-fbs-filter")) != null) return "fbs-filter:" + v;
+  if ((v = attr("data-pfilter")) != null) return "pfilter:" + v;
+  if ((v = attr("data-people-csv")) != null) return "people-csv:" + v;
   if (attr("data-fbs-remove") != null) return "fbs-remove";
   if (attr("data-mem-open") != null) return "mem-open";
   if (attr("data-mem-thread") != null) return "mem-thread";
@@ -6848,6 +7336,37 @@ var SHORT_TIPS = {
                 "Memories is month par switch ho jayegi."],
   "id:exportChatBtn": ["Downloads this chat as a .txt file (selected month/year). Made on your device, nothing uploaded.",
                        "Ye chat .txt file me download hogi (chuna hua month/year). Tumhare device par banti hai, kuch upload nahi hota."],
+  "id:exportChatCsvBtn": ["Downloads this chat as a CSV file for Excel/Sheets — date, time, sender, message, type, reactions. Made on your device.",
+                          "Ye chat CSV file me download hogi Excel/Sheets ke liye — date, time, bhejne wala, message, type, reactions. Tumhare device par banti hai."],
+  "id:printChatBtn": ["Opens a clean PDF preview sheet of the full chat; download it as HTML and Save as PDF from your browser.",
+                      "Poori chat ki saaf PDF preview sheet khulegi; HTML download karke browser se Save as PDF karo."],
+  "id:chatListCsvBtn": ["Downloads the chat list as CSV — name, participants, message counts, first/last message.",
+                        "Chat list CSV me download hogi — naam, log, message counts, pehla/aakhri message."],
+  "id:demoBtn": ["No file needed: opens the app with fake sample chats, followers and following so you can try every feature. Nothing is uploaded.",
+                 "File nahi chahiye: nakli sample chats, followers aur following ke saath app khulega, saare features try karo. Kuch upload nahi hota."],
+  "id:exitDemoBtn": ["Leaves the demo and returns to the start, where you can drop your own Instagram file.",
+                     "Demo band hokar shuruaat par wapas, jahan apni Instagram file daal sakte ho."],
+  "pfilter:notback": ["People you follow who don’t follow you back, from the full lists in your file.",
+                      "Jinko tum follow karte ho par wo follow back nahi karte — file ki poori lists se."],
+  "pfilter:mutual": ["You follow each other.", "Dono ek dusre ko follow karte ho."],
+  "pfilter:fans": ["They follow you; you don’t follow them back.",
+                   "Wo tumhe follow karte hain; tum follow back nahi karte."],
+  "pfilter:all": ["Followers and following lists side by side.",
+                  "Followers aur following lists saath-saath."],
+  "people-csv:notback": ["Downloads the not-following-back list as CSV (Excel/Sheets).",
+                         "Follow-back-nahi wali list CSV me download hogi (Excel/Sheets)."],
+  "people-csv:followers": ["Downloads your followers list as CSV.",
+                           "Followers list CSV me download hogi."],
+  "people-csv:following": ["Downloads your following list as CSV.",
+                           "Following list CSV me download hogi."],
+  "people-csv:mutual": ["Downloads the mutual list as CSV.",
+                        "Mutual list CSV me download hogi."],
+  "id:copyNotbackBtn": ["Copies the not-following-back usernames, one per line.",
+                        "Follow-back-nahi wale usernames copy honge, ek line me ek."],
+  "id:printHtmlBtn": ["Downloads a printable HTML file; open it in a browser and Print → Save as PDF.",
+                      "Printable HTML file download hogi; browser me kholkar Print → Save as PDF karo."],
+  "id:printCloseBtn": ["Closes the print preview and returns to the chat.",
+                       "Print preview band hokar chat par wapas."],
   "fb-star": ["Tap to give stars. Tap the same star again to remove the rating. Nothing is sent from this page.",
               "Star dabakar rating do. Wahi star dobara dabane se rating hat jayegi. Is page se kuch bheja nahi jata."],
   "fb-copy": ["Copies your feedback text. Paste it anywhere you like — this page sends nothing itself.",
@@ -7492,6 +8011,175 @@ function renderFeedbackLanding(){
 }
 
 /* ---------------- starting wala JSON + HTML dono option ---------------- */
+/* ---------------- demo: sample data se try karo ----------------
+   Saara data nakli hai aur yahin banta hai — koi file nahi chahiye,
+   kuch upload nahi hota. Asli file daalte hi demo hat jata hai. */
+function loadDemo(){
+  $("loadError").classList.remove("on");
+  $("progress").classList.remove("on");
+  resetSecurity();
+  SEC.autoLockMin = null;
+  S = freshState();
+  S.isDemo = true;
+  threadMap = dict();
+  var DAY = 86400000, now = Date.now();
+  function at(daysAgo, h, min){
+    var d = new Date(now - daysAgo * DAY);
+    d.setHours(h == null ? 20 : h, min || 0, 0, 0);
+    return d.getTime();
+  }
+  function yearsAgo(y, h, min){
+    var d = new Date(now);
+    d.setFullYear(d.getFullYear() - y);
+    d.setHours(h == null ? 20 : h, min || 0, 0, 0);
+    return d.getTime();
+  }
+  var ME = "Demo You";
+  function msg(sender, ts, text, extra){
+    var m = { ts: ts, sender: sender, text: text || "", photos: [], videos: [],
+              audio: [], share: null, reactions: [], type: "Generic",
+              src: "demo", callDuration: null };
+    if (extra) Object.keys(extra).forEach(function(k){ m[k] = extra[k]; });
+    return m;
+  }
+  function thread(id, title, participants, messages){
+    var t = { id: "demo-" + id, title: title, titleVariants: [title],
+              threadPath: "", participants: participants, messages: messages,
+              path: "demo/inbox/" + id };
+    threadMap[t.id] = t;
+    S.threads.push(t);
+    return t;
+  }
+  /* Aarav: sabse zyada mutual chat, emoji + reel share ke saath */
+  var aarav = [], aaravLines = [
+    ["aarav.demo", "Bhai kal match dekha? Last over me kya hua tha 🔥"],
+    [ME, "Haan yaar, dil ruk gaya tha 😂"],
+    ["aarav.demo", "Wahi to! Aisi finish phir kab milegi"],
+    [ME, "Weekend par ground chalein? Practice bhi ho jayegi"],
+    ["aarav.demo", "Done, Saturday subah 7 baje pakka 💪"],
+    [ME, "Aur haan, notes bhej de please, kal test hai"],
+    ["aarav.demo", "Bhej diye, last wala chapter dhyaan se padhna"],
+    [ME, "Thank you bhai, tu hi bachata hai har baar 🙏"],
+    ["aarav.demo", "Arre dost kis kaam ke 😎"],
+    [ME, "Chai meri taraf se kal pakki"]
+  ];
+  for (var i = 0; i < 42; i++){
+    var line = aaravLines[i % aaravLines.length];
+    aarav.push(msg(line[0], at(210 - i * 5, 19 + (i % 4), (i * 7) % 60), line[1],
+      i % 14 === 6 ? { reactions: [{ reaction: "❤️", actor: line[0] === ME ? "aarav.demo" : ME }] } : null));
+    if (i % 11 === 5)
+      aarav.push(msg(i % 22 === 5 ? ME : "aarav.demo", at(210 - i * 5, 21, 15), "",
+        { share: { link: null, text: "Ye reel dekh, has has ke pagal ho jayega 😂🔥 (demo reel)" } }));
+  }
+  aarav.push(msg("aarav.demo", yearsAgo(1, 20, 30),
+    "Ek saal pehle aaj hi ke din humne pehli baar saath me project banaya tha, yaad hai?"));
+  aarav.push(msg(ME, yearsAgo(1, 20, 34), "Bilkul yaad hai bhai, wahi se dosti pakki hui ❤️"));
+  aarav.push(msg("aarav.demo", at(1, 22, 10),
+    fix("Bhai ye wala meme dekh ðŸ˜‚ðŸ”¥ â¤ï¸")));
+  aarav.push(msg(ME, at(1, 22, 12),
+    "Hahaha ye to kamaal hai 😂 (upar wala bigda emoji khud theek hokar dikha)"));
+  aarav.push(msg("aarav.demo", at(0, 9, 5), "Good morning! Aaj ka plan kya hai?"));
+  thread("aarav", "aarav.demo", [ME, "aarav.demo"], aarav);
+
+  /* Sana: mutual, medium */
+  var sana = [], sanaLines = [
+    ["sana.demo", "Hi! Kal wali class ke notes mil gaye?"],
+    [ME, "Haan, bhej raha hu abhi"],
+    ["sana.demo", "Thank you so much ✨"],
+    [ME, "Koi baat nahi, aur kuch chahiye to bolna"],
+    ["sana.demo", "Presentation ki practice kab karein?"],
+    [ME, "Kal shaam ko library me milte hain"],
+    ["sana.demo", "Perfect, main slides bana lungi"],
+    [ME, "Aur main bolne wala part ready kar lunga"]
+  ];
+  for (var j = 0; j < 24; j++){
+    var sl = sanaLines[j % sanaLines.length];
+    sana.push(msg(sl[0], at(120 - j * 5, 17 + (j % 3), (j * 11) % 60), sl[1]));
+  }
+  sana.push(msg("sana.demo", yearsAgo(2, 18, 0),
+    "Do saal pehle aaj hum pehli baar mile the, time kitni jaldi gaya!"));
+  thread("sana", "sana.demo", [ME, "sana.demo"], sana);
+
+  /* Kabir: one-sided — tum bhejte ho, jawab kam */
+  var kabir = [];
+  for (var k = 0; k < 14; k++)
+    kabir.push(msg(ME, at(60 - k * 4, 20, (k * 9) % 60),
+      ["Bhai, kal aayega kya?", "Notes bhej du?", "Match ka plan bana?",
+       "Reply kar de yaar 😅", "Kal milte hain?"][k % 5]));
+  kabir.push(msg("kabir.demo", at(9, 23, 40), "Haan dekhte hain"));
+  thread("kabir", "kabir.demo", [ME, "kabir.demo"], kabir);
+
+  /* Meera: purani mutual chat, revive ke liye */
+  var meera = [], meeraLines = [
+    ["meera.demo", "Purane gaane sun rahi thi, tumhari playlist yaad aa gayi 🎵"],
+    [ME, "Wohi wali jo humne saath banayi thi?"],
+    ["meera.demo", "Haan! Ab bhi wahi sunti hu"],
+    [ME, "Kuch naye gaane add kiye hain, bhejta hu"],
+    ["meera.demo", "Zaroor, tumhari pasand hamesha best hoti hai"]
+  ];
+  for (var mI = 0; mI < 20; mI++){
+    var ml = meeraLines[mI % meeraLines.length];
+    meera.push(msg(ml[0], at(320 - mI * 6, 21, (mI * 13) % 60), ml[1]));
+  }
+  thread("meera", "meera.demo", [ME, "meera.demo"], meera);
+
+  /* Group chat */
+  thread("weekend", "Weekend Plan (Demo)", [ME, "aarav.demo", "sana.demo"], [
+    msg("sana.demo", at(6, 18, 0), "Weekend par kahin chalein sab?"),
+    msg("aarav.demo", at(6, 18, 4), "Main ready hu 🔥"),
+    msg(ME, at(6, 18, 7), "Sunday subah nikalte hain, khana meri taraf se"),
+    msg("sana.demo", at(6, 18, 9), "Done! Main list bana deti hu"),
+    msg("aarav.demo", at(5, 9, 30), "Camera main la raha hu 📸"),
+    msg(ME, at(2, 20, 15), "Kal final confirm kar do sab")
+  ]);
+
+  /* Priya: fan, chhoti chat */
+  thread("priya", "priya.demo", [ME, "priya.demo"], [
+    msg("priya.demo", at(30, 19, 0), "Hi! Tumhari story bahut achhi lagi ✨"),
+    msg(ME, at(30, 19, 20), "Thank you!"),
+    msg("priya.demo", at(12, 19, 5), "Nayi post kab aayegi?"),
+    msg(ME, at(12, 19, 30), "Jald hi, kaam chal raha hai")
+  ]);
+
+  S.profile = { name: ME, username: "demo.you",
+                formerUsernames: [{ name: "demo.old", ts: at(400, 12, 0) }] };
+  function person(name, daysAgo){
+    return { name: name, href: "https://www.instagram.com/" + name + "/",
+             ts: at(daysAgo, 12, 0) };
+  }
+  S.followers = [person("aarav.demo", 300), person("sana.demo", 280),
+                 person("meera.demo", 350), person("priya.demo", 90),
+                 person("rohan.demo", 60), person("neha.demo", 45)];
+  S.following = [person("aarav.demo", 300), person("sana.demo", 280),
+                 person("meera.demo", 350), person("kabir.demo", 200),
+                 person("travel.with.tara", 150), person("fitness.farhan", 100),
+                 person("foodie.fiza", 80)];
+  S.likes = [
+    { account: "travel.with.tara", href: null, ts: at(3, 20, 0) },
+    { account: "aarav.demo", href: null, ts: at(8, 20, 0) },
+    { account: "foodie.fiza", href: null, ts: at(15, 20, 0) }
+  ];
+  S.comments = [
+    { text: "Kya shot hai bhai 🔥 (demo comment)", owner: "aarav.demo", href: null, ts: at(8, 20, 5) }
+  ];
+  S.saved = [
+    { account: "fitness.farhan", href: null, ts: at(20, 20, 0) }
+  ];
+  var total = S.threads.reduce(function(a, t){ return a + t.messages.length; }, 0);
+  S.files = [
+    { path: "demo/sample-chats.json", size: 0, kind: "json", error: null,
+      text: "{\n  \"demo\": true,\n  \"note\": \"Ye sample data hai — asli file daalte hi demo hat jayega.\"\n}",
+      parsed: null },
+    { path: "demo/followers_and_following/followers_1.json", size: 0, kind: "json",
+      error: null, text: "{\n  \"demo\": true,\n  \"followers\": 6,\n  \"following\": 7\n}", parsed: null }
+  ];
+  S.report.totalFiles = S.files.length;
+  S.report.messageFiles = S.threads.length;
+  S.report.rawMessages = total;
+  finishParse();
+  showApp();
+}
+
 var BOTH_FILES = { json: [], html: [] };
 function renderBoth(){
   if (!BOTH_FILES || !$("startBoth")) return;
@@ -7548,6 +8236,20 @@ document.addEventListener("DOMContentLoaded", function(){
   });
   renderBoth();
   $("pickFiles").addEventListener("click", function(){ $("fileInput").click(); });
+  var demoBtn = $("demoBtn");
+  if (demoBtn) demoBtn.addEventListener("click", loadDemo);
+  var printClose = $("printCloseBtn");
+  if (printClose) printClose.addEventListener("click", closePrintChat);
+  var printHtml = $("printHtmlBtn");
+  if (printHtml) printHtml.addEventListener("click", function(){
+    if (PRINT_DOWNLOAD_HTML)
+      downloadBlob(new Blob([PRINT_DOWNLOAD_HTML], { type: "text/html;charset=utf-8" }),
+        PRINT_DOWNLOAD_NAME);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && $("printOverlay") &&
+        $("printOverlay").classList.contains("on")) closePrintChat();
+  });
   $("pickFolder").addEventListener("click", function(){ $("folderInput").click(); });
   $("fileInput").addEventListener("change", function(e){ loadFiles(e.target.files); e.target.value = ""; });
   $("folderInput").addEventListener("change", function(e){ loadFiles(e.target.files); e.target.value = ""; });
