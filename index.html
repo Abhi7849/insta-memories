@@ -941,6 +941,90 @@
   .both-start[disabled]{opacity:.45;cursor:not-allowed}
   .both-status{margin:10px 2px 0!important;font-size:13px!important;text-align:center}
   .or-div{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto 16px;color:var(--muted);font-size:13px;font-weight:700}
+
+  /* ---------- Memories & Wrapped (naya tab) ---------- */
+  .mem-hero{border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-bottom:14px;
+    background:linear-gradient(135deg,rgba(214,41,118,.20),rgba(150,47,191,.14) 48%,rgba(250,126,30,.16)),#0d0d0d}
+  .mem-hero h3{margin:0 0 6px;font-size:23px;line-height:1.2}
+  .mem-hero p{margin:0;color:#d8d2e2;font-size:14px;line-height:1.65;max-width:720px}
+  .mem-hero p b{color:#fff}
+  .mem-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px;align-items:center}
+  .mem-actions .btn{justify-content:center}
+  .mem-hide{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;
+    color:#e8e2f2;background:rgba(0,0,0,.42);border:1px solid #3a3a3a;border-radius:999px;
+    padding:9px 14px;min-height:42px;cursor:pointer}
+  .mem-hide input{width:18px;height:18px;accent-color:var(--accent);flex:none}
+  .mem-msg{display:none;margin-top:12px;border-radius:12px;padding:10px 13px;font-size:13.8px;
+    font-weight:700;line-height:1.55;background:#123528;color:#8fe3bb;border:1px solid #1f5c40}
+  .mem-msg.on{display:block}
+  .mem-msg.err{background:#3a171d;color:#ffb4b4;border-color:#5c2430}
+  .mem-panel{margin-bottom:14px}
+  .mem-panel h3{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .mem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .mem-cell{background:#111;border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-width:0}
+  .mem-cell .k{color:var(--muted);font-size:11.8px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  .mem-cell .v{font-size:19px;font-weight:800;margin-top:3px;line-height:1.3;word-break:break-word}
+  .mem-cell .d{color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:2px}
+  .mem-card{display:flex;gap:12px;width:100%;text-align:left;background:#111;border:1px solid var(--line);
+    border-radius:14px;padding:13px 14px;margin-bottom:9px;align-items:flex-start;color:var(--ink)}
+  button.mem-card:hover{border-color:#4a4a4a;background:#161616}
+  .mem-card .avatar{width:44px;height:44px;font-size:17px}
+  .mem-card .grow{flex:1;min-width:0}
+  .mem-card .nm{font-weight:800;font-size:15px;word-break:break-word}
+  .mem-card .when{color:var(--muted);font-size:12px;font-weight:700}
+  .mem-card .txt{font-size:14.5px;line-height:1.55;margin-top:3px;word-break:break-word;white-space:pre-wrap}
+  .mem-card .meta{color:var(--muted);font-size:12.8px;line-height:1.55;margin-top:4px}
+  .mem-card .meta b{color:var(--ink)}
+  .mem-year{display:inline-block;background:var(--grad);color:#fff;border-radius:99px;
+    padding:2px 10px;font-size:12px;font-weight:800;margin-bottom:5px}
+  .mem-random .txt{font-size:17px;line-height:1.6}
+  .mem-rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .mem-rowbtns .btn{min-height:40px;padding:8px 15px;font-size:13.5px}
+  .heat-wrap{margin-top:6px}
+  .heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
+  .heat button{border:none;border-radius:3px;padding:0;min-height:0;aspect-ratio:1;width:100%;
+    background:#1e1e1e;cursor:pointer}
+  .heat button:hover{outline:2px solid #fff;outline-offset:1px}
+  .heat .h1{background:#4a1030}.heat .h2{background:#7d1748}
+  .heat .h3{background:#b51f63}.heat .h4{background:#e83e8c}.heat .h5{background:#ff8fbf}
+  .heat-legend{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;
+    font-weight:700;margin-top:9px;flex-wrap:wrap}
+  .heat-legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
+  .rhythm{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:720px){.rhythm{grid-template-columns:1fr}}
+  .rhythm h4{margin:0 0 10px;font-size:15px}
+  .hourbars{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;align-items:end;height:104px}
+  .hourbars i{display:block;background:linear-gradient(180deg,#fa7e1e,#d62976 55%,#962fbf);
+    border-radius:4px 4px 2px 2px;min-height:3px}
+  .hourlab{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;
+    font-weight:700;margin-top:6px}
+  .daybars{display:flex;flex-direction:column;gap:7px}
+  .daybar{display:grid;grid-template-columns:44px 1fr 64px;gap:9px;align-items:center;
+    font-size:13px;font-weight:700}
+  .daybar .track{height:12px;background:#1e1e1e;border-radius:99px;overflow:hidden}
+  .daybar .fill{display:block;height:100%;background:var(--grad);border-radius:99px;min-width:2px}
+  .daybar .c{color:var(--muted);text-align:right;font-size:12.5px}
+  .monthbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px;align-items:end}
+  .monthbar{background:#111;border:1px solid var(--line);border-radius:11px;padding:10px 6px 8px;
+    color:var(--ink);text-align:center;min-height:0}
+  .monthbar:hover{border-color:#4a4a4a}
+  .monthbar .mtrack{height:74px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:7px}
+  .monthbar .mfill{display:block;width:22px;background:var(--grad);border-radius:6px 6px 2px 2px;min-height:3px}
+  .monthbar .mlab{font-size:12px;font-weight:800}
+  .monthbar .mcnt{color:var(--muted);font-size:11.5px;font-weight:700;margin-top:1px}
+  .mem-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .mem-chip{display:inline-flex;align-items:center;gap:7px;background:#1c1c1c;border:1px solid #333;
+    border-radius:999px;padding:7px 13px;font-weight:800;font-size:15px}
+  .mem-chip small{color:var(--muted);font-size:12px;font-weight:700}
+  .mem-chip.word{font-size:14px}
+  .thread-export{flex:none}
+  @media (max-width:560px){
+    .mem-hero{padding:17px 14px}
+    .mem-hero h3{font-size:20px}
+    .mem-grid{grid-template-columns:1fr 1fr}
+    .mem-actions .btn{flex:1 1 auto}
+    .heat{gap:2px}
+  }
   .or-div::before,.or-div::after{content:"";flex:1;height:1px;background:var(--line)}
   .report .both-line{margin-top:8px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.4);border-radius:10px;padding:9px 12px}
   .report .one-line{margin-top:8px;background:rgba(255,197,49,.1);border:1px solid rgba(255,197,49,.35);border-radius:10px;padding:9px 12px}
@@ -954,7 +1038,7 @@
     <div class="hero">
       <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Memories / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Naye <b>Memories</b> tab me pichhle saalon ka On This Day, random memory shuffle, chat rhythm aur activity heatmap, sabse tez replies, top emoji/words, revive karne layak purani mutual chats aur download hone wala Wrapped card hai — aur koi bhi chat .txt file me export ho sakti hai. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
       <button type="button" class="feedback-cta landing-feedback" id="landingFeedbackBtn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffc531" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
         <span data-i18n="feedbackCta">Review / Feedback — rating do, help ya naya idea batao</span>
@@ -1271,8 +1355,8 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas — and inside it, the <b>Feedbacks</b> section shows who gave what feedback. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat. <b>Most accurate:</b> at the start, select <b>both the JSON and HTML</b> files together — whatever one misses, the other fills in. Only JSON or only HTML also works fine.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega. <b>Sabse accurate:</b> starting me <b>JSON + HTML dono</b> files select karo — jo ek me miss ho, wo dusri se aa jayega. Sirf JSON ya sirf HTML bhi bilkul chalega.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Memories / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. The new <b>Memories</b> tab has On This Day from past years, a random-memory shuffle, your chat rhythm and activity heatmap, fastest replies, top emojis and words, old mutual chats to revive, and a downloadable Wrapped card — and any chat can be exported as a .txt file. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas — and inside it, the <b>Feedbacks</b> section shows who gave what feedback. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat. <b>Most accurate:</b> at the start, select <b>both the JSON and HTML</b> files together — whatever one misses, the other fills in. Only JSON or only HTML also works fine.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Memories / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Naye <b>Memories</b> tab me pichhle saalon ka On This Day, random memory shuffle, chat rhythm aur activity heatmap, sabse tez replies, top emoji/words, revive karne layak purani mutual chats aur download hone wala Wrapped card hai — aur koi bhi chat .txt file me export ho sakti hai. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega. <b>Sabse accurate:</b> starting me <b>JSON + HTML dono</b> files select karo — jo ek me miss ho, wo dusri se aa jayega. Sirf JSON ya sirf HTML bhi bilkul chalega.' },
   feedbackCta: {
     en: "Review / Feedback — give stars, ask for help, share an upgrade idea",
     hi: "Review / Feedback — rating do, help ya naya idea batao" },
@@ -1607,6 +1691,7 @@ function freshState(){
               crossDup: 0, crossDupEvents: 0, htmlOnlyMessages: 0, jsonOnlyMessages: 0 },
     tlSearch: "", tlType: "all", tlLimit: 300,
     ovFilter: "all", ovSearch: "", ovOpen: null, ovShow: {},
+    memPick: null, memHideNames: false, memCache: null, memMsg: "",
     likeFilter: "likes", likeSearch: "", likeLimit: 300,
     peopleSearch: "",
     mediaFilter: "all", mediaType: "all", mediaSearch: "", mediaLimit: 120,
@@ -2987,7 +3072,8 @@ var NAV_ICONS = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-  star: '<path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L.4 9.4l6.5-.9z"/>'
+  star: '<path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L.4 9.4l6.5-.9z"/>',
+  sparkle: '<path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 16l.6 1.7L7.3 18.3l-1.7.6L5 20.6l-.6-1.7L2.7 18.3l1.7-.6z"/>'
 };
 function navIcon(name, size){
   return '<svg width="' + (size || 25) + '" height="' + (size || 25) + '" viewBox="0 0 24 24" fill="none" ' +
@@ -3013,9 +3099,10 @@ var BOTTOM_NAV = [
   { tab: "people",   icon: "profile", label: "Profile" }
 ];
 var TOP_TABS = [
-  { id: "overview", icon: "chart",  label: "Overview" },
-  { id: "timeline", icon: "clock",  label: "Timeline" },
-  { id: "files",    icon: "folder", label: "Files" }
+  { id: "overview", icon: "chart",   label: "Overview" },
+  { id: "memories", icon: "sparkle", label: "Memories" },
+  { id: "timeline", icon: "clock",   label: "Timeline" },
+  { id: "files",    icon: "folder",  label: "Files" }
 ];
 function totalMessages(){ return S.threads.reduce(function(a, t){ return a + t.messages.length; }, 0); }
 function navBadge(kind){
@@ -3047,7 +3134,8 @@ function navItemHtml(item, cls){
 var NAVHIST = { list: [], idx: -1, applying: false, navigating: false, scrollGuardUntil: 0 };
 var NAV_FIELDS = ["tab","focused","quick","chatType","mediaType","selectedThread",
   "globalSearch","searchSort","chatSearch","tlType","tlSearch","likeFilter","likeSearch",
-  "peopleSearch","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","fileSearch","openFile"];
+  "peopleSearch","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","fileSearch","openFile",
+  "memPick","memHideNames"];
 function navSnapshot(){
   var snap = { period: { year: S.period.year, month: S.period.month },
                scrollY: window.scrollY || 0 };
@@ -3106,7 +3194,7 @@ function navScreenLabel(snap){
   if (snap.tab === "chats" && snap.chatType && snap.chatType !== "all")
     return L("Chats — ", "Chats — ") +
       quickShort(QUICK_DEFS.filter(function(d){ return d.id === snap.chatType; })[0]);
-  return { overview: "Overview", chats: "Messages", timeline: "Timeline",
+  return { overview: "Overview", memories: "Memories", chats: "Messages", timeline: "Timeline",
            likes: "Notifications", people: "Profile", media: "Media",
            files: "Files", feedback: "★ Feedback" }[snap.tab] || "Home";
 }
@@ -3254,7 +3342,8 @@ function renderStories(){
   hydrateMedia(row);
 }
 function renderTabs(){
-  var counts = { overview: S.threads.length, timeline: S.events.length, files: S.files.length };
+  var counts = { overview: S.threads.length, memories: totalMessages(),
+                 timeline: S.events.length, files: S.files.length };
   $("tabs").innerHTML = TOP_TABS.map(function(t){
     return '<button type="button" class="tab' + (S.tab === t.id ? " on" : "") + '" data-tab="' + t.id + '">' +
       navIcon(t.icon, 19) + "<span>" + t.label + "</span>" +
@@ -3414,6 +3503,7 @@ function renderView(){
   var v = $("view");
   if (S.tab === "chats") renderChats(v);
   else if (S.tab === "overview") renderOverview(v);
+  else if (S.tab === "memories") renderMemories(v);
   else if (S.tab === "timeline") renderTimeline(v);
   else if (S.tab === "likes") renderLikes(v);
   else if (S.tab === "people") renderPeople(v);
@@ -3811,7 +3901,9 @@ function threadHtml(t){
     formerNamesHtml(t) +
     '<div class="sub">' + esc(periodLabel()) + " · " + fmtNum(total) + " " +
     (S.chatType === "all" ? "messages" : (TYPE_UNIT[S.chatType] || "messages") + L(" (showing only these)", " (sirf ye dikh rahe hain)")) +
-    (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div></div>";
+    (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div>" +
+    '<button type="button" class="btn thread-export" id="exportChatBtn" style="padding:8px 14px">' +
+    esc(L("Export chat (.txt)", "Chat export karo (.txt)")) + "</button></div>";
 
   html += '<div class="msgs" id="msgs">';
   if (!total){
@@ -3907,6 +3999,11 @@ function msgHtml(m, isGroup, idx){
     (idx != null ? ' data-msg-idx="' + idx + '"' : "") + ">" + inner + "</div>";
 }
 function wireThread(v){
+  var exportBtn = $("exportChatBtn");
+  if (exportBtn) exportBtn.addEventListener("click", function(){
+    var t = S.threads.filter(function(x){ return x.id === S.selectedThread; })[0];
+    if (t) exportThreadTxt(t);
+  });
   var back = $("backToList");
   if (back) back.addEventListener("click", function(){
     navBegin();
@@ -4486,6 +4583,771 @@ function renderOverview(v){
     if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
   });
 }
+/* ---------------- Memories & Wrapped ----------------
+   Naya tab: On This Day, random purani memory, chat rhythm + activity
+   heatmap, sabse tez reply wale log, top emoji/words, purani mutual
+   chats ko revive karne ke suggestions, aur download hone wala
+   Wrapped card. Sab kuch isi device par banta hai — kuch upload nahi. */
+function memDayKey(d){ return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
+function memMedian(arr){
+  if (!arr.length) return null;
+  var s = arr.slice().sort(function(a, b){ return a - b; });
+  var mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+}
+function memDuration(ms){
+  if (ms == null) return "—";
+  var sec = Math.round(ms / 1000);
+  if (sec < 60) return sec + " sec";
+  var min = Math.round(sec / 60);
+  if (min < 60) return min + " min";
+  var hr = Math.floor(min / 60), rm = min % 60;
+  return hr + " hr" + (rm ? " " + rm + " min" : "");
+}
+function memHourLabel(h){
+  var ap = h >= 12 ? "PM" : "AM";
+  return (h % 12 || 12) + " " + ap;
+}
+function memTopEntries(map, n){
+  return Object.keys(map).map(function(k){ return { k: k, c: map[k] }; })
+    .sort(function(a, b){ return b.c - a.c; }).slice(0, n);
+}
+function downloadBlob(blob, filename){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+function copyTextAny(text, done, fail){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){}
+    ta.remove();
+    if (ok) done(); else fail();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+}
+var MEM_STOPWORDS = {};
+("the and for you your yours are was were with this that have has had not but all can will just " +
+ "from they them then than what when where which who whom how why out get got one two too very " +
+ "hai ho hi ka ki ke ko me mein aur nahi nhi bhi to toh tha thi kar karo kya ye yeh wo woh mera " +
+ "meri tum tumhara main mai ab par pe se ne ek bro yaar okay haan mat kyun kaise kab kahan accha " +
+ "acha thik theek sirf phir bahut bohot kuch sab jo jab tab agar lekin raha rahi rahe gaya gayi " +
+ "https http www com instagram reel reels post story like liked message").split(" ")
+  .forEach(function(w){ MEM_STOPWORDS[w] = 1; });
+
+function memoriesAnalysis(){
+  var key = S.period.year + "|" + S.period.month + "|" + S.threads.length + "|" + totalMessages();
+  if (S.memCache && S.memCache.key === key) return S.memCache.data;
+  var a = {
+    total: 0, sent: 0, received: 0, people: dict(), dayCounts: dict(), dayTs: dict(),
+    hours: [], weekdays: [], types: { text: 0, photo: 0, video: 0, voice: 0, reel: 0 },
+    night: 0, firstTs: null, lastTs: null, latestAllTs: null,
+    emojiMe: dict(), emojiThem: dict(), wordsMe: dict(),
+    topPerson: null, fastest: [], myReplyMedian: null, myReplyCount: 0,
+    revive: [], onThisDay: [], pool: [], monthCounts: dict()
+  };
+  var i;
+  for (i = 0; i < 24; i++) a.hours.push(0);
+  for (i = 0; i < 7; i++) a.weekdays.push(0);
+  var personCounts = dict(), personThread = dict();
+  var myReplies = [];
+  var today = new Date();
+  var otdByYear = dict();
+  var emojiRe = /(?:\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}])?)*)/gu;
+  var wordRe = /[\p{L}][\p{L}\p{M}'-]*/gu;
+
+  S.threads.forEach(function(t){
+    var others = (t.participants || []).filter(function(n){ return !isOwnerSender(n); });
+    var formerKeys = dict();
+    (t.formerNames || []).forEach(function(c){
+      formerKeys[nameKey(c.former)] = 1; formerKeys[nameKey(c.current)] = 1;
+    });
+    var isGroup = others.length > 1 &&
+      !(others.length === 2 && others.every(function(n){ return formerKeys[nameKey(n)]; }));
+    var theirReplies = [], prevMe = null, prevTs = null;
+    t.messages.forEach(function(m, idx){
+      if (m.ts && (a.latestAllTs == null || m.ts > a.latestAllTs)) a.latestAllTs = m.ts;
+      /* On This Day + random memory: poora all-time, period filter nahi */
+      if (m.ts && isRealText(m)){
+        var md = new Date(m.ts);
+        if (md.getMonth() === today.getMonth() && md.getDate() === today.getDate() &&
+            md.getFullYear() < today.getFullYear()){
+          var yk = String(md.getFullYear());
+          (otdByYear[yk] = otdByYear[yk] || []).push({ t: t, i: idx, m: m, year: md.getFullYear() });
+        }
+        if (String(m.text).trim().length >= 8) a.pool.push({ t: t, i: idx, m: m });
+      }
+      if (!inPeriod(m.ts) || !isCountableMsg(m) || !m.sender) return;
+      var me = isOwnerSender(m.sender);
+      a.total++;
+      if (me) a.sent++; else a.received++;
+      a.people[t.id] = 1;
+      personCounts[t.id] = (personCounts[t.id] || 0) + 1;
+      personThread[t.id] = t;
+      if (isRealText(m)) a.types.text++;
+      if (m.photos.length) a.types.photo++;
+      if (m.videos.length) a.types.video++;
+      if (m.audio.length) a.types.voice++;
+      if (m.share) a.types.reel++;
+      if (m.ts){
+        var d = new Date(m.ts);
+        var dk = memDayKey(d);
+        a.dayCounts[dk] = (a.dayCounts[dk] || 0) + 1;
+        a.dayTs[dk] = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+        var mk = d.getFullYear() + "-" + d.getMonth();
+        a.monthCounts[mk] = (a.monthCounts[mk] || 0) + 1;
+        a.hours[d.getHours()]++;
+        a.weekdays[d.getDay()]++;
+        if (d.getHours() < 5) a.night++;
+        if (a.firstTs == null || m.ts < a.firstTs) a.firstTs = m.ts;
+        if (a.lastTs == null || m.ts > a.lastTs) a.lastTs = m.ts;
+        /* reply time: side badalte hi pehla jawab, 24 ghante ke andar */
+        if (!isGroup && prevMe !== null && prevMe !== me && prevTs && m.ts > prevTs &&
+            m.ts - prevTs <= 24 * 3600 * 1000){
+          if (me) myReplies.push(m.ts - prevTs);
+          else theirReplies.push(m.ts - prevTs);
+        }
+        prevMe = me; prevTs = m.ts;
+      }
+      if (m.text){
+        var ems = String(m.text).match(emojiRe) || [];
+        ems.forEach(function(e){
+          if (/^[\d#*]/.test(e)) return;
+          var map = me ? a.emojiMe : a.emojiThem;
+          map[e] = (map[e] || 0) + 1;
+        });
+        if (me && isRealText(m)){
+          var words = String(m.text).toLowerCase().match(wordRe) || [];
+          words.forEach(function(w){
+            w = w.replace(/^'+|'+$/g, "");
+            if (w.length >= 3 && !MEM_STOPWORDS[w]) a.wordsMe[w] = (a.wordsMe[w] || 0) + 1;
+          });
+        }
+      }
+      (m.reactions || []).forEach(function(r){
+        if (!r.reaction) return;
+        var map2 = isOwnerSender(r.actor) ? a.emojiMe : a.emojiThem;
+        map2[r.reaction] = (map2[r.reaction] || 0) + 1;
+      });
+    });
+    if (!isGroup && theirReplies.length >= 5){
+      a.fastest.push({ t: t, name: t.displayName || t.title || "?",
+        median: memMedian(theirReplies), count: theirReplies.length });
+    }
+  });
+
+  a.peopleCount = Object.keys(a.people).length;
+  a.activeDays = Object.keys(a.dayCounts).length;
+  a.myReplyMedian = memMedian(myReplies);
+  a.myReplyCount = myReplies.length;
+  a.fastest.sort(function(x, y){ return x.median - y.median; });
+  a.fastest = a.fastest.slice(0, 5);
+  var topId = null;
+  Object.keys(personCounts).forEach(function(id){
+    if (!topId || personCounts[id] > personCounts[topId]) topId = id;
+  });
+  if (topId) a.topPerson = { t: personThread[topId],
+    name: personThread[topId].displayName || personThread[topId].title || "?",
+    count: personCounts[topId] };
+  a.busiestHour = a.hours.indexOf(Math.max.apply(null, a.hours.concat([0])));
+  a.busiestWeekday = a.weekdays.indexOf(Math.max.apply(null, a.weekdays.concat([0])));
+  var dayList = Object.keys(a.dayCounts).map(function(k){
+    return { key: k, ts: a.dayTs[k], count: a.dayCounts[k] };
+  }).sort(function(x, y){ return x.ts - y.ts; });
+  a.busiestDay = dayList.slice().sort(function(x, y){ return y.count - x.count; })[0] || null;
+  var streak = { len: 0, start: null, end: null }, run = 0, runStart = null;
+  dayList.forEach(function(day, j){
+    if (j > 0 && Math.round((day.ts - dayList[j - 1].ts) / 86400000) === 1) run++;
+    else { run = 1; runStart = day.ts; }
+    if (run > streak.len) streak = { len: run, start: runStart, end: day.ts };
+  });
+  a.streak = streak;
+
+  /* On This Day: har saal se zyada se zyada 2, alag-alag log pehle */
+  Object.keys(otdByYear).sort().reverse().forEach(function(yk){
+    var items = otdByYear[yk].slice().sort(function(x, y){
+      return String(y.m.text).length - String(x.m.text).length;
+    });
+    var seenThread = dict(), picked = [];
+    items.forEach(function(it){
+      if (picked.length < 2 && !seenThread[it.t.id]){ seenThread[it.t.id] = 1; picked.push(it); }
+    });
+    items.forEach(function(it){ if (picked.length < 2 && picked.indexOf(it) === -1) picked.push(it); });
+    picked.sort(function(x, y){ return x.m.ts - y.m.ts; });
+    a.onThisDay = a.onThisDay.concat(picked);
+  });
+  a.onThisDay = a.onThisDay.slice(0, 8);
+  /* random memory pool: 30 din se purani yaadein pehle pasand */
+  if (a.latestAllTs){
+    var oldPool = a.pool.filter(function(it){ return it.m.ts < a.latestAllTs - 30 * 86400000; });
+    if (oldPool.length >= 20) a.pool = oldPool;
+  }
+
+  /* Revive: all-time mutual chats jo 90+ din se chup hain */
+  var savedPeriod = { year: S.period.year, month: S.period.month };
+  S.period.year = "all"; S.period.month = "all";
+  var connAll = connectionAnalysis();
+  S.period.year = savedPeriod.year; S.period.month = savedPeriod.month;
+  if (a.latestAllTs){
+    a.revive = connAll.rows.filter(function(r){
+      return r.total >= 20 && r.balance >= 0.4 && r.lastTs &&
+             a.latestAllTs - r.lastTs >= 90 * 86400000;
+    }).sort(function(x, y){ return y.score - x.score || y.total - x.total; })
+      .slice(0, 6).map(function(r){
+        var hourCounts = [], h;
+        for (h = 0; h < 24; h++) hourCounts.push(0);
+        r.t.messages.forEach(function(m){
+          if (m.ts && m.sender && !isOwnerSender(m.sender) && isCountableMsg(m))
+            hourCounts[new Date(m.ts).getHours()]++;
+        });
+        var bestHour = hourCounts.indexOf(Math.max.apply(null, hourCounts.concat([0])));
+        return { r: r, t: r.t, name: r.name, score: r.score, total: r.total,
+          lastTs: r.lastTs, bestHour: hourCounts[bestHour] ? bestHour : null,
+          daysAgo: Math.floor((a.latestAllTs - r.lastTs) / 86400000) };
+      });
+  }
+  S.memCache = { key: key, data: a };
+  return a;
+}
+function memPickRandom(a, avoidKey){
+  if (!a.pool.length) return null;
+  var pick = null, guard = 0;
+  do {
+    pick = a.pool[Math.floor(Math.random() * a.pool.length)];
+    guard++;
+  } while (a.pool.length > 1 && avoidKey && (pick.t.id + "|" + pick.i) === avoidKey && guard < 12);
+  S.memPick = pick.t.id + "|" + pick.i;
+  return pick;
+}
+function memCurrentPick(a){
+  if (S.memPick){
+    var parts = String(S.memPick).split("|");
+    var idx = Number(parts.pop()), tid = parts.join("|");
+    var t = S.threads.filter(function(x){ return x.id === tid; })[0];
+    if (t && t.messages[idx] && isRealText(t.messages[idx]))
+      return { t: t, i: idx, m: t.messages[idx] };
+  }
+  return memPickRandom(a, null);
+}
+function memShowMsg(text, ok){
+  S.memMsg = text ? { text: text, ok: !!ok } : "";
+  var el = $("memMsg");
+  if (el){
+    el.textContent = text || "";
+    el.className = "mem-msg" + (text ? " on" : "") + (ok ? "" : " err");
+  }
+}
+function wrappedStats(a){
+  var wd = LANG === "en"
+    ? ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+    : ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var topEmoji = memTopEntries(a.emojiMe, 1)[0];
+  var topWord = memTopEntries(a.wordsMe, 1)[0];
+  var rows = [
+    [L("Messages", "Messages"), fmtNum(a.total) +
+      " (" + fmtNum(a.sent) + L(" sent · ", " bheje · ") + fmtNum(a.received) + L(" received)", " mile)")],
+    [L("People chatted with", "Logon se chat"), fmtNum(a.peopleCount)],
+    [L("Active days", "Active days"), fmtNum(a.activeDays) + L(" days", " din")],
+    [L("Longest streak", "Sabse lambi streak"), fmtNum(a.streak.len) + L(" days in a row", " din lagatar")],
+    [L("Busiest day", "Sabse busy din"), a.busiestDay
+      ? fmtDate(a.busiestDay.ts) + " · " + fmtNum(a.busiestDay.count) + " msg" : "—"],
+    [L("Busiest time", "Sabse busy time"),
+      memHourLabel(a.busiestHour) + " · " + wd[a.busiestWeekday]],
+    [L("Top person", "Top insaan"), a.topPerson
+      ? (S.memHideNames ? L("Your top person", "Tumhara top insaan") : a.topPerson.name) +
+        " · " + fmtNum(a.topPerson.count) + " msg" : "—"],
+    [L("Your top emoji", "Tumhara top emoji"), topEmoji ? topEmoji.k + " × " + fmtNum(topEmoji.c) : "—"],
+    [L("Your most-used word", "Tumhara sabse zyada word"), topWord ? "“" + topWord.k + "” × " + fmtNum(topWord.c) : "—"],
+    [L("Reels shared", "Reels share"), fmtNum(a.types.reel) +
+      L(" · Photos ", " · Photos ") + fmtNum(a.types.photo) +
+      L(" · Voice ", " · Voice ") + fmtNum(a.types.voice)]
+  ];
+  return rows;
+}
+function downloadWrapped(a){
+  var rows = wrappedStats(a);
+  var canvas = document.createElement("canvas");
+  canvas.width = 1080; canvas.height = 1350;
+  var ctx = canvas.getContext("2d");
+  var grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+  grad.addColorStop(0, "#feda75"); grad.addColorStop(0.28, "#fa7e1e");
+  grad.addColorStop(0.52, "#d62976"); grad.addColorStop(0.78, "#962fbf");
+  grad.addColorStop(1, "#4f5bd5");
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1080, 1350);
+  ctx.fillStyle = "rgba(0,0,0,0.34)";
+  ctx.beginPath(); ctx.arc(930, 120, 300, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(90, 1240, 340, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "rgba(10,6,16,0.82)";
+  var x = 64, y = 64, w = 952, h = 1222, r = 44;
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath(); ctx.fill();
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "italic 700 64px Georgia, serif";
+  ctx.fillText("Insta Memories", 540, 168);
+  ctx.font = "800 44px Arial, sans-serif";
+  ctx.fillText(L("My Chat Wrapped", "Mera Chat Wrapped"), 540, 232);
+  ctx.fillStyle = "#ffb9d2";
+  ctx.font = "700 34px Arial, sans-serif";
+  ctx.fillText(periodLabel(), 540, 284);
+  var yy = 372;
+  rows.forEach(function(row){
+    ctx.fillStyle = "#a79fb3";
+    ctx.font = "700 25px Arial, sans-serif";
+    ctx.fillText(row[0].toUpperCase(), 540, yy);
+    ctx.fillStyle = "#ffffff";
+    var size = 40;
+    ctx.font = "800 " + size + "px Arial, sans-serif";
+    while (ctx.measureText(row[1]).width > 860 && size > 24){
+      size -= 2; ctx.font = "800 " + size + "px Arial, sans-serif";
+    }
+    ctx.fillText(row[1], 540, yy + 46);
+    yy += 88;
+  });
+  ctx.fillStyle = "#cfc7dd";
+  ctx.font = "600 26px Arial, sans-serif";
+  ctx.fillText(L("Made on my device · Insta Memories", "Mere device par bana · Insta Memories"), 540, 1236);
+  function save(blob){
+    if (!blob){ memShowMsg(L("Wrapped image could not be made in this browser.",
+                              "Is browser me Wrapped image nahi ban payi."), false); return; }
+    downloadBlob(blob, "insta-memories-wrapped-" +
+      periodLabel().replace(/[^a-z0-9]+/gi, "-") + ".png");
+    memShowMsg(L("Wrapped card downloaded — share it anywhere you like. It has only stats, no chat text.",
+                 "Wrapped card download ho gaya — jahan chaho share karo. Isme sirf stats hain, chat ka text nahi."), true);
+  }
+  if (canvas.toBlob) canvas.toBlob(save, "image/png");
+  else {
+    try {
+      var parts = canvas.toDataURL("image/png").split(",");
+      var bin = atob(parts[1]), bytes = new Uint8Array(bin.length);
+      for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+      save(new Blob([bytes], { type: "image/png" }));
+    } catch(e){ save(null); }
+  }
+}
+function exportThreadTxt(t){
+  var lines = [];
+  lines.push("Insta Memories — " + (t.displayName || t.title || "Chat"));
+  lines.push(periodLabel() + " · " + fmtNum(t.messages.filter(function(m){
+    return inPeriod(m.ts) && msgMatchesType(m, S.chatType);
+  }).length) + " messages");
+  if (t.participants && t.participants.length)
+    lines.push(L("People: ", "Log: ") + t.participants.join(", "));
+  lines.push("");
+  var lastDay = "";
+  t.messages.forEach(function(m){
+    if (!inPeriod(m.ts) || !msgMatchesType(m, S.chatType)) return;
+    if (m.ts && fmtDate(m.ts) !== lastDay){
+      lastDay = fmtDate(m.ts);
+      lines.push("", "===== " + lastDay + " =====", "");
+    }
+    var bits = [];
+    if (m.text) bits.push(m.text);
+    if (m.photos.length) bits.push("[Photo × " + m.photos.length + "]");
+    if (m.videos.length) bits.push("[Video × " + m.videos.length + "]");
+    if (m.audio.length) bits.push("[Voice note × " + m.audio.length + "]");
+    if (m.share) bits.push("[Reel/post share" + (m.share.link ? ": " + m.share.link : "") + "]" +
+      (m.share.text ? " " + m.share.text : ""));
+    if (m.callDuration) bits.push("[Call: " + m.callDuration + " sec]");
+    if (!bits.length) bits.push("[Message]");
+    lines.push("[" + (m.ts ? fmtTime(m.ts) : "") + "] " + (m.sender || "?") + ": " + bits.join(" "));
+    if (m.reactions && m.reactions.length)
+      lines.push("    " + m.reactions.map(function(rr){
+        return rr.reaction + (rr.actor ? " " + rr.actor : "");
+      }).join(" · "));
+  });
+  var name = String(t.displayName || t.title || "chat")
+    .replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "chat";
+  downloadBlob(new Blob(["\ufeff" + lines.join("\n")], { type: "text/plain;charset=utf-8" }),
+    "insta-memories-" + name + "-" + periodLabel().replace(/[^a-z0-9]+/gi, "-") + ".txt");
+}
+
+function memCardHtml(it, badge, extraClass){
+  var name = it.t.displayName || it.t.title || "?";
+  var sender = it.m.sender || "";
+  var who = isOwnerSender(sender) ? L("You", "Tum") : sender;
+  return '<button type="button" class="mem-card' + (extraClass ? " " + extraClass : "") +
+    '" data-mem-open="' + esc(it.t.id + "|" + it.i) + '" aria-label="' +
+    esc(L("Open this memory in chat with ", "Ye memory chat me kholo — ") + name) + '">' +
+    avatarHtml(name) +
+    '<span class="grow">' +
+      (badge ? '<span class="mem-year">' + esc(badge) + "</span><br>" : "") +
+      '<span class="nm">' + esc(name) + '</span> <span class="when">· ' +
+      esc(it.m.ts ? fmtDateTime(it.m.ts) : "") + "</span>" +
+      '<span class="txt" style="display:block">' + esc(it.m.text) + "</span>" +
+      '<span class="meta" style="display:block">' +
+      esc(L("Sent by ", "Bheja: ") + who) + " · " +
+      esc(L("Tap to open in the chat ›", "Chat me kholne ke liye tap karo ›")) +
+      "</span></span></button>";
+}
+function memHeatHtml(a){
+  var cells = [], title = "", hint = "";
+  function level(count, max){
+    if (!count) return 0;
+    return Math.max(1, Math.min(5, Math.ceil(count / Math.max(1, max) * 5)));
+  }
+  if (S.period.year !== "all" && S.period.month === "all"){
+    /* saal chuna hai: 12 month bars, tap = usi month ki Memories */
+    var counts = [];
+    for (var mi = 0; mi < 12; mi++) counts.push(a.monthCounts[S.period.year + "-" + mi] || 0);
+    var maxM = Math.max.apply(null, counts.concat([1]));
+    return '<div class="panel mem-panel"><h3>' +
+      esc(L("Activity in ", "Activity — ") + S.period.year) + "</h3>" +
+      '<p class="hint">' + esc(L("Messages per month. Tap a month to see its Memories.",
+        "Har month ke messages. Kisi month par tap karo, usi month ki Memories dikhengi.")) + "</p>" +
+      '<div class="monthbars">' + counts.map(function(c, m2){
+        return '<button type="button" class="monthbar" data-mem-month="' + S.period.year + "-" + m2 +
+          '" aria-label="' + esc(MONTHS[m2] + " " + S.period.year + ": " + fmtNum(c) + " messages") + '">' +
+          '<span class="mtrack"><span class="mfill" style="height:' +
+          Math.max(4, c / maxM * 100) + '%"></span></span>' +
+          '<span class="mlab" style="display:block">' + MONTHS_S[m2] + "</span>" +
+          '<span class="mcnt" style="display:block">' + fmtNum(c) + "</span></button>";
+      }).join("") + "</div></div>";
+  }
+  if (S.period.month !== "all" && S.period.year === "all"){
+    var years = dict();
+    Object.keys(a.monthCounts).forEach(function(k){
+      var y = Number(k.split("-")[0]);
+      if (Number(k.split("-")[1]) === S.period.month) years[y] = a.monthCounts[k];
+    });
+    var yList = Object.keys(years).map(Number).sort();
+    var maxY2 = Math.max.apply(null, yList.map(function(y){ return years[y]; }).concat([1]));
+    return '<div class="panel mem-panel"><h3>' +
+      esc(L("Every ", "Har saal ka ") + MONTHS[S.period.month]) + "</h3>" +
+      '<p class="hint">' + esc(L("Messages in this month, year by year. Tap a year to open it.",
+        "Is month ke messages, saal-dar-saal. Kisi saal par tap karke kholo.")) + "</p>" +
+      '<div class="monthbars">' + yList.map(function(y){
+        return '<button type="button" class="monthbar" data-mem-month="' + y + "-" + S.period.month +
+          '" aria-label="' + esc(MONTHS[S.period.month] + " " + y + ": " + fmtNum(years[y]) + " messages") + '">' +
+          '<span class="mtrack"><span class="mfill" style="height:' +
+          Math.max(4, years[y] / maxY2 * 100) + '%"></span></span>' +
+          '<span class="mlab" style="display:block">' + y + "</span>" +
+          '<span class="mcnt" style="display:block">' + fmtNum(years[y]) + "</span></button>";
+      }).join("") + "</div></div>";
+  }
+  var start, end, cols;
+  if (S.period.year !== "all" && S.period.month !== "all"){
+    var first = new Date(S.period.year, S.period.month, 1);
+    var last = new Date(S.period.year, S.period.month + 1, 0);
+    start = new Date(first); start.setDate(first.getDate() - first.getDay());
+    end = new Date(last); end.setDate(last.getDate() + (6 - last.getDay()));
+    cols = Math.round((end - start) / 86400000 / 7) + 1;
+    title = L("Activity calendar — ", "Activity calendar — ") + periodLabel();
+    hint = L("Each box is one day; darker pink means more messages. Tap a day to see that month's chats.",
+             "Har box ek din hai; zyada pink matlab zyada messages. Kisi din par tap karo, usi month ki chats dikhengi.");
+  } else {
+    if (!a.lastTs) return "";
+    var endDay = new Date(a.lastTs);
+    endDay = new Date(endDay.getFullYear(), endDay.getMonth(), endDay.getDate());
+    start = new Date(endDay);
+    start.setDate(endDay.getDate() - endDay.getDay() - 25 * 7);
+    end = new Date(start); end.setDate(start.getDate() + 26 * 7 - 1);
+    cols = 26;
+    title = L("Activity heatmap — last 26 weeks", "Activity heatmap — last 26 weeks");
+    hint = L("Each box is one day up to your latest chat (" + fmtDate(a.lastTs) +
+             "); darker pink means more messages. Tap a day to see that month's chats.",
+             "Har box ek din hai, tumhari last chat (" + fmtDate(a.lastTs) +
+             ") tak; zyada pink matlab zyada messages. Kisi din par tap karo, usi month ki chats dikhengi.");
+  }
+  var maxDay = 1;
+  Object.keys(a.dayCounts).forEach(function(k){ if (a.dayCounts[k] > maxDay) maxDay = a.dayCounts[k]; });
+  var cur = new Date(start);
+  while (cur <= end){
+    var dk = memDayKey(cur), c = a.dayCounts[dk] || 0;
+    var inSelMonth = !(S.period.year !== "all" && S.period.month !== "all") ||
+      (cur.getFullYear() === S.period.year && cur.getMonth() === S.period.month);
+    var future = a.lastTs && cur.getTime() > new Date(a.lastTs).setHours(23, 59, 59, 999);
+    if (!inSelMonth || future){
+      cells.push('<span aria-hidden="true" style="aspect-ratio:1;border-radius:3px;background:#141414;opacity:.45"></span>');
+    } else {
+      cells.push('<button type="button" class="h' + level(c, maxDay) + '" data-mem-day="' +
+        cur.getFullYear() + "-" + cur.getMonth() + "-" + cur.getDate() +
+        '" title="' + esc(fmtDate(cur.getTime()) + " · " + fmtNum(c) + " messages") +
+        '" aria-label="' + esc(fmtDate(cur.getTime()) + ": " + fmtNum(c) + " messages") + '"></button>');
+    }
+    cur.setDate(cur.getDate() + 1);
+  }
+  return '<div class="panel mem-panel"><h3>' + esc(title) + "</h3>" +
+    '<p class="hint">' + esc(hint) + "</p>" +
+    '<div class="heat-wrap"><div class="heat" style="grid-template-columns:repeat(' + cols + ',1fr)">' +
+    cells.join("") + "</div>" +
+    '<div class="heat-legend"><span>' + esc(L("Less", "Kam")) + "</span>" +
+    '<i style="background:#1e1e1e"></i><i style="background:#4a1030"></i>' +
+    '<i style="background:#7d1748"></i><i style="background:#b51f63"></i>' +
+    '<i style="background:#e83e8c"></i><i style="background:#ff8fbf"></i>' +
+    "<span>" + esc(L("More messages", "Zyada messages")) + "</span></div></div></div>";
+}
+function renderMemories(v){
+  var a = memoriesAnalysis();
+  var wdFull = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var wdShort = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var pick = memCurrentPick(a);
+  var today = new Date();
+  var rows = wrappedStats(a);
+  function cell(k, val, d){
+    return '<div class="mem-cell"><div class="k">' + esc(k) + '</div><div class="v">' +
+      esc(val) + "</div>" + (d ? '<div class="d">' + esc(d) + "</div>" : "") + "</div>";
+  }
+  var maxHour = Math.max.apply(null, a.hours.concat([1]));
+  var maxWd = Math.max.apply(null, a.weekdays.concat([1]));
+  var emojiMe = memTopEntries(a.emojiMe, 8);
+  var emojiThem = memTopEntries(a.emojiThem, 8);
+  var words = memTopEntries(a.wordsMe, 10);
+
+  v.innerHTML =
+    '<div class="mem-hero"><h3>' + esc(L("Memories & Chat Wrapped", "Memories & Chat Wrapped")) +
+      ' <span class="ov-count">' + esc(periodLabel()) + "</span></h3>" +
+      "<p>" + L(
+        "Your old chats, in a new way: <b>On This Day</b> from past years, a <b>random memory</b> shuffle, your <b>chat rhythm</b> and activity heatmap, <b>fastest replies</b>, your top emojis and words, old mutual chats worth <b>reviving</b> — and a <b>Wrapped card</b> you can download and share. Everything is made on this device from your file; nothing is uploaded, and the Wrapped card has only stats, never chat text.",
+        "Tumhari purani chats, naye tareeke se: pichhle saalon ka <b>On This Day</b>, <b>random memory</b> shuffle, tumhari <b>chat rhythm</b> aur activity heatmap, <b>sabse tez replies</b>, tumhare top emoji aur words, <b>revive</b> karne layak purani mutual chats — aur download karke share karne wala <b>Wrapped card</b>. Sab kuch isi device par tumhari file se banta hai; kuch upload nahi hota, aur Wrapped card me sirf stats hote hain, chat ka text kabhi nahi.") + "</p>" +
+      '<div class="mem-actions">' +
+        '<button type="button" class="btn primary" id="memShuffle">' +
+          esc(L("Shuffle a random memory", "Random memory shuffle karo")) + "</button>" +
+        '<button type="button" class="btn" id="memWrapped">' +
+          esc(L("Download Wrapped card (PNG)", "Wrapped card download karo (PNG)")) + "</button>" +
+        '<button type="button" class="btn" id="memCopy">' +
+          esc(L("Copy Wrapped summary", "Wrapped summary copy karo")) + "</button>" +
+        '<label class="mem-hide" for="memHideNames"><input type="checkbox" id="memHideNames"' +
+          (S.memHideNames ? " checked" : "") + ">" +
+          esc(L("Hide names in Wrapped", "Wrapped me naam chhupao")) + "</label>" +
+      "</div>" +
+      '<div class="mem-msg' + (S.memMsg ? " on" + (S.memMsg.ok ? "" : " err") : "") +
+        '" id="memMsg" role="status">' + esc(S.memMsg ? S.memMsg.text : "") + "</div>" +
+    "</div>" +
+
+    '<div class="panel mem-panel" id="memRandomPanel"><h3>' +
+      esc(L("Random memory", "Random memory")) + "</h3>" +
+      '<p class="hint">' + esc(L("One old message, picked at random. Shuffle for another, or tap it to open that exact place in the chat.",
+        "Ek purana message, random chuna hua. Dusra dekhne ke liye shuffle karo, ya tap karke chat me bilkul wahi jagah kholo.")) + "</p>" +
+      (pick ? memCardHtml(pick, L("Memory", "Yaad") + " · " + fmtDate(pick.m.ts), "mem-random")
+            : '<div class="empty">' + esc(L("No old text messages found for a random memory.",
+                                            "Random memory ke liye purane text messages nahi mile.")) + "</div>") +
+    "</div>" +
+
+    '<div class="panel mem-panel"><h3>' +
+      esc(L("On This Day — ", "On This Day — ") + today.getDate() + " " + MONTHS[today.getMonth()]) +
+      ' <span class="ov-count">' + fmtNum(a.onThisDay.length) + "</span></h3>" +
+      '<p class="hint">' + esc(L("What was happening in your chats on this same date in past years. Tap any memory to open it in its chat.",
+        "Pichhle saalon me aaj ki hi date par tumhari chats me kya ho raha tha. Kisi memory par tap karo, wo apni chat me khul jayegi.")) + "</p>" +
+      (a.onThisDay.length
+        ? a.onThisDay.map(function(it){
+            var yrs = today.getFullYear() - it.year;
+            return memCardHtml(it, it.year + " · " + yrs +
+              (LANG === "en" ? (yrs === 1 ? " year ago" : " years ago")
+                             : (yrs === 1 ? " saal pehle" : " saal pehle")));
+          }).join("")
+        : '<div class="empty">' + esc(L("Nothing from this date in past years. Try the random memory shuffle above — there is plenty hiding in there.",
+            "Pichhle saalon me is date ka kuch nahi mila. Upar random memory shuffle try karo — wahan bahut kuch chhupa hai.")) + "</div>") +
+    "</div>" +
+
+    '<div class="panel mem-panel"><h3>' +
+      esc(L("Chat Wrapped — ", "Chat Wrapped — ") + periodLabel()) + "</h3>" +
+      '<p class="hint">' + esc(L("Only real messages count (real text, photo, video, voice, reel share) — “Liked a message” and emoji-only messages do not. Change the month/year above and the whole Wrapped changes with it.",
+        "Sirf real messages gine hain (real text, photo, video, voice, reel share) — “Liked a message” aur sirf-emoji wale msgs nahi gine. Upar month/year badlo, poora Wrapped usi ke hisaab se badal jayega.")) + "</p>" +
+      '<div class="mem-grid">' +
+        cell(L("Messages", "Messages"), fmtNum(a.total),
+             fmtNum(a.sent) + L(" sent · ", " bheje · ") + fmtNum(a.received) + L(" received", " mile")) +
+        cell(L("People chatted with", "Logon se chat"), fmtNum(a.peopleCount),
+             a.topPerson ? L("Most with ", "Sabse zyada: ") +
+               (S.memHideNames ? L("your top person", "tumhara top insaan") : a.topPerson.name) +
+               " (" + fmtNum(a.topPerson.count) + " msg)" : "") +
+        cell(L("Active days", "Active days"), fmtNum(a.activeDays) + L(" days", " din"),
+             a.firstTs ? fmtDate(a.firstTs) + " → " + fmtDate(a.lastTs) : "") +
+        cell(L("Longest streak", "Sabse lambi streak"), fmtNum(a.streak.len) + L(" days", " din"),
+             a.streak.start ? fmtDate(a.streak.start) + " → " + fmtDate(a.streak.end) : "") +
+        cell(L("Busiest day", "Sabse busy din"),
+             a.busiestDay ? fmtNum(a.busiestDay.count) + " msg" : "—",
+             a.busiestDay ? fmtDate(a.busiestDay.ts) : "") +
+        cell(L("Busiest time", "Sabse busy time"), memHourLabel(a.busiestHour),
+             wdFull[a.busiestWeekday] + L(" is your busiest day of the week", " tumhara sabse busy weekday hai")) +
+        cell(L("Night-owl messages", "Raat wale messages"),
+             (a.total ? Math.round(a.night / a.total * 100) : 0) + "%",
+             fmtNum(a.night) + L(" messages between 12 AM and 5 AM", " messages raat 12 se subah 5 ke beech")) +
+        cell(L("Your reply speed", "Tumhari reply speed"),
+             a.myReplyMedian != null ? memDuration(a.myReplyMedian) : "—",
+             a.myReplyCount ? L("Median time for your first reply (", "Tumhare pehle reply ka median time (") +
+               fmtNum(a.myReplyCount) + L(" replies, within 24 hours)", " replies, 24 ghante ke andar)") : "") +
+        cell(L("Reels / photos / voice", "Reels / photos / voice"),
+             fmtNum(a.types.reel) + " / " + fmtNum(a.types.photo) + " / " + fmtNum(a.types.voice),
+             fmtNum(a.types.video) + L(" videos · ", " videos · ") + fmtNum(a.types.text) +
+             L(" real text messages", " real text messages")) +
+      "</div></div>" +
+
+    memHeatHtml(a) +
+
+    '<div class="panel mem-panel"><h3>' + esc(L("Your chat rhythm", "Tumhari chat rhythm")) + "</h3>" +
+      '<p class="hint">' + esc(L("When your chats actually happen — by hour of the day and by day of the week, in " + periodLabel() + ".",
+        "Tumhari chats asal me kab hoti hain — din ke ghante aur hafte ke din ke hisaab se, " + periodLabel() + " me.")) + "</p>" +
+      '<div class="rhythm"><div><h4>' + esc(L("By hour", "Ghante ke hisaab se")) + "</h4>" +
+        '<div class="hourbars" role="img" aria-label="' +
+        esc(L("Busiest hour: ", "Sabse busy ghanta: ") + memHourLabel(a.busiestHour)) + '">' +
+        a.hours.map(function(c, h){
+          return '<i style="height:' + Math.max(3, c / maxHour * 100) + '%" title="' +
+            esc(memHourLabel(h) + " · " + fmtNum(c) + " messages") + '"></i>';
+        }).join("") + "</div>" +
+        '<div class="hourlab"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>11 PM</span></div></div>' +
+      "<div><h4>" + esc(L("By weekday", "Weekday ke hisaab se")) + "</h4>" +
+        '<div class="daybars">' + a.weekdays.map(function(c, d){
+          return '<div class="daybar"><span>' + wdShort[d] + '</span>' +
+            '<span class="track"><span class="fill" style="width:' +
+            Math.max(2, c / maxWd * 100) + '%"></span></span>' +
+            '<span class="c">' + fmtNum(c) + "</span></div>";
+        }).join("") + "</div></div></div></div>" +
+
+    '<div class="cols">' +
+      '<div class="panel mem-panel"><h3>' + esc(L("Fastest replies to you", "Tumhe sabse tez reply")) + "</h3>" +
+        '<p class="hint">' + esc(L("Median time for their first reply after your message (only replies within 24 hours, at least 5 replies). Tap a name to open the chat.",
+          "Tumhare message ke baad unke pehle reply ka median time (sirf 24 ghante ke andar wale replies, kam se kam 5 replies). Naam par tap karte hi chat khulegi.")) + "</p>" +
+        (a.fastest.length ? a.fastest.map(function(f){
+          return '<button type="button" class="mem-card" data-mem-thread="' + esc(f.t.id) + '">' +
+            avatarHtml(f.name) +
+            '<span class="grow"><span class="nm">' + esc(f.name) + "</span>" +
+            '<span class="meta" style="display:block">' +
+            esc(L("Usually replies in about ", "Aam taur par lagbhag ")) + "<b>" +
+            esc(memDuration(f.median)) + "</b> · " + fmtNum(f.count) +
+            esc(L(" replies counted", " replies gine")) + "</span></span></button>";
+        }).join("") : '<div class="empty">' + esc(L("Not enough replies in this period to measure reply speed.",
+            "Is period me reply speed naapne ke liye replies kam hain.")) + "</div>") +
+      "</div>" +
+      '<div class="panel mem-panel"><h3>' + esc(L("Top emojis & words", "Top emoji aur words")) + "</h3>" +
+        '<p class="hint">' + esc(L("What you actually type most — your emojis, their emojis, and your most-used words (common words like “hai”, “the” removed).",
+          "Tum asal me sabse zyada kya type karte ho — tumhare emoji, unke emoji, aur tumhare sabse zyada use hue words (“hai”, “the” jaise aam words hata diye).")) + "</p>" +
+        "<h4 style=\"margin:0 0 8px;font-size:14.5px\">" + esc(L("Your emojis", "Tumhare emoji")) + "</h4>" +
+        '<div class="mem-chips">' + (emojiMe.length ? emojiMe.map(function(e){
+          return '<span class="mem-chip">' + esc(e.k) + "<small>× " + fmtNum(e.c) + "</small></span>";
+        }).join("") : '<span class="mem-chip">' + esc(L("No emojis found", "Emoji nahi mile")) + "</span>") + "</div>" +
+        "<h4 style=\"margin:16px 0 8px;font-size:14.5px\">" + esc(L("Their emojis", "Unke emoji")) + "</h4>" +
+        '<div class="mem-chips">' + (emojiThem.length ? emojiThem.map(function(e){
+          return '<span class="mem-chip">' + esc(e.k) + "<small>× " + fmtNum(e.c) + "</small></span>";
+        }).join("") : '<span class="mem-chip">' + esc(L("No emojis found", "Emoji nahi mile")) + "</span>") + "</div>" +
+        "<h4 style=\"margin:16px 0 8px;font-size:14.5px\">" + esc(L("Your most-used words", "Tumhare sabse zyada words")) + "</h4>" +
+        '<div class="mem-chips">' + (words.length ? words.map(function(w){
+          return '<span class="mem-chip word">' + esc(w.k) + "<small>× " + fmtNum(w.c) + "</small></span>";
+        }).join("") : '<span class="mem-chip word">' + esc(L("No words found", "Words nahi mile")) + "</span>") + "</div>" +
+      "</div>" +
+    "</div>" +
+
+    '<div class="panel mem-panel"><h3>' +
+      esc(L("Revive an old chat", "Purani chat revive karo")) +
+      ' <span class="ov-count">' + fmtNum(a.revive.length) + "</span></h3>" +
+      '<p class="hint">' + esc(L("Good mutual chats (20+ messages, balanced replies) that have been quiet for 90+ days before your latest chat. Their usual active hour is shown so you know when a hello is most likely to be seen. Nothing is sent from here — copy a hello and paste it on Instagram yourself.",
+        "Achhi mutual chats (20+ messages, balanced replies) jo tumhari last chat se 90+ din pehle se chup hain. Unka aam active hour bhi diya hai, taaki pata chale hello kab dikhne ke chances zyada hain. Yahan se kuch bheja nahi jata — hello copy karke Instagram par khud paste kar do.")) + "</p>" +
+      (a.revive.length ? a.revive.map(function(rv, ri){
+        return '<div class="mem-card">' + avatarHtml(rv.name) +
+          '<span class="grow"><span class="nm">' + esc(rv.name) + "</span>" +
+          '<span class="meta" style="display:block">' +
+            esc(L("Connection ", "Connection ")) + "<b>" + rv.score + "/100</b> · " +
+            fmtNum(rv.total) + " msg · " +
+            esc(L("last chat ", "last chat ")) + esc(fmtDate(rv.lastTs)) +
+            " (" + fmtNum(rv.daysAgo) + esc(L(" days before your latest chat", " din tumhari last chat se pehle")) + ")" +
+            (rv.bestHour != null
+              ? " · " + esc(L("usually active around ", "aam taur par active: ")) +
+                "<b>" + esc(memHourLabel(rv.bestHour)) + "</b>"
+              : "") +
+          "</span>" +
+          '<span class="mem-rowbtns">' +
+            '<button type="button" class="btn primary" data-mem-thread="' + esc(rv.t.id) + '">' +
+              esc(L("Open chat", "Chat kholo")) + "</button>" +
+            '<button type="button" class="btn" data-mem-hello="' + ri + '">' +
+              esc(L("Copy a hello", "Hello copy karo")) + "</button>" +
+          "</span></span></div>";
+      }).join("") : '<div class="empty">' + esc(L("No quiet mutual chat to revive — your good chats are still alive.",
+          "Revive karne layak koi chup mutual chat nahi — tumhari achhi chats abhi zinda hain.")) + "</div>") +
+    "</div>";
+
+  var shuffle = $("memShuffle");
+  if (shuffle) shuffle.addEventListener("click", function(){
+    memPickRandom(a, S.memPick);
+    memShowMsg("", true);
+    renderView();
+    var panel = $("memRandomPanel");
+    if (panel) panel.scrollIntoView({ block: "center" });
+  });
+  var wrappedBtn = $("memWrapped");
+  if (wrappedBtn) wrappedBtn.addEventListener("click", function(){ downloadWrapped(a); });
+  var copyBtn = $("memCopy");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var text = "Insta Memories — " + L("My Chat Wrapped", "Mera Chat Wrapped") +
+      " (" + periodLabel() + ")\n" +
+      rows.map(function(r){ return r[0] + ": " + r[1]; }).join("\n");
+    copyTextAny(text, function(){
+      memShowMsg(L("Wrapped summary copied — paste it anywhere. It has only stats, no chat text.",
+                   "Wrapped summary copy ho gaya — jahan chaho paste karo. Isme sirf stats hain, chat ka text nahi."), true);
+    }, function(){
+      memShowMsg(L("Copy did not work in this browser.", "Is browser me copy nahi hua."), false);
+    });
+  });
+  var hide = $("memHideNames");
+  if (hide) hide.addEventListener("change", function(){
+    S.memHideNames = !!hide.checked;
+    renderView();
+  });
+  v.querySelectorAll("[data-mem-open]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var parts = b.getAttribute("data-mem-open").split("|");
+      var idx = Number(parts.pop());
+      openThreadFromSearch(parts.join("|"), idx);
+    });
+  });
+  v.querySelectorAll("[data-mem-thread]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openThreadFromSearch(b.getAttribute("data-mem-thread"), null);
+    });
+  });
+  v.querySelectorAll("[data-mem-hello]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var rv = a.revive[Number(b.getAttribute("data-mem-hello"))];
+      if (!rv) return;
+      var first = String(rv.name).trim().split(/\s+/)[0];
+      var text = LANG === "en"
+        ? "Hey " + first + "! It's been a while — how have you been?"
+        : "Hey " + first + "! Bahut din ho gaye — kaisa/kaisi ho? Kya chal raha hai aajkal?";
+      copyTextAny(text, function(){
+        memShowMsg(L("Hello copied for " + rv.name + " — paste it on Instagram whenever you like. Nothing was sent from here.",
+                     rv.name + " ke liye hello copy ho gaya — jab chaho Instagram par paste kar do. Yahan se kuch bheja nahi gaya."), true);
+        window.scrollTo(0, 0);
+      }, function(){
+        memShowMsg(L("Copy did not work in this browser.", "Is browser me copy nahi hua."), false);
+      });
+    });
+  });
+  v.querySelectorAll("[data-mem-day]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-mem-day").split("-");
+      navBegin();
+      S.tab = "chats"; S.focused = true; S.selectedThread = null;
+      S.quick = "all"; S.chatType = "all"; S.mediaType = "all";
+      renderTabs();
+      setPeriod(Number(p[0]), Number(p[1]));
+      navPush();
+      window.scrollTo(0, 0);
+    });
+  });
+  v.querySelectorAll("[data-mem-month]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var p = b.getAttribute("data-mem-month").split("-");
+      navBegin();
+      setPeriod(Number(p[0]), Number(p[1]));
+      navPush();
+      window.scrollTo(0, 0);
+    });
+  });
+}
+
 /* ---------------- timeline ---------------- */
 var TYPE_LABEL = {
   en: { message:"Chat", like:"Like", comment:"Comment", saved:"Saved",
@@ -4992,6 +5854,7 @@ function uiState(){
     likeSearch: S.likeSearch, peopleSearch: S.peopleSearch,
     mediaType: S.mediaType, mediaFilter: S.mediaFilter, mediaSearch: S.mediaSearch,
     ovFilter: S.ovFilter, ovSearch: S.ovSearch, ovOpen: S.ovOpen, ovShow: S.ovShow,
+    memPick: S.memPick, memHideNames: !!S.memHideNames,
     fileSearch: S.fileSearch, openFile: S.openFile, scrollY: window.scrollY || 0 };
 }
 function mediaTotalSize(){
@@ -5164,7 +6027,7 @@ function restoreFromSnapshot(snap, ui){
     ["period","tab","focused","selectedThread","quick","chatType","chatSearch","globalSearch",
      "searchSort","tlType","tlSearch","likeFilter","likeSearch","peopleSearch",
      "mediaType","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","ovShow",
-     "fileSearch","openFile"]
+     "memPick","memHideNames","fileSearch","openFile"]
       .forEach(function(k){ if (ui[k] !== undefined) S[k] = ui[k]; });
   }
   $("landing").style.display = "none";
@@ -5873,6 +6736,11 @@ function tipKey(el){
   if (attr("data-fb-name") != null) return "fb-name";
   if ((v = attr("data-fbs-filter")) != null) return "fbs-filter:" + v;
   if (attr("data-fbs-remove") != null) return "fbs-remove";
+  if (attr("data-mem-open") != null) return "mem-open";
+  if (attr("data-mem-thread") != null) return "mem-thread";
+  if (attr("data-mem-hello") != null) return "mem-hello";
+  if (attr("data-mem-day") != null) return "mem-day";
+  if (attr("data-mem-month") != null) return "mem-month";
   if (attr("data-open-thread") != null) return "open-thread";
   if (attr("data-thread") != null) return "open-chat";
   if (attr("data-year") != null) return "year";
@@ -5958,6 +6826,28 @@ var SHORT_TIPS = {
                 "Chats insaan ke hisaab se. Naam tap karte hi sirf uski poori chat dikhegi."],
   "tab:overview": ["Mutual, one-sided, totally ignores, and the Connection Scoreboard with medals for the top 3.",
                    "Mutual, one-sided, totally ignores, aur Connection Scoreboard — top 3 ko medal."],
+  "tab:memories": ["On This Day, random memory shuffle, chat rhythm, heatmap, fastest replies, top emojis/words, revive old chats and a downloadable Wrapped card.",
+                   "On This Day, random memory shuffle, chat rhythm, heatmap, sabse tez replies, top emoji/words, purani chats revive aur download hone wala Wrapped card."],
+  "id:memShuffle": ["Picks another random old message. Tap the memory itself to open it in its chat.",
+                    "Ek aur random purana message chunta hai. Memory par tap karte hi wo apni chat me khulegi."],
+  "id:memWrapped": ["Downloads a Wrapped card image (PNG) with only stats — no chat text. Made on your device.",
+                    "Wrapped card image (PNG) download hogi, sirf stats ke saath — chat ka text nahi. Tumhare device par banti hai."],
+  "id:memCopy": ["Copies your Wrapped summary as text. Paste it anywhere — only stats, no chat text.",
+                 "Wrapped summary text me copy ho jayegi. Jahan chaho paste karo — sirf stats, chat ka text nahi."],
+  "id:memHideNames": ["Hides the top person's name in the Wrapped card and copied summary.",
+                      "Wrapped card aur copy hue summary me top insaan ka naam chhup jayega."],
+  "mem-open": ["Opens this exact message inside its chat, highlighted.",
+               "Yehi message uski chat ke andar khulega, highlight ke saath."],
+  "mem-thread": ["Opens this person's full chat.",
+                 "Is insaan ki poori chat khul jayegi."],
+  "mem-hello": ["Copies a short hello for this person. Nothing is sent — paste it on Instagram yourself.",
+                "Is insaan ke liye chhota sa hello copy ho jayega. Kuch bheja nahi jata — Instagram par khud paste kar do."],
+  "mem-day": ["That day's month opens in Messages — all chats from that month.",
+              "Us din ka month Messages me khulega — us month ki saari chats."],
+  "mem-month": ["Memories switch to this month.",
+                "Memories is month par switch ho jayegi."],
+  "id:exportChatBtn": ["Downloads this chat as a .txt file (selected month/year). Made on your device, nothing uploaded.",
+                       "Ye chat .txt file me download hogi (chuna hua month/year). Tumhare device par banti hai, kuch upload nahi hota."],
   "fb-star": ["Tap to give stars. Tap the same star again to remove the rating. Nothing is sent from this page.",
               "Star dabakar rating do. Wahi star dobara dabane se rating hat jayegi. Is page se kuch bheja nahi jata."],
   "fb-copy": ["Copies your feedback text. Paste it anywhere you like — this page sends nothing itself.",
