@@ -108,6 +108,15 @@
   .navbtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
   .periodinfo{font-size:13.5px;color:var(--muted);font-weight:600}
   .periodinfo b{color:var(--ink)}
+  .quickbar{
+    margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:10px 12px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .quickbar .lab{font-weight:800;font-size:14px}
+  .quickbar .chipbtn.on{background:var(--grad);color:#fff;border-color:transparent}
+  .chipbtn .cnt{opacity:.75;font-weight:700;margin-left:5px;font-size:12px}
+  .filterrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .filterrow .lab{font-weight:800;font-size:13.5px;color:var(--muted)}
   .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
   .tab{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;min-height:42px}
   .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -209,6 +218,14 @@
   .mediacell{border-radius:14px;overflow:hidden;background:var(--panel2);aspect-ratio:1;position:relative;border:none;padding:0;width:100%}
   .mediacell img,.mediacell video{width:100%;height:100%;object-fit:cover;display:block}
   .mediacell .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:11.5px;font-weight:700;padding:16px 9px 7px;text-align:left}
+  .mediacell .kindbadge{position:absolute;top:8px;left:8px;background:rgba(10,7,16,.72);color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px;z-index:2}
+  .mediacell.sharecell{background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 12px 30px;text-align:center;text-decoration:none}
+  .mediacell.sharecell .playbig{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:#d62976;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .mediacell.sharecell .st{font-weight:800;font-size:14px;line-height:1.35;word-break:break-word}
+  .mediacell.sharecell .sd{font-size:12px;opacity:.92;line-height:1.4;word-break:break-word}
+  .mediacell.missingcell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px 30px;text-align:center;color:var(--muted);font-weight:700;font-size:13px;line-height:1.45;cursor:default}
+  button.stat{text-align:left;width:100%}
+  button.stat:hover{transform:translateY(-2px)}
   .filerow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:11px 2px;min-height:48px}
   .filerow .grow{flex:1;min-width:0}
   .filerow .fp{font-weight:700;font-size:13.5px;word-break:break-all;line-height:1.4}
@@ -271,7 +288,7 @@
   <section id="landing">
     <div class="hero">
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p>Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega.</p>
+      <p>Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega. <b>Sirf ye dekho</b> filter se sirf text chats, sirf images, sirf videos ya sirf reels alag se bhi dekh sakte ho.</p>
     </div>
 
     <div class="drop" id="drop" data-tilt>
@@ -328,6 +345,8 @@
       <button class="chipbtn" id="allTimeBtn" type="button">All time</button>
       <span class="periodinfo" id="periodInfo"></span>
     </div>
+
+    <div class="quickbar" id="quickbar" aria-label="Sirf selected cheez dekho"></div>
 
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
     <main id="view"></main>
@@ -491,11 +510,14 @@ function freshState(){
     period: { year:"all", month:"all" },
     tab: "chats",
     selectedThread: null,
+    quick: "all",           /* all | text | image | video | reel | voice — "Sirf ye dekho" */
+    chatType: "all",
     chatSearch: "", threadLimit: 400,
     tlSearch: "", tlType: "all", tlLimit: 300,
     likeFilter: "likes", likeSearch: "", likeLimit: 300,
     peopleSearch: "",
-    mediaFilter: "all", mediaLimit: 120,
+    mediaFilter: "all", mediaType: "all", mediaSearch: "", mediaLimit: 120,
+    galleryCache: null,
     fileSearch: "", openFile: null
   };
 }
@@ -512,6 +534,116 @@ function periodLabel(){
   if (S.period.year !== "all") return String(S.period.year);
   return MONTHS[S.period.month] + " (har saal)";
 }
+/* ---------------- "Sirf ye dekho" type filters ---------------- */
+var QUICK_DEFS = [
+  { id: "all",   label: "Sab kuch" },
+  { id: "text",  label: "Sirf Chats (Text)" },
+  { id: "image", label: "Sirf Images" },
+  { id: "video", label: "Sirf Videos" },
+  { id: "reel",  label: "Sirf Reels" },
+  { id: "voice", label: "Sirf Voice" }
+];
+var TYPE_UNIT = { all: "msg", text: "text", image: "photos", video: "videos", reel: "reels", voice: "voice" };
+function isReelLink(link){ return !!link && /\/reels?\//i.test(link); }
+function msgMatchesType(m, type){
+  if (!type || type === "all") return true;
+  if (type === "text") return !!m.text;
+  if (type === "image") return m.photos.length > 0;
+  if (type === "video") return m.videos.length > 0;
+  if (type === "reel") return !!m.share; /* reel/post share — link se reel pehchante hain, baaki shares bhi yahin */
+  if (type === "voice") return m.audio.length > 0;
+  return true;
+}
+function msgSubType(m){
+  if (m.share) return "reel";
+  if (m.videos.length) return "video";
+  if (m.photos.length) return "image";
+  if (m.audio.length) return "voice";
+  return "text";
+}
+function setQuick(q, jump){
+  S.quick = q;
+  S.chatType = q;
+  S.mediaType = (q === "text") ? "all" : q;
+  S.threadLimit = 400; S.mediaLimit = 120;
+  if (jump){
+    if (q === "text") S.tab = "chats";
+    else if (q === "image" || q === "video" || q === "reel" || q === "voice") S.tab = "media";
+    renderTabs();
+  }
+  renderView();
+}
+function quickCounts(){
+  var counts = { text: 0, image: 0, video: 0, reel: 0, voice: 0 };
+  S.threads.forEach(function(t){
+    t.messages.forEach(function(m){ if (inPeriod(m.ts) && m.text) counts.text++; });
+  });
+  galleryItems().forEach(function(it){
+    if ((S.period.year !== "all" || S.period.month !== "all") && !inPeriod(it.ts)) return;
+    if (counts[it.mtype] != null) counts[it.mtype]++;
+  });
+  return counts;
+}
+function renderQuick(){
+  var bar = $("quickbar");
+  if (!bar || !S) return;
+  var counts = quickCounts();
+  bar.innerHTML = '<span class="lab">Sirf ye dekho:</span>' + QUICK_DEFS.map(function(d){
+    var c = d.id === "all" ? null : counts[d.id];
+    return '<button type="button" class="chipbtn' + (S.quick === d.id ? " on" : "") + '" data-quick="' + d.id + '">' +
+      d.label + (c != null ? '<span class="cnt">' + fmtNum(c) + "</span>" : "") + "</button>";
+  }).join("");
+  bar.querySelectorAll("[data-quick]").forEach(function(b){
+    b.addEventListener("click", function(){ setQuick(b.getAttribute("data-quick"), true); });
+  });
+}
+/* Saari media ek jagah: export ki files + chat/post references (file na ho to bhi
+   list me dikhegi) + share ki gayi reels/posts. Ek baar banakar cache karte hain. */
+function galleryItems(){
+  if (S.galleryCache) return S.galleryCache;
+  var map = dict(), items = [];
+  Object.keys(S.mediaIndex).forEach(function(k){
+    var e = S.mediaIndex[k];
+    var it = { path: e.path, kind: mediaKindOf(e.path), ts: null, caption: "",
+               person: "", sender: "", missing: false, shared: false, href: null };
+    map[normPath(e.path)] = it;
+    items.push(it);
+  });
+  Object.keys(S.mediaMeta).forEach(function(k){
+    var meta = S.mediaMeta[k] || {};
+    var entry = findMedia(k);
+    var it = entry ? map[normPath(entry.path)] : null;
+    if (it){
+      if (meta.ts && !it.ts) it.ts = meta.ts;
+      if (meta.caption && !it.caption) it.caption = meta.caption;
+      if (meta.kind) it.kind = meta.kind;
+      if (meta.person) it.person = meta.person;
+      if (meta.sender) it.sender = meta.sender;
+    } else {
+      items.push({ path: k, kind: meta.kind || mediaKindOf(k), ts: meta.ts || null,
+                   caption: meta.caption || "", person: meta.person || "",
+                   sender: meta.sender || "", missing: true, shared: false, href: null });
+    }
+  });
+  S.threads.forEach(function(t){
+    t.messages.forEach(function(m){
+      if (!m.share) return;
+      items.push({ path: "", kind: "chat", ts: m.ts, caption: m.share.text || "",
+                   person: t.displayName || "", sender: m.sender || "",
+                   missing: false, shared: true, href: safeHref(m.share.link),
+                   reelLink: isReelLink(m.share.link) });
+    });
+  });
+  items.forEach(function(it){
+    if (it.shared || it.kind === "reel") it.mtype = "reel";
+    else if (isVideoExt(extOf(it.path))) it.mtype = "video";
+    else if (isAudioExt(extOf(it.path))) it.mtype = "voice";
+    else it.mtype = "image";
+  });
+  S.galleryCache = items;
+  return items;
+}
+
 /* ---------------- file intake ---------------- */
 function setProgress(pct, text){
   $("progress").classList.add("on");
@@ -812,9 +944,10 @@ function parseMediaJson(path, json){
     if (typeof node.uri === "string" && (node.creation_timestamp != null || node.title != null)){
       var ts = normTs(node.creation_timestamp);
       var np = normPath(node.uri);
-      S.mediaMeta[np] = { ts: ts, caption: fix(node.title || ""), kind: /stor/.test(path) ? "story" : "post" };
-      if (ts) S.events.push({ ts: ts, type: /stor/.test(path) ? "story" : "post",
-        title: /stor/.test(path) ? "Story lagayi" : "Post kiya",
+      var kind = /(reel|igtv)/.test(path) ? "reel" : /stor/.test(path) ? "story" : "post";
+      S.mediaMeta[np] = { ts: ts, caption: fix(node.title || ""), kind: kind };
+      if (ts) S.events.push({ ts: ts, type: kind, sub: kind === "reel" ? "reel" : isVideoExt(extOf(node.uri)) ? "video" : "image",
+        title: kind === "reel" ? "Reel post ki" : kind === "story" ? "Story lagayi" : "Post kiya",
         detail: fix(node.title || ""), href: null, person: "" });
       found++;
     }
@@ -1029,13 +1162,23 @@ function finishParse(){
   S.comments.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
   S.saved.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
 
+  /* gallery ke liye chat media par naam lagao (kisne bheja, kiske saath chat) */
+  S.threads.forEach(function(t){
+    t.messages.forEach(function(m){
+      m.photos.concat(m.videos).concat(m.audio).forEach(function(uri){
+        var meta = S.mediaMeta[normPath(uri)];
+        if (meta){ meta.person = t.displayName; meta.sender = m.sender; if (!meta.ts) meta.ts = m.ts; }
+      });
+    });
+  });
+
   /* build timeline events from everything */
   S.threads.forEach(function(t){
     t.messages.forEach(function(m){
       if (!m.ts) return;
       var detail = m.text || (m.photos.length ? "Photo bheji" : m.videos.length ? "Video bheja"
         : m.audio.length ? "Voice note" : m.share ? "Reel / post share kiya" : "");
-      S.events.push({ ts: m.ts, type: "message",
+      S.events.push({ ts: m.ts, type: "message", sub: msgSubType(m),
         title: (m.sender || "?") + " → " + t.displayName, detail: detail, href: null, person: t.displayName, threadId: t.id });
     });
   });
@@ -1136,7 +1279,7 @@ var TABS = [
   { id: "timeline", label: "Timeline" },
   { id: "likes", label: "Likes & Comments" },
   { id: "people", label: "Followers" },
-  { id: "media", label: "Photos / Videos" },
+  { id: "media", label: "Images / Videos / Reels" },
   { id: "files", label: "Files" }
 ];
 function totalMessages(){ return S.threads.reduce(function(a, t){ return a + t.messages.length; }, 0); }
@@ -1145,7 +1288,7 @@ function renderTabs(){
     chats: S.threads.length, overview: null, timeline: S.events.length,
     likes: S.likes.length + S.comments.length + S.saved.length,
     people: S.followers.length + S.following.length,
-    media: Object.keys(S.mediaIndex).length, files: S.files.length
+    media: galleryItems().length, files: S.files.length
   };
   $("tabs").innerHTML = TABS.map(function(t){
     return '<button type="button" class="tab' + (S.tab === t.id ? " on" : "") + '" data-tab="' + t.id + '">' +
@@ -1176,6 +1319,7 @@ function showApp(){
   window.scrollTo(0, 0);
 }
 function renderView(){
+  renderQuick();
   var v = $("view");
   if (S.tab === "chats") renderChats(v);
   else if (S.tab === "overview") renderOverview(v);
@@ -1188,10 +1332,10 @@ function renderView(){
 }
 
 /* ---------------- chats ---------------- */
-function threadPeriodStats(t){
+function threadPeriodStats(t, type){
   var count = 0, last = null, first = null;
   t.messages.forEach(function(m){
-    if (inPeriod(m.ts)){
+    if (inPeriod(m.ts) && msgMatchesType(m, type || "all")){
       count++;
       if (!first || m.ts < first.ts) first = m;
       if (!last || m.ts > last.ts) last = m;
@@ -1211,14 +1355,14 @@ function msgPreview(m){
 function renderChats(v){
   var q = S.chatSearch.trim().toLowerCase();
   var rows = S.threads.map(function(t){
-    return { t: t, st: threadPeriodStats(t) };
+    return { t: t, st: threadPeriodStats(t, S.chatType) };
   }).filter(function(r){ return r.st.count > 0; });
 
   if (q){
     rows = rows.filter(function(r){
       if (r.t.displayName.toLowerCase().indexOf(q) !== -1) return true;
       return r.t.messages.some(function(m){
-        return inPeriod(m.ts) && m.text && m.text.toLowerCase().indexOf(q) !== -1;
+        return inPeriod(m.ts) && msgMatchesType(m, S.chatType) && m.text && m.text.toLowerCase().indexOf(q) !== -1;
       });
     });
   }
@@ -1232,7 +1376,10 @@ function renderChats(v){
   var sel = S.threads.filter(function(t){ return t.id === S.selectedThread; })[0] || null;
 
   var isAll = S.period.year === "all" && S.period.month === "all";
-  var head = isAll
+  var typeLabel = (QUICK_DEFS.filter(function(d){ return d.id === S.chatType; })[0] || {}).label || "Sab kuch";
+  var head = S.chatType !== "all"
+    ? esc(typeLabel) + " — " + esc(periodLabel()) + " <span>(" + fmtNum(rows.length) + " log)</span>"
+    : isAll
     ? "Saari chats <span>(" + fmtNum(rows.length) + " log)</span>"
     : esc(periodLabel()) + " me jinse chat hui <span>(" + fmtNum(rows.length) + " log)</span>";
 
@@ -1244,16 +1391,32 @@ function renderChats(v){
       '<span class="grow"><span class="nm">' + esc(t.displayName) + '</span>' +
       '<span class="pv" style="display:block">' + esc(preview) + "</span></span>" +
       '<span class="meta"><span class="dt">' + (st.last.ts ? fmtDate(st.last.ts) : "") + "</span><br>" +
-      '<span class="badge">' + fmtNum(st.count) + " msg</span></span></button>";
+      '<span class="badge">' + fmtNum(st.count) + " " + (TYPE_UNIT[S.chatType] || "msg") + "</span></span></button>";
   }).join("");
   if (rows.length > 300)
     listHtml += '<p class="hint" style="text-align:center">Pehle 300 log dikh rahe hain — search karke baaki dhoondo.</p>';
   if (!rows.length)
     listHtml = '<div class="empty">' + (q
       ? "“" + esc(S.chatSearch) + "” ke liye " + esc(periodLabel()) + " me koi chat nahi mili."
+      : S.chatType !== "all"
+      ? esc(periodLabel()) + " me " + esc(typeLabel.toLowerCase()) + " wali koi chat nahi hai. Upar “Sab kuch” dabao ya month/year badlo."
       : esc(periodLabel()) + " me kisi se chat nahi hui. Upar se month/year badal ke dekho.") + "</div>";
 
-  v.innerHTML =
+  var chatCounts = { all: 0, text: 0, image: 0, video: 0, reel: 0, voice: 0 };
+  S.threads.forEach(function(t){
+    t.messages.forEach(function(m){
+      if (!inPeriod(m.ts)) return;
+      chatCounts.all++;
+      QUICK_DEFS.forEach(function(d){ if (d.id !== "all" && msgMatchesType(m, d.id)) chatCounts[d.id]++; });
+    });
+  });
+  var chipsHtml = '<div class="filterrow"><span class="lab">Chats me sirf:</span>' +
+    QUICK_DEFS.map(function(d){
+      return '<button type="button" class="chipbtn' + (S.chatType === d.id ? " on" : "") + '" data-chattype="' + d.id + '">' +
+        d.label.replace("Sirf ", "") + '<span class="cnt">' + fmtNum(chatCounts[d.id]) + "</span></button>";
+    }).join("") + "</div>";
+
+  v.innerHTML = chipsHtml +
     '<div class="chatgrid' + (sel ? " thread-open" : "") + '" id="chatGrid">' +
       '<div class="chatlist">' +
         '<input class="search" id="chatSearch" type="search" placeholder="Naam ya message search karo…" value="' + esc(S.chatSearch) + '" aria-label="Chat search">' +
@@ -1272,6 +1435,16 @@ function renderChats(v){
     var s2 = $("chatSearch");
     if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
   });
+  v.querySelectorAll("[data-chattype]").forEach(function(b){
+    b.addEventListener("click", function(){
+      /* chats ke andar hi raho — sirf selected type ke messages dikhao */
+      S.quick = b.getAttribute("data-chattype");
+      S.chatType = S.quick;
+      S.mediaType = S.quick === "text" ? "all" : S.quick;
+      S.threadLimit = 400;
+      renderView();
+    });
+  });
   v.querySelectorAll("[data-thread]").forEach(function(b){
     b.addEventListener("click", function(){
       S.selectedThread = b.getAttribute("data-thread");
@@ -1285,7 +1458,7 @@ function renderChats(v){
 }
 
 function threadHtml(t){
-  var msgs = t.messages.filter(function(m){ return inPeriod(m.ts); });
+  var msgs = t.messages.filter(function(m){ return inPeriod(m.ts) && msgMatchesType(m, S.chatType); });
   var total = msgs.length;
   var shown = msgs.slice(-S.threadLimit);
   var hiddenEarlier = total - shown.length;
@@ -1295,13 +1468,16 @@ function threadHtml(t){
     '<button type="button" class="btn backbtn" id="backToList" style="padding:8px 14px">‹ Log</button>' +
     avatarHtml(t.displayName) +
     '<div style="flex:1;min-width:0"><h3>' + esc(t.displayName) + "</h3>" +
-    '<div class="sub">' + esc(periodLabel()) + " · " + fmtNum(total) + " messages" +
+    '<div class="sub">' + esc(periodLabel()) + " · " + fmtNum(total) + " " +
+    (S.chatType === "all" ? "messages" : (TYPE_UNIT[S.chatType] || "messages") + " (sirf ye dikh rahe hain)") +
     (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div></div>";
 
   html += '<div class="msgs" id="msgs">';
   if (!total){
     html += '<div class="empty">' + esc(periodLabel()) + " me " + esc(t.displayName) +
-      " ke saath koi message nahi hai.<br>Upar month/year badlo ya All time dabao.</div>";
+      (S.chatType !== "all"
+        ? " ke saath is type ka kuch nahi hai.<br>Upar “Sab kuch” dabao ya month/year badlo.</div>"
+        : " ke saath koi message nahi hai.<br>Upar month/year badlo ya All time dabao.</div>");
   }
   if (hiddenEarlier > 0){
     html += '<button type="button" class="btn morebtn" id="earlierBtn" style="margin:0 auto 10px">Pehle ke ' +
@@ -1340,17 +1516,18 @@ function msgHtml(m, isGroup){
       (m.ts ? " · " + fmtTime(m.ts) : "") + "</div>";
   }
   var inner = "";
+  var ct = S.chatType || "all"; /* sirf selected type ka hissa dikhao */
   if (isGroup && !me && m.sender) inner += '<div class="sender">' + esc(m.sender) + "</div>";
-  m.photos.forEach(function(uri){
+  if (ct === "all" || ct === "image") m.photos.forEach(function(uri){
     inner += '<img class="ph" data-media="' + esc(uri) + '" alt="Chat photo" loading="lazy">';
   });
-  m.videos.forEach(function(uri){
+  if (ct === "all" || ct === "video") m.videos.forEach(function(uri){
     inner += '<video class="ph" data-media="' + esc(uri) + '" controls preload="metadata" playsinline></video>';
   });
-  m.audio.forEach(function(uri){
+  if (ct === "all" || ct === "voice") m.audio.forEach(function(uri){
     inner += '<audio data-media="' + esc(uri) + '" controls preload="metadata"></audio>';
   });
-  if (m.share){
+  if (m.share && (ct === "all" || ct === "reel")){
     var link = safeHref(m.share.link);
     var isReel = link && /\/reels?\//i.test(link);
     inner += '<span class="sharechip"><span class="play">▶</span>' +
@@ -1359,7 +1536,7 @@ function msgHtml(m, isGroup){
       "</span>";
     if (m.share.text) inner += '<div class="bubble">' + linkify(m.share.text) + "</div>";
   }
-  if (m.text) inner += '<div class="bubble">' + linkify(m.text) + "</div>";
+  if (m.text && (ct === "all" || ct === "text")) inner += '<div class="bubble">' + linkify(m.text) + "</div>";
   if (!inner) inner = '<div class="bubble" style="opacity:.65">Message</div>';
   if (m.reactions.length){
     inner += '<div class="react">' + m.reactions.map(function(r){
@@ -1410,10 +1587,14 @@ function renderOverview(v){
   var topLikes = Object.keys(likeMap).map(function(k){ return { name: k, c: likeMap[k] }; })
     .sort(function(a, b){ return b.c - a.c; }).slice(0, 8);
 
+  var qc = quickCounts();
   v.innerHTML =
     '<div class="stats">' +
       stat(fmtNum(msgP), "Messages · " + periodLabel()) +
       stat(fmtNum(Object.keys(peopleP).length), "Logon se chat") +
+      statBtn(fmtNum(qc.image), "Images — sirf ye dekho ›", "image") +
+      statBtn(fmtNum(qc.video), "Videos — sirf ye dekho ›", "video") +
+      statBtn(fmtNum(qc.reel), "Reels — sirf ye dekho ›", "reel") +
       stat(fmtNum(likeP), "Likes") +
       stat(fmtNum(comP), "Comments") +
       stat(fmtNum(S.followers.length), "Followers (total)") +
@@ -1446,6 +1627,13 @@ function renderOverview(v){
   function stat(val, key){
     return '<div class="stat" data-tilt><div class="v">' + esc(val) + '</div><div class="k">' + esc(key) + "</div></div>";
   }
+  function statBtn(val, key, quick){
+    return '<button type="button" class="stat" data-quick-jump="' + quick + '"><div class="v">' + esc(val) +
+      '</div><div class="k">' + esc(key) + "</div></button>";
+  }
+  v.querySelectorAll("[data-quick-jump]").forEach(function(b){
+    b.addEventListener("click", function(){ setQuick(b.getAttribute("data-quick-jump"), true); });
+  });
   v.querySelectorAll("[data-year]").forEach(function(b){
     b.addEventListener("click", function(){
       S.tab = "chats"; renderTabs();
@@ -1461,7 +1649,8 @@ function renderOverview(v){
 }
 /* ---------------- timeline ---------------- */
 var TYPE_LABEL = { message:"Chat", like:"Like", comment:"Comment", saved:"Saved",
-  follower:"Follower", following:"Following", post:"Post", story:"Story", other:"Activity" };
+  follower:"Follower", following:"Following", post:"Post", story:"Story", reel:"Reel",
+  text:"Sirf Text", image:"Sirf Images", video:"Sirf Videos", voice:"Sirf Voice", other:"Activity" };
 var TYPE_ICON = {
   message:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   like:'<svg width="17" height="17" viewBox="0 0 24 24" fill="#d62976"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
@@ -1471,18 +1660,30 @@ var TYPE_ICON = {
   following:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f5bd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>',
   post:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#d62976"/></svg>',
   story:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fa7e1e" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  reel:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8.5 6 3.5-6 3.5z" fill="#d62976" stroke="none"/></svg>',
+  image:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#962fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>',
+  video:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4f5bd5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><path d="m17 10 5-3v10l-5-3"/></svg>',
+  voice:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fa7e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>',
+  text:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h9"/></svg>',
   other:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#962fbf" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'
 };
 function renderTimeline(v){
   var q = S.tlSearch.trim().toLowerCase();
+  var subTypes = ["text","image","video","reel","voice"];
   var rows = S.events.filter(function(e){
     if (!inPeriod(e.ts)) return false;
-    if (S.tlType !== "all" && e.type !== S.tlType) return false;
+    if (S.tlType !== "all"){
+      if (subTypes.indexOf(S.tlType) !== -1){
+        if (!(e.sub === S.tlType || e.type === S.tlType)) return false;
+      } else if (e.type !== S.tlType) return false;
+    }
     if (q && (e.title + " " + e.detail + " " + (e.person || "")).toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
-  var types = ["all","message","like","comment","saved","follower","following","post","story","other"]
-    .filter(function(t){ return t === "all" || S.events.some(function(e){ return e.type === t; }); });
+  var types = ["all","text","image","video","reel","voice","message","like","comment","saved","follower","following","post","story","other"]
+    .filter(function(t){
+      return t === "all" || S.events.some(function(e){ return e.type === t || e.sub === t; });
+    });
 
   var shown = rows.slice(0, S.tlLimit);
   var html = '<div class="panel"><h3>Timeline — ' + esc(periodLabel()) + "</h3>" +
@@ -1490,7 +1691,7 @@ function renderTimeline(v){
     '<input class="search" id="tlSearch" type="search" placeholder="Timeline me search karo…" value="' + esc(S.tlSearch) + '" aria-label="Timeline search">' +
     '<div class="chips">' + types.map(function(t){
       return '<button type="button" class="chipbtn' + (S.tlType === t ? " on" : "") + '" data-tltype="' + t + '">' +
-        (t === "all" ? "Sab kuch" : TYPE_LABEL[t]) + "</button>";
+        (t === "all" ? "Sab kuch" : t === "reel" ? "Sirf Reels" : TYPE_LABEL[t]) + "</button>";
     }).join("") +
     '<button type="button" class="chipbtn" id="csvBtn">CSV download</button></div>';
 
@@ -1657,38 +1858,73 @@ function renderPeople(v){
 function mediaKindOf(path){
   var p = normPath(path);
   if (/profile/.test(p)) return "profile";
+  if (/reel|igtv/.test(p)) return "reel";
   if (/stor/.test(p)) return "story";
   if (/message|inbox/.test(p)) return "chat";
-  if (/post|reel|igtv/.test(p)) return "post";
+  if (/post/.test(p)) return "post";
   return "other";
 }
+var MTYPE_LABEL = { image: "Image", video: "Video", reel: "Reel", voice: "Voice" };
 function renderMedia(v){
-  var defs = [
-    { id: "all", label: "Sab" }, { id: "post", label: "Posts" },
-    { id: "story", label: "Stories" }, { id: "chat", label: "Chat photos/videos" },
-    { id: "profile", label: "Profile photo" }
+  var typeDefs = [
+    { id: "all", label: "Sab media" }, { id: "image", label: "Sirf Images" },
+    { id: "video", label: "Sirf Videos" }, { id: "reel", label: "Sirf Reels" },
+    { id: "voice", label: "Sirf Voice" }
   ];
-  var items = Object.keys(S.mediaIndex).map(function(k){
-    var e = S.mediaIndex[k];
-    var meta = S.mediaMeta[k] || {};
-    return { path: e.path, key: k, kind: meta.kind || mediaKindOf(e.path),
-             ts: meta.ts || null, caption: meta.caption || "" };
-  }).filter(function(it){
+  var defs = [
+    { id: "all", label: "Har jagah se" }, { id: "post", label: "Posts" },
+    { id: "reel", label: "Meri reels" }, { id: "story", label: "Stories" },
+    { id: "chat", label: "Chats se" }, { id: "profile", label: "Profile photo" }
+  ];
+  var all = galleryItems();
+  var periodOk = function(it){
+    return (S.period.year === "all" && S.period.month === "all") || inPeriod(it.ts);
+  };
+  var typeCounts = { all: 0, image: 0, video: 0, reel: 0, voice: 0 };
+  all.forEach(function(it){ if (periodOk(it)){ typeCounts.all++; typeCounts[it.mtype]++; } });
+  var q = S.mediaSearch.trim().toLowerCase();
+  var items = all.filter(function(it){
+    if (S.mediaType !== "all" && it.mtype !== S.mediaType) return false;
     if (S.mediaFilter !== "all" && it.kind !== S.mediaFilter) return false;
-    if ((S.period.year !== "all" || S.period.month !== "all") && !inPeriod(it.ts)) return false;
+    if (!periodOk(it)) return false;
+    if (q && ((it.caption || "") + " " + (it.person || "") + " " + (it.sender || "") + " " + it.path)
+        .toLowerCase().indexOf(q) === -1) return false;
     return true;
   }).sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
 
   var shown = items.slice(0, S.mediaLimit);
-  var html = '<div class="panel"><h3>Photos / Videos — ' + esc(periodLabel()) + "</h3>" +
-    '<p class="hint">' + fmtNum(items.length) + ' media files. Tap karne par badi dikhegi. Bina date wali files sirf All time me dikhti hain.</p>' +
-    '<div class="chips">' + defs.map(function(d){
+  var html = '<div class="panel"><h3>Images / Videos / Reels — ' + esc(periodLabel()) + "</h3>" +
+    '<p class="hint">' + fmtNum(items.length) + ' cheezein dikh rahi hain. Upar se sirf Images, sirf Videos ya sirf Reels chuno — chat me share ki gayi reels bhi yahin aati hain. Tap karne par badi dikhegi; bina date wali files sirf All time me dikhti hain.</p>' +
+    '<div class="filterrow"><span class="lab">Sirf:</span>' + typeDefs.map(function(d){
+      return '<button type="button" class="chipbtn' + (S.mediaType === d.id ? " on" : "") + '" data-mtype="' + d.id + '">' +
+        d.label + '<span class="cnt">' + fmtNum(typeCounts[d.id]) + "</span></button>";
+    }).join("") + "</div>" +
+    '<div class="filterrow"><span class="lab">Kahan se:</span>' + defs.map(function(d){
       return '<button type="button" class="chipbtn' + (S.mediaFilter === d.id ? " on" : "") + '" data-mf="' + d.id + '">' + d.label + "</button>";
-    }).join("") + "</div>";
-  if (!shown.length) html += '<div class="empty">Is period/filter me koi photo-video nahi mila.</div>';
+    }).join("") + "</div>" +
+    '<input class="search" id="mediaSearch" type="search" placeholder="Naam ya caption search karo… (jaise kisi dost ka naam)" value="' + esc(S.mediaSearch) + '" aria-label="Media search">';
+  if (!shown.length) html += '<div class="empty">Is period/filter me kuch nahi mila.' +
+    (S.mediaType === "reel" ? "<br>Share ki gayi reels aur tumhari apni reels yahan aati hain — month/year badal ke ya All time karke dekho." : "") + "</div>";
   html += '<div class="mediagrid">' + shown.map(function(it){
     var ext = extOf(it.path);
-    var cap = (it.ts ? fmtDate(it.ts) : "") + (it.caption ? " · " + it.caption : "");
+    var who = it.person ? (it.sender && it.sender !== it.person ? it.sender + " → " + it.person : it.person) : "";
+    var cap = [it.ts ? fmtDate(it.ts) : "", who, it.caption || ""].filter(Boolean).join(" · ");
+    var badge = '<span class="kindbadge">' + (it.shared ? (it.reelLink ? "Reel share" : "Post share") : MTYPE_LABEL[it.mtype]) + "</span>";
+    if (it.shared){
+      var st = it.reelLink ? "Reel share ki" : "Post share kiya";
+      var sd = [who, it.caption || "", it.href ? "Instagram par kholne ke liye tap karo ↗" : ""].filter(Boolean).join("<br>");
+      var innerS = badge + '<span class="playbig">▶</span><span class="st">' + esc(st) + "</span>" +
+        (sd ? '<span class="sd">' + sd.split("<br>").map(esc).join("<br>") + "</span>" : "") +
+        (cap ? '<span class="cap">' + esc(cap.slice(0, 90)) + "</span>" : "");
+      return it.href
+        ? '<a class="mediacell sharecell" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(st) + ' — Instagram par kholo">' + innerS + "</a>"
+        : '<div class="mediacell sharecell">' + innerS + "</div>";
+    }
+    if (it.missing){
+      return '<div class="mediacell missingcell">' + badge +
+        "<span>" + esc(MTYPE_LABEL[it.mtype]) + " ki file export me nahi aayi</span>" +
+        (cap ? '<span class="cap">' + esc(cap.slice(0, 90)) + "</span>" : "") + "</div>";
+    }
     var inner;
     if (isVideoExt(ext))
       inner = '<video data-media="' + esc(it.path) + '" muted preload="metadata" playsinline></video>';
@@ -1696,16 +1932,31 @@ function renderMedia(v){
       inner = '<span style="display:flex;align-items:center;justify-content:center;height:100%;font-weight:800;color:var(--muted)">Voice note</span>';
     else
       inner = '<img data-media="' + esc(it.path) + '" alt="' + esc(it.caption || "Instagram media") + '" loading="lazy">';
-    return '<button type="button" class="mediacell" data-media-open="' + esc(it.path) + '" aria-label="Media kholo">' +
-      inner + (cap ? '<span class="cap">' + esc(cap.slice(0, 80)) + "</span>" : "") + "</button>";
+    return '<button type="button" class="mediacell" data-media-open="' + esc(it.path) + '" aria-label="' + esc(MTYPE_LABEL[it.mtype]) + ' kholo">' +
+      badge + inner + (cap ? '<span class="cap">' + esc(cap.slice(0, 90)) + "</span>" : "") + "</button>";
   }).join("") + "</div>";
   if (items.length > shown.length)
     html += '<button type="button" class="btn morebtn" id="mediaMore">Aur dikhao (' + fmtNum(items.length - shown.length) + " bache hain)</button>";
   html += "</div>";
   v.innerHTML = html;
 
+  v.querySelectorAll("[data-mtype]").forEach(function(b){
+    b.addEventListener("click", function(){
+      S.quick = b.getAttribute("data-mtype");
+      S.mediaType = S.quick;
+      S.chatType = S.quick;
+      S.mediaLimit = 120; S.threadLimit = 400;
+      renderView();
+    });
+  });
   v.querySelectorAll("[data-mf]").forEach(function(b){
     b.addEventListener("click", function(){ S.mediaFilter = b.getAttribute("data-mf"); S.mediaLimit = 120; renderView(); });
+  });
+  var ms = $("mediaSearch");
+  ms.addEventListener("input", function(){
+    S.mediaSearch = ms.value; S.mediaLimit = 120;
+    var pos = ms.selectionStart; renderView();
+    var s2 = $("mediaSearch"); if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
   });
   var more = $("mediaMore");
   if (more) more.addEventListener("click", function(){ S.mediaLimit += 200; renderView(); });
