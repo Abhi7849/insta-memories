@@ -432,7 +432,7 @@
     <div class="hero">
       <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega. <b>Sirf ye dekho</b> filter se sirf text chats, sirf images, sirf videos ya sirf reels alag se bhi dekh sakte ho. Aur <b>search bar</b> me kuch bhi type karo — related saare messages turant aa jayenge. <b>Naye ho?</b> Kisi bhi button par mouse le jao — detail me samjhaya jayega ki click karne par kya hoga.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi bhi button par mouse le jao — detail me samjhaya jayega ki click karne par kya hoga.</p>
     </div>
 
     <div class="drop" id="drop" data-tilt>
@@ -625,8 +625,8 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats (with photos/videos), likes, comments, followers — everything shows by month and year. With the <b>Show only</b> filter you can also see only text chats, only images, only videos or only reels. And with the <b>search bar</b>, type anything and all related messages appear instantly. <b>New here?</b> Move your mouse over any button — it will explain in detail what happens when you click it.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega. <b>Sirf ye dekho</b> filter se sirf text chats, sirf images, sirf videos ya sirf reels alag se bhi dekh sakte ho. Aur <b>search bar</b> me kuch bhi type karo — related saare messages turant aa jayenge. <b>Naye ho?</b> Kisi bhi button par mouse le jao — detail me samjhaya jayega ki click karne par kya hoga.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. <b>New here?</b> Move your mouse over any button — it will explain in detail what happens when you click it.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi bhi button par mouse le jao — detail me samjhaya jayega ki click karne par kya hoga.' },
   dropH: { en: "Drop your Instagram data file here", hi: "Apni Instagram data file yahan daalo" },
   dropP: {
     en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. The file opens right here in your browser; it is not uploaded anywhere.",
@@ -860,8 +860,8 @@ function freshState(){
     period: { year:"all", month:"all" },
     tab: "chats",
     selectedThread: null,
-    quick: "all",           /* all | text | image | video | reel | voice — "Sirf ye dekho" */
-    chatType: "all",
+    quick: "text",          /* all | text | image | video | reel | voice — "Sirf ye dekho"; default sirf real text */
+    chatType: "text",
     chatSearch: "", threadLimit: 400, chatListLimit: 300,
     globalSearch: "", searchLimit: 60, searchSort: "best", searchIndex: null,
     highlightMsg: null, threadRange: null,
@@ -904,9 +904,37 @@ function quickShort(d){
 }
 var TYPE_UNIT = { all: "msg", text: "text", image: "photos", video: "videos", reel: "reels", voice: "voice" };
 function isReelLink(link){ return !!link && /\/reels?\//i.test(link); }
+/* "Real text" matlab insaan ke likhe hue words. Instagram export me kuch
+   messages text jaise dikhte hain par hote system wale hain — "Liked a
+   message", "Reacted ❤️ to your message" — aur kuch sirf emoji wale hote
+   hain (😂😂🔥). Chat default me sirf real text dikhta hai; ye wale aur
+   reel-share/photo/video/voice tabhi dikhte hain jab user khud upar se
+   Sab kuch / Images / Videos / Reels / Voice chune. */
+function isSystemText(text){
+  var s = String(text || "").trim().replace(/\s+/g, " ");
+  if (!s) return false;
+  return /^(you )?liked (a|an|your|the) (message|image|photo|video|reel|post|story|comment|voice message|audio message)\.?$/i.test(s)
+    || /^reacted\b.*\bto (your|a|the) message\.?$/i.test(s)
+    || /^shared (a|an) (reel|post|story|video|photo|profile)\.?$/i.test(s)
+    || /^(this message is no longer available|message unavailable|you unsent a message|.+ unsent a message|deleted message|message deleted)\.?$/i.test(s)
+    || /^(video call|audio call|voice call)( ended| started)?\.?$/i.test(s);
+}
+function isEmojiOnlyText(text){
+  var s = String(text || "").trim();
+  if (!s) return false;
+  /* emoji, jhande, skin-tone, ZWJ, variation selector, keycap aur spaces
+     hata do — kuch bacha to wo real text hai ("ok 👍", "?", ":)" sab bachte
+     hain), kuch na bacha to message sirf emoji tha */
+  var rest = s.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\u200D\uFE0F\u20E3\s]/gu, "");
+  return rest === "";
+}
+function isRealText(m){
+  return !!(m && m.text && String(m.text).trim() &&
+            !isSystemText(m.text) && !isEmojiOnlyText(m.text));
+}
 function msgMatchesType(m, type){
   if (!type || type === "all") return true;
-  if (type === "text") return !!m.text;
+  if (type === "text") return isRealText(m);
   if (type === "image") return m.photos.length > 0;
   if (type === "video") return m.videos.length > 0;
   if (type === "reel") return !!m.share; /* reel/post share — link se reel pehchante hain, baaki shares bhi yahin */
@@ -918,7 +946,7 @@ function msgSubType(m){
   if (m.videos.length) return "video";
   if (m.photos.length) return "image";
   if (m.audio.length) return "voice";
-  return "text";
+  return isRealText(m) ? "text" : "other"; /* liked/emoji-only "text" nahi ginne */
 }
 function setQuick(q, jump){
   S.threadRange = null; S.highlightMsg = null;
@@ -936,7 +964,7 @@ function setQuick(q, jump){
 function quickCounts(){
   var counts = { text: 0, image: 0, video: 0, reel: 0, voice: 0 };
   S.threads.forEach(function(t){
-    t.messages.forEach(function(m){ if (inPeriod(m.ts) && m.text) counts.text++; });
+    t.messages.forEach(function(m){ if (inPeriod(m.ts) && isRealText(m)) counts.text++; });
   });
   galleryItems().forEach(function(it){
     if ((S.period.year !== "all" || S.period.month !== "all") && !inPeriod(it.ts)) return;
@@ -1931,12 +1959,11 @@ function buildSearchIndex(){
   S.threads.forEach(function(t){
     var nameHay = (t.displayName + " " + t.participants.join(" ")).toLowerCase();
     t.messages.forEach(function(m, i){
-      var text = m.text || "";
-      var shareText = m.share ? (m.share.text || "") : "";
-      var shareLink = m.share ? (m.share.link || "") : "";
-      if (!text && !shareText && !shareLink) return;
+      /* search me bhi sirf real text — "Liked a message", sirf-emoji aur
+         reel-share wale msgs search results me bhi nahi aayenge */
+      if (!isRealText(m)) return;
       idx.push({ t: t, i: i, m: m, nameHay: nameHay,
-                 hay: (text + " " + shareText + " " + shareLink).toLowerCase() });
+                 hay: m.text.toLowerCase() });
     });
   });
   S.searchIndex = idx;
@@ -1951,7 +1978,7 @@ function highlightText(text, tokens){
   }).join("");
 }
 function searchSnippet(m, tokens){
-  var src = m.text || (m.share && m.share.text) || (m.share ? L("Shared a reel / post", "Reel / post share kiya") : "");
+  var src = m.text || "";
   var lower = src.toLowerCase(), pos = -1;
   tokens.forEach(function(tok){
     var at = lower.indexOf(tok);
@@ -2024,7 +2051,7 @@ function renderSearchResults(){
     html += '<div class="peoplehits">' + found.people.map(function(t){
       return '<button type="button" class="chipbtn" data-open-thread="' + esc(t.id) + '">' +
         avatarHtml(t.displayName) + esc(t.displayName) +
-        '<span class="cnt">' + fmtNum(t.messages.length) + " msg</span></button>";
+        '<span class="cnt">' + fmtNum(t.messages.filter(isRealText).length) + " text</span></button>";
     }).join("") + "</div>";
   }
   if (results.length){
@@ -2076,13 +2103,23 @@ function openThreadFromSearch(threadId, msgIdx){
   if (!t) return;
   clearGlobalSearch();
   S.period.year = "all"; S.period.month = "all";
-  S.quick = "all"; S.chatType = "all"; S.mediaType = "all";
+  /* search result khulne par bhi sirf real text — liked/emoji/reel wale
+     msgs aas-paas bhi nahi dikhenge */
+  S.quick = "text"; S.chatType = "text"; S.mediaType = "all";
   S.tab = "chats";
   S.selectedThread = threadId;
   S.threadLimit = 400;
   if (msgIdx != null && isFinite(msgIdx)){
     S.highlightMsg = { threadId: threadId, idx: msgIdx };
-    S.threadRange = { start: Math.max(0, msgIdx - 60), end: Math.min(t.messages.length, msgIdx + 61) };
+    /* threadRange filtered (sirf-text) list ki position par hota hai,
+       isliye raw index ko text-list wali position me badlo */
+    var pos = 0, totalText = 0;
+    t.messages.forEach(function(m, i){
+      if (!isRealText(m)) return;
+      if (i < msgIdx) pos++;
+      totalText++;
+    });
+    S.threadRange = { start: Math.max(0, pos - 60), end: Math.min(totalText, pos + 61) };
   } else {
     S.highlightMsg = null; S.threadRange = null;
   }
@@ -2118,7 +2155,8 @@ function threadPeriodStats(t, type){
 }
 function msgPreview(m){
   if (!m) return "";
-  if (m.text) return m.text;
+  if (isRealText(m)) return m.text;
+  if (m.text) return m.text; /* sirf Sab kuch filter me aata hai */
   if (m.photos.length) return "📷 Photo";
   if (m.videos.length) return "🎥 Video";
   if (m.audio.length) return "🎤 Voice note";
@@ -2135,7 +2173,7 @@ function renderChats(v){
     rows = rows.filter(function(r){
       if (r.t.displayName.toLowerCase().indexOf(q) !== -1) return true;
       return r.t.messages.some(function(m){
-        return inPeriod(m.ts) && msgMatchesType(m, S.chatType) && m.text && m.text.toLowerCase().indexOf(q) !== -1;
+        return inPeriod(m.ts) && msgMatchesType(m, S.chatType) && isRealText(m) && m.text.toLowerCase().indexOf(q) !== -1;
       });
     });
   }
@@ -2274,6 +2312,19 @@ function threadHtml(t){
     (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div></div>";
 
   html += '<div class="msgs" id="msgs">';
+  if (S.chatType === "text"){
+    /* naye user ko pata chale ki kuch chhupa hai aur kaise dikhega —
+       msgs khud nahi dikhte, sirf ye ek note line dikhti hai */
+    var hiddenNoise = t.messages.filter(function(m){
+      return inPeriod(m.ts) && !isRealText(m);
+    }).length;
+    if (hiddenNoise > 0)
+      html += '<div class="sysmsg">' + (LANG === "en"
+        ? "Only real text messages are showing — " + fmtNum(hiddenNoise) +
+          " liked / emoji-only / photo / video / reel / voice messages are hidden. Tap Images, Videos, Reels or Voice above to see those, or Everything to see all."
+        : "Sirf real text messages dikh rahe hain — " + fmtNum(hiddenNoise) +
+          " liked / sirf-emoji / photo / video / reel / voice wale msgs chhupe hain. Wo dekhne ke liye upar Images, Videos, Reels ya Voice dabao, ya sab ke liye Sab kuch.") + "</div>";
+  }
   if (!total){
     html += '<div class="empty">' + (LANG === "en"
       ? "Nothing" + (S.chatType !== "all" ? " of this type" : "") + " with " + esc(t.displayName) + " in " + esc(periodLabel()) +
@@ -2322,7 +2373,8 @@ function linkify(text){
 function msgHtml(m, isGroup, idx){
   var me = m.sender && m.sender === S.ownerName;
   var isCall = /call/i.test(m.type || "");
-  if (isCall && !m.text){
+  if (isCall && !isRealText(m)){
+    if ((S.chatType || "all") === "text") return ""; /* text mode me call placeholder bhi nahi */
     var dur = "";
     if (m.callDuration){
       var sec = Number(m.callDuration);
@@ -2352,9 +2404,10 @@ function msgHtml(m, isGroup, idx){
       "</span>";
     if (m.share.text) inner += '<div class="bubble">' + linkify(m.share.text) + "</div>";
   }
-  if (m.text && (ct === "all" || ct === "text")) inner += '<div class="bubble">' + linkify(m.text) + "</div>";
+  if (m.text && (ct === "all" || (ct === "text" && isRealText(m))))
+    inner += '<div class="bubble">' + linkify(m.text) + "</div>";
   if (!inner) inner = '<div class="bubble" style="opacity:.65">Message</div>';
-  if (m.reactions.length){
+  if (m.reactions.length && ct !== "text"){ /* text mode me reaction line bhi chhupi */
     inner += '<div class="react">' + m.reactions.map(function(r){
       return esc(r.reaction) + (r.actor ? " " + esc(r.actor) : "");
     }).join(" · ") + "</div>";
@@ -3376,11 +3429,11 @@ function tipName(el){
 function quickTip(id, inChat){
   var map = {
     all: ["eye", "Everything", "Sab kuch",
-      "Click and everything shows again — text chats, images, videos, reels and voice, nothing hidden.",
-      "Click karte hi sab kuch wapas dikhega — text chats, images, videos, reels aur voice, kuch chhupa nahi rahega."],
-    text: ["chat", "Text chats only", "Sirf text chats",
-      "Only written messages will show. Photos, videos, reels and voice notes will hide until you choose Everything again.",
-      "Sirf likhe hue messages dikhenge. Photos, videos, reels aur voice notes chhup jayenge, jab tak wapas Sab kuch na chuno."],
+      "Click and everything shows — text, photos, videos, reels, voice, and also “Liked a message” and emoji-only messages. Nothing stays hidden. By default chats show only real text, so use this only when you want it all.",
+      "Click karte hi sab kuch dikhega — text, photos, videos, reels, voice, aur “Liked a message” aur sirf-emoji wale msgs bhi. Kuch chhupa nahi rahega. Default me chat me sirf real text dikhta hai, ye tabhi dabao jab sab dekhna ho."],
+    text: ["chat", "Text chats only (default)", "Sirf text chats (default)",
+      "This is the default: only real written messages show. “Liked a message”, emoji-only messages, reel shares, photos, videos and voice notes stay hidden until you tap Images, Videos, Reels, Voice or Everything above.",
+      "Ye default hai: sirf real likhe hue messages dikhenge. “Liked a message”, sirf-emoji wale msgs, reel share, photos, videos aur voice notes chhupe rahenge, jab tak upar Images, Videos, Reels, Voice ya Sab kuch na dabao."],
     image: ["image", "Images only", "Sirf images",
       "Only photos/images will show, from all chats and posts of the selected month/year. Tap any photo to see it big.",
       "Sirf photos/images dikhengi, chune hue month/year ki saari chats aur posts se. Kisi photo par tap karte hi badi dikhegi."],
@@ -3510,8 +3563,8 @@ function tipFor(el){
     "Click karte hi ye badi photo/video band ho jayegi aur tum chat ya gallery par wapas aa jaoge.");
   /* ---- search ---- */
   if (id === "globalSearch") return T("search", "Search all messages", "Saare messages search karo",
-    "Type any word — a name, a topic, anything — and every related message from <b>all chats and all time</b> appears below as you type. Tap a result to jump straight to that message in its chat. Press Enter to open the first result.",
-    "Koi bhi word type karo — naam, topic, kuch bhi — aur <b>saari chats, pure time</b> ke related messages type karte hi neeche aa jayenge. Kisi result par tap karte hi wahi message uski chat me khul jayega. Enter dabane se pehla result khulega.");
+    "Type any word — a name, a topic, anything — and every related <b>text</b> message from <b>all chats and all time</b> appears below as you type. “Liked a message”, emoji-only and reel-share messages never appear in search. Tap a result to jump straight to that message in its chat. Press Enter to open the first result.",
+    "Koi bhi word type karo — naam, topic, kuch bhi — aur <b>saari chats, pure time</b> ke related <b>text</b> messages type karte hi neeche aa jayenge. “Liked a message”, sirf-emoji aur reel-share wale msgs search me kabhi nahi aayenge. Kisi result par tap karte hi wahi message uski chat me khul jayega. Enter dabane se pehla result khulega.");
   if (id === "searchClear") return T("x", "Clear search", "Search saaf karo",
     "Click and the search text and results clear, and the normal chats view comes back.",
     "Click karte hi search wala text aur results saaf ho jayenge, aur normal chats view wapas aa jayega.");
@@ -3565,8 +3618,8 @@ function tipFor(el){
       "Ye poore page ka time control karta hai: month aur year chuno, chats, media, likes aur timeline sab sirf usi period ke dikhenge. <b>All time</b> me sab kuch dikhta hai.");
   if (el.classList && el.classList.contains("lab") && el.closest(".quickbar"))
     return T("filter", "Show only… filter", "Sirf ye dekho… filter",
-      "These buttons filter by type: only text chats, only images, only videos, only reels or only voice. The number on each button is how many there are in the selected period.",
-      "Ye buttons type ke hisaab se filter karte hain: sirf text chats, sirf images, sirf videos, sirf reels ya sirf voice. Har button par wala number batata hai chune hue period me kitne hain.");
+      "These buttons filter by type. Chats show only real text by default — “Liked a message”, emoji-only and reel-share messages stay hidden. Tap Images, Videos, Reels or Voice to see those instead. The number on each button is how many there are in the selected period.",
+      "Ye buttons type ke hisaab se filter karte hain. Chat me by default sirf real text dikhta hai — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rehte hain. Wo dekhne ke liye Images, Videos, Reels ya Voice dabao. Har button par wala number batata hai chune hue period me kitne hain.");
   /* ---- quick filter + chat type + media type ---- */
   if (el.hasAttribute && el.hasAttribute("data-quick"))
     return quickTip(el.getAttribute("data-quick"), false);
@@ -3580,8 +3633,8 @@ function tipFor(el){
   if (el.hasAttribute && el.hasAttribute("data-tab")){
     var tabs = {
       chats: ["chat", "Chats", "Chats",
-        "All your conversations, person by person. Tap a name to open that chat with photos, videos, reels and voice notes inside.",
-        "Tumhari saari baatcheet, ek-ek insaan ke hisaab se. Naam par tap karte hi uski chat khulegi, andar photos, videos, reels aur voice notes ke saath."],
+        "All your conversations, person by person. Tap a name to open that chat — by default only real text messages show inside (“Liked a message”, emoji-only and reel-share messages stay hidden). Use the filter above for images, videos, reels or voice.",
+        "Tumhari saari baatcheet, ek-ek insaan ke hisaab se. Naam par tap karte hi uski chat khulegi — andar by default sirf real text messages dikhenge (“Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge). Images, videos, reels ya voice ke liye upar wala filter dabao."],
       overview: ["eye", "Overview", "Overview",
         "A summary: total messages, people, images, videos, reels, likes — plus activity by year and who you chatted with most.",
         "Ek summary: kul messages, log, images, videos, reels, likes — saath me saal ke hisaab se activity aur sabse zyada chat kiske saath hui."],
@@ -3628,8 +3681,8 @@ function tipFor(el){
   if (el.hasAttribute && el.hasAttribute("data-open-thread"))
     return T("chat", name ? "Open " + esc(name) + "'s chat" : "Open chat",
              name ? esc(name) + " ki chat kholo" : "Chat kholo",
-      "Click and the full chat opens — all messages with photos, videos, reels and voice notes, in the selected period.",
-      "Click karte hi poori chat khul jayegi — saare messages photos, videos, reels aur voice notes ke saath, chune hue period me.");
+      "Click and the chat opens with only real text messages — “Liked a message”, emoji-only and reel-share messages stay hidden. Use the filter above if you want images, videos, reels or voice.",
+      "Click karte hi chat sirf real text messages ke saath khulegi — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Images, videos, reels ya voice chahiye to upar wala filter dabao.");
   if (el.hasAttribute && el.hasAttribute("data-thread"))
     return T("chat", name ? esc(name) + " — open chat" : "Open chat",
              name ? esc(name) + " — chat kholo" : "Chat kholo",
