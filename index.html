@@ -280,12 +280,13 @@
   .fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:640px){.fb-grid{grid-template-columns:1fr}}
   .fb-field label{display:block;font-weight:800;font-size:13.5px;margin-bottom:6px}
-  .fb-field select,.fb-field textarea,.fb-preview{
+  .fb-field select,.fb-field textarea,.fb-field input[type="text"],.fb-preview{
     width:100%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);
     border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.55;font-family:inherit}
   .fb-field textarea{min-height:92px;resize:vertical}
-  .fb-field select{min-height:46px}
-  .fb-field select:focus,.fb-field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .fb-field select,.fb-field input[type="text"]{min-height:46px}
+  .fb-field select:focus,.fb-field textarea:focus,.fb-field input[type="text"]:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .fb-namefield{margin-top:14px}
   .fb-previewlab{font-weight:800;font-size:13.5px;margin:14px 0 6px}
   .fb-preview{min-height:118px;resize:vertical;background:#000;color:var(--muted)}
   .fb-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -295,6 +296,64 @@
   .fb-msg.on{display:block}
   .fb-msg.ok{background:#123528;color:#8fe3bb;border:1px solid #1f5c40}
   .fb-msg.err{background:#3a171d;color:#ffb4b4;border:1px solid #5c2430}
+
+  /* Feedbacks — kisne kya feedback diya (Feedback ke andar hi) */
+  .fbs-wrap{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+  .fbs-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .fbs-head h4{margin:0;font-size:18px;flex:1;min-width:180px}
+  .fbs-count{background:var(--grad);color:#fff;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:800;white-space:nowrap}
+  .fbs-sub{color:var(--muted);font-size:13.5px;line-height:1.65;margin:8px 0 0}
+  .fbs-sub b{color:var(--ink)}
+  .fbs-public{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+    margin-top:13px;background:var(--panel2);color:var(--ink);border:1px solid #3a3a3a;
+    border-radius:12px;padding:13px 16px;font-weight:800;font-size:14.5px;min-height:50px;text-align:center}
+  .fbs-public:hover{background:#363636;text-decoration:none}
+  .fbs-public .fbs-ghstars{color:#ffc531;font-size:16px}
+  .fbs-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .fbs-stat{background:#111;border:1px solid var(--line);border-radius:12px;padding:11px 12px;text-align:center;min-width:0}
+  .fbs-stat .v{font-size:20px;font-weight:800;line-height:1.2}
+  .fbs-stat .v .gold{color:#ffc531}
+  .fbs-stat .k{color:var(--muted);font-size:11.8px;font-weight:700;line-height:1.4;margin-top:2px}
+  .fbs-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  .fbs-filters .chipbtn .cnt{opacity:.7;font-weight:700;margin-left:5px;font-size:12px}
+  .fbs-list{margin-top:8px}
+  .fbs-card{display:flex;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+  .fbs-card:last-child{border-bottom:none}
+  .fbs-card .avatar{width:46px;height:46px;font-size:18px}
+  .fbs-main{flex:1;min-width:0}
+  .fbs-namerow{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .fbs-name{font-weight:800;font-size:15.5px;word-break:break-word}
+  .fbs-when{color:var(--muted);font-size:12px;font-weight:700}
+  .fbs-stars{color:#ffc531;font-size:16px;letter-spacing:2px;margin-top:2px}
+  .fbs-stars .off{color:#4a4457}
+  .fbs-stars .fbs-ratingnum{color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:0;margin-left:4px}
+  .fbs-text{font-size:14.5px;line-height:1.6;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+  .fbs-text .fbs-lab{color:var(--muted);font-weight:800}
+  .fbs-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .fbs-tag{background:var(--chip);border:1px solid var(--line);border-radius:99px;
+    padding:3px 11px;font-size:12px;font-weight:800;color:var(--muted)}
+  .fbs-tag.happy{background:#123528;color:#8fe3bb;border-color:#1f5c40}
+  .fbs-tag.unhappy{background:#3a171d;color:#ffb4b4;border-color:#5c2430}
+  .fbs-tag.help{background:#33270e;color:#ffd98a;border-color:#5c4718}
+  .fbs-remove{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel2);color:var(--muted);font-size:15px;font-weight:800}
+  .fbs-remove:hover{color:#ff5c6c;border-color:#5c2430}
+  .fbs-via{color:var(--muted);font-size:12px;font-weight:700;line-height:1.55;margin-top:7px}
+  .fbs-publicbox{background:#111;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:13px}
+  .fbs-publicbox .fbs-pubhead{font-weight:800;font-size:14.5px}
+  .fbs-publicbox p{color:var(--muted);font-size:13.5px;line-height:1.65;margin:6px 0 0}
+  .fbs-publicbox p b{color:var(--ink)}
+  .fbs-localhead{font-weight:800;font-size:15.5px;margin:18px 0 2px}
+  .fbs-empty{text-align:center;color:var(--muted);padding:26px 14px 10px;line-height:1.65;font-size:14.5px}
+  .fbs-empty .fbs-empty-star{font-size:38px;color:#4a4457;line-height:1;display:block;margin-bottom:9px}
+  .fbs-empty b{color:var(--ink)}
+  @media (max-width:560px){
+    .fbs-stats{gap:7px}
+    .fbs-stat{padding:9px 6px}
+    .fbs-stat .v{font-size:17px}
+    .fbs-card{gap:10px}
+    .fbs-card .avatar{width:40px;height:40px;font-size:16px}
+  }
 
   /* chats */
   .chatgrid{display:grid;grid-template-columns:340px 1fr;gap:14px;align-items:start}
@@ -895,7 +954,7 @@
     <div class="hero">
       <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
       <button type="button" class="feedback-cta landing-feedback" id="landingFeedbackBtn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffc531" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
         <span data-i18n="feedbackCta">Review / Feedback — rating do, help ya naya idea batao</span>
@@ -1212,8 +1271,8 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat. <b>Most accurate:</b> at the start, select <b>both the JSON and HTML</b> files together — whatever one misses, the other fills in. Only JSON or only HTML also works fine.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega. <b>Sabse accurate:</b> starting me <b>JSON + HTML dono</b> files select karo — jo ek me miss ho, wo dusri se aa jayega. Sirf JSON ya sirf HTML bhi bilkul chalega.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas — and inside it, the <b>Feedbacks</b> section shows who gave what feedback. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat. <b>Most accurate:</b> at the start, select <b>both the JSON and HTML</b> files together — whatever one misses, the other fills in. Only JSON or only HTML also works fine.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye, aur usi ke andar <b>Feedbacks</b> section me dikhega kisne kya feedback diya. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega. <b>Sabse accurate:</b> starting me <b>JSON + HTML dono</b> files select karo — jo ek me miss ho, wo dusri se aa jayega. Sirf JSON ya sirf HTML bhi bilkul chalega.' },
   feedbackCta: {
     en: "Review / Feedback — give stars, ask for help, share an upgrade idea",
     hi: "Review / Feedback — rating do, help ya naya idea batao" },
@@ -5810,6 +5869,10 @@ function tipKey(el){
   if ((v = attr("data-ovfilter")) != null) return "ovfilter:" + v;
   if (attr("data-feedback-open") != null) return "feedback-open";
   if (attr("data-fb-happy") != null) return "fb-happy";
+  if (attr("data-fb-all") != null) return "fb-all";
+  if (attr("data-fb-name") != null) return "fb-name";
+  if ((v = attr("data-fbs-filter")) != null) return "fbs-filter:" + v;
+  if (attr("data-fbs-remove") != null) return "fbs-remove";
   if (attr("data-open-thread") != null) return "open-thread";
   if (attr("data-thread") != null) return "open-chat";
   if (attr("data-year") != null) return "year";
@@ -5928,24 +5991,38 @@ var SHORT_TIPS = {
                 "Saari photos, videos, reels aur voice ek gallery me."],
   "tab:files": ["Every file in your export. Tap one to peek inside.",
                 "Export ki har file. Tap karke andar jhaank sakte ho."],
-  "tab:feedback": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
-                   "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
-  "more:feedback": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
-                    "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
-  "feedback-open": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
-                    "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
+  "tab:feedback": ["Stars, happy with service?, your suggestion, and the Feedbacks list — who gave what feedback. Opens only the feedback screen.",
+                   "Stars, service se happy ho?, tumhara suggestion, aur Feedbacks list — kisne kya feedback diya. Sirf feedback screen khulegi."],
+  "more:feedback": ["Stars, happy with service?, your suggestion, and the Feedbacks list — who gave what feedback. Opens only the feedback screen.",
+                    "Stars, service se happy ho?, tumhara suggestion, aur Feedbacks list — kisne kya feedback diya. Sirf feedback screen khulegi."],
+  "feedback-open": ["Stars, happy with service?, your suggestion, and the Feedbacks list — who gave what feedback. Opens only the feedback screen.",
+                    "Stars, service se happy ho?, tumhara suggestion, aur Feedbacks list — kisne kya feedback diya. Sirf feedback screen khulegi."],
   "fb-happy": ["Tell us if you are happy with the service. Tap again to remove.",
                "Batao service se happy ho ya nahi. Dobara dabane se hat jayega."],
+  "fb-all": ["Opens the public Feedbacks list on GitHub in a new tab — who sent feedback, when, their stars and what they wrote.",
+             "GitHub par public Feedbacks list naye tab me khulegi — kisne feedback bheja, kab, kitne stars aur kya likha."],
+  "fb-name": ["Optional. This name shows in the Feedbacks list below, so everyone can see who gave the feedback.",
+              "Optional hai. Ye naam neeche Feedbacks list me dikhega, taaki pata chale feedback kisne diya."],
+  "fbs-filter:all": ["All feedbacks given from this device, newest first.",
+                     "Is device se diye gaye saare feedbacks, naya sabse upar."],
+  "fbs-filter:five": ["Only 5-star feedbacks.", "Sirf 5-star wale feedbacks."],
+  "fbs-filter:happy": ["Only feedbacks from people happy with the service.",
+                       "Sirf unke feedbacks jo service se happy hain."],
+  "fbs-filter:suggestion": ["Only feedbacks with a suggestion / update idea.",
+                            "Sirf suggestion / update idea wale feedbacks."],
+  "fbs-filter:help": ["Only feedbacks asking for help.", "Sirf help maangne wale feedbacks."],
+  "fbs-remove": ["Removes this feedback from the list on this device only.",
+                 "Ye feedback sirf is device ki list se hat jayega."],
   "id:navBack": ["Back to the previous screen — like a browser back button.",
                  "Pichli screen par wapas — browser ke back button jaisa."],
   "id:navForward": ["Forward again, after going back.",
                     "Back ke baad phir aage wali screen par."],
   "id:navRefresh": ["Reloads only this screen. Your loaded data stays — the file will not be asked again.",
                     "Sirf ye screen dobara load hogi. Khula data waisa hi rahega — file dobara nahi maangegi."],
-  "id:landingFeedbackBtn": ["Jump to the feedback form: stars, happy with service?, suggestion.",
-                            "Seedha feedback form par: stars, service se happy ho?, suggestion."],
-  "id:profileFeedbackBtn": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
-                            "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
+  "id:landingFeedbackBtn": ["Jump to the feedback form: stars, happy with service?, suggestion — and the Feedbacks list below it.",
+                            "Seedha feedback form par: stars, service se happy ho?, suggestion — aur neeche Feedbacks list."],
+  "id:profileFeedbackBtn": ["Stars, happy with service?, your suggestion, and the Feedbacks list — who gave what feedback. Opens only the feedback screen.",
+                            "Stars, service se happy ho?, tumhara suggestion, aur Feedbacks list — kisne kya feedback diya. Sirf feedback screen khulegi."],
   "id:homeLogoBtn": ["Back to the full home page — profile, stories, everything.",
                      "Poore home page par wapas — profile, stories, sab kuch."],
   "id:topHomeBtn": ["Back to the full home page — profile, stories, everything.",
@@ -6086,8 +6163,24 @@ function wireHoverTips(){
    khol sakte ho (title/body pehle se bhara milega; wahan Submit
    dabane par hi feedback jayega). Chats/personal data isme kabhi
    shamil nahi hota — preview me jo dikhta hai, bas wahi jayega. */
-var FB = { rating: 0, happy: "", help: "none", helpDetail: "", idea: "" };
+var FB = { rating: 0, happy: "", help: "none", helpDetail: "", idea: "", name: "" };
 var FB_GITHUB_ISSUE = "https://github.com/Abhi7849/insta-memories/issues/new";
+/* Saare public feedbacks yahi dikhte hain: GitHub issue se bheja gaya
+   feedback is list me bhejnewale ke GitHub username + date ke saath aata
+   hai. Page ka koi server nahi hai aur CSP (connect-src 'none') page ko
+   internet se kuch laane bhi nahi deta, isliye dusron ke feedbacks page
+   ke andar apne aap nahi aa sakte — public list GitHub par hai. */
+var FB_GITHUB_ISSUES = "https://github.com/Abhi7849/insta-memories/issues";
+/* Is device se diye gaye feedbacks — Feedbacks section me naam, stars,
+   happy, suggestion sab ke saath turant dikhte hain. Sirf page khule
+   rehne tak (memory me); kuch save/upload nahi hota. */
+var FB_GIVEN = [];
+var FB_FILTER = "all";
+/* Public list ka snapshot build ke time check karke yahan likha jata hai
+   (page live internet se kuch nahi laata). 12 Dec 2026 ko GitHub par
+   check kiya: abhi tak koi public feedback nahi aaya tha. Naya feedback
+   aane par wo upar wale GitHub button se turant dikhega. */
+var FB_PUBLIC_CHECKED = "12 Dec 2026";
 function fbHelpOptions(){
   return [
     { id: "none",  lab: L("No help needed — just a review / idea", "Help nahi chahiye — sirf review / idea hai") },
@@ -6110,10 +6203,14 @@ function fbText(){
     : L("Not rated", "Rating nahi di");
   var helpLab = fbHelpOptions().filter(function(o){ return o.id === FB.help; })[0];
   var lines = [
-    L("Insta Memories — Review / Feedback", "Insta Memories — Review / Feedback"),
+    L("Insta Memories — Review / Feedback", "Insta Memories — Review / Feedback")
+  ];
+  if (FB.name.trim())
+    lines.push(L("Name / username: ", "Naam / username: ") + FB.name.trim());
+  lines.push(
     L("Rating: ", "Rating: ") + stars,
     L("Help needed: ", "Help chahiye: ") + (helpLab ? helpLab.lab : FB.help)
-  ];
+  );
   if (FB.happy)
     lines.push(L("Happy with service: ", "Service se happy: ") +
       (FB.happy === "yes" ? L("Yes, happy", "Haan, happy hu")
@@ -6127,6 +6224,178 @@ function fbText(){
 }
 function fbIsEmpty(){
   return !FB.rating && !FB.happy && !FB.helpDetail.trim() && !FB.idea.trim() && FB.help === "none";
+}
+function fbHappyLabel(id){
+  return id === "yes" ? "😊 " + L("Happy with service", "Service se happy")
+       : id === "okay" ? "😐 " + L("Okay with service", "Service theek-thaak")
+       : id === "no" ? "😞 " + L("Not happy with service", "Service se happy nahi")
+       : "";
+}
+function fbStarsHtml(rating){
+  if (!rating)
+    return '<div class="fbs-stars"><span class="off">☆☆☆☆☆</span>' +
+      '<span class="fbs-ratingnum">' + esc(L("No rating", "Rating nahi di")) + "</span></div>";
+  return '<div class="fbs-stars" aria-label="' + rating + ' / 5">' +
+    "★★★★★".slice(0, rating) + '<span class="off">' + "☆☆☆☆☆".slice(0, 5 - rating) + "</span>" +
+    '<span class="fbs-ratingnum">' + rating + "/5 — " + esc(fbRatingLabel(rating)) + "</span></div>";
+}
+function fbFilterDefs(){
+  return [
+    { id: "all",        lab: L("All feedbacks", "Saare feedbacks"),
+      match: function(){ return true; } },
+    { id: "five",       lab: "★ 5",
+      match: function(e){ return e.rating === 5; } },
+    { id: "happy",      lab: "😊 " + L("Happy", "Happy"),
+      match: function(e){ return e.happy === "yes"; } },
+    { id: "suggestion", lab: L("Suggestions", "Suggestions"),
+      match: function(e){ return !!e.idea.trim(); } },
+    { id: "help",       lab: L("Help needed", "Help chahiye"),
+      match: function(e){ return e.help !== "none" || !!e.helpDetail.trim(); } }
+  ];
+}
+function feedbacksInnerHtml(){
+  var defs = fbFilterDefs();
+  var active = defs.filter(function(d){ return d.id === FB_FILTER; })[0] || defs[0];
+  var shown = FB_GIVEN.filter(active.match);
+  var rated = FB_GIVEN.filter(function(e){ return e.rating > 0; });
+  var avg = rated.length
+    ? (rated.reduce(function(s, e){ return s + e.rating; }, 0) / rated.length) : 0;
+  var happyCount = FB_GIVEN.filter(function(e){ return e.happy === "yes"; }).length;
+
+  var list;
+  if (!FB_GIVEN.length){
+    list = '<div class="fbs-empty"><span class="fbs-empty-star" aria-hidden="true">☆</span>' +
+      L("<b>No feedback here yet.</b><br>Give the first feedback above — your name, stars, happy with service and suggestion will show right here in this list. Feedback sent through the GitHub issue appears in the public list above with the sender's GitHub username and date.",
+        "<b>Abhi yahan koi feedback nahi hai.</b><br>Upar pehla feedback do — tumhara naam, stars, service se happy ho ya nahi aur suggestion, sab isi list me dikhega. GitHub issue se bheja gaya feedback upar wali public list me bhejnewale ke GitHub username aur date ke saath aata hai.") +
+      "</div>";
+  } else if (!shown.length){
+    list = '<div class="fbs-empty">' +
+      esc(L("No feedback matches this filter. Tap “All feedbacks” to see everyone.",
+            "Is filter me koi feedback nahi hai. Saare dekhne ke liye “Saare feedbacks” dabao.")) +
+      "</div>";
+  } else {
+    list = shown.map(function(e){
+      var name = e.name.trim() || L("Anonymous", "Naam nahi diya");
+      var helpLab = fbHelpOptions().filter(function(o){ return o.id === e.help; })[0];
+      var tags = "";
+      if (e.happy)
+        tags += '<span class="fbs-tag ' + (e.happy === "yes" ? "happy" : e.happy === "no" ? "unhappy" : "") + '">' +
+          esc(fbHappyLabel(e.happy)) + "</span>";
+      if (e.help !== "none")
+        tags += '<span class="fbs-tag help">' +
+          esc(L("Help: ", "Help: ") + (helpLab ? helpLab.lab : e.help)) + "</span>";
+      return '<article class="fbs-card">' +
+        avatarHtml(e.name.trim() || "?") +
+        '<div class="fbs-main">' +
+          '<div class="fbs-namerow"><span class="fbs-name">' + esc(name) + "</span>" +
+            '<span class="fbs-when">' + esc(fmtDateTime(e.at)) + "</span></div>" +
+          fbStarsHtml(e.rating) +
+          (e.idea.trim()
+            ? '<div class="fbs-text"><span class="fbs-lab">' +
+              esc(L("Suggestion: ", "Suggestion: ")) + "</span>" + esc(e.idea.trim()) + "</div>"
+            : "") +
+          (e.helpDetail.trim()
+            ? '<div class="fbs-text"><span class="fbs-lab">' +
+              esc(L("Help detail: ", "Help ki detail: ")) + "</span>" + esc(e.helpDetail.trim()) + "</div>"
+            : "") +
+          (tags ? '<div class="fbs-tags">' + tags + "</div>" : "") +
+          '<div class="fbs-via">' + esc(e.via === "github"
+            ? L("Opened on GitHub to send — it joins the public list once Submit is pressed there.",
+                "GitHub par bhejne ke liye khola gaya — wahan Submit dabane par public list me aa jayega.")
+            : L("Copied from this device.", "Is device se copy kiya gaya.")) + "</div>" +
+        "</div>" +
+        '<button type="button" class="fbs-remove" data-fbs-remove="' + e.id + '" aria-label="' +
+          esc(L("Remove this feedback from the list", "Ye feedback list se hatao")) + '">✕</button>' +
+      "</article>";
+    }).join("");
+  }
+
+  return '<div class="fbs-head"><h4>💬 ' +
+      esc(L("Feedbacks — who gave what feedback", "Feedbacks — kisne kya feedback diya")) + "</h4>" +
+      '<span class="fbs-count">' +
+        esc(L("From this device: ", "Is device se: ")) + FB_GIVEN.length + "</span></div>" +
+    '<div class="fbs-publicbox">' +
+      '<div class="fbs-pubhead">🌍 ' +
+        esc(L("Public feedbacks — sent by everyone", "Public feedbacks — sabke bheje hue")) + "</div>" +
+      "<p>" + L(
+        "Feedback sent through the <b>GitHub issue</b> button above goes to the <b>public list</b> — there you can see <b>who</b> sent it (GitHub username), <b>when</b>, their <b>stars</b>, whether they are <b>happy with the service</b>, and <b>what suggestion / help</b> they wrote. Checked on <b>" + FB_PUBLIC_CHECKED + "</b>: <b>no public feedback yet</b> — the first one sent will appear there. This page itself loads nothing from the internet (your chats stay private), so the latest public feedbacks open on GitHub:",
+        "Upar wale <b>GitHub issue</b> button se bheja gaya feedback <b>public list</b> me jata hai — wahan dikhta hai <b>kisne</b> bheja (GitHub username), <b>kab</b> bheja, kitne <b>stars</b> diye, <b>service se happy</b> hai ya nahi, aur <b>kya suggestion / help</b> likha. <b>" + FB_PUBLIC_CHECKED + "</b> ko check kiya: <b>abhi tak koi public feedback nahi aaya</b> — pehla bheja gaya feedback wahi dikhega. Ye page khud internet se kuch nahi laata (tumhari chats private rehti hain), isliye sabse naye public feedbacks GitHub par khulte hain:") + "</p>" +
+      '<a class="fbs-public" data-fb-all target="_blank" rel="noreferrer" href="' +
+        esc(FB_GITHUB_ISSUES) + '"><span class="fbs-ghstars" aria-hidden="true">★</span>' +
+        esc(L("See all public feedbacks — who gave what ↗",
+              "Saare public feedbacks dekho — kisne kya diya ↗")) + "</a>" +
+    "</div>" +
+    '<div class="fbs-localhead">📱 ' +
+      esc(L("Feedbacks given from this device", "Is device se diye gaye feedbacks")) + "</div>" +
+    '<p class="fbs-sub">' + L(
+      "Feedback you copy or open on GitHub from <b>this device</b> shows in this list right away — name, date, stars, happy with service and suggestion. This page has no server, so this list stays only while the page is open; nothing is saved or uploaded.",
+      "<b>Is device</b> se jo feedback tum copy karoge ya GitHub par khologe, wo isi list me turant dikhega — naam, date, stars, service se happy ho ya nahi aur suggestion ke saath. Is page ka koi server nahi hai, isliye ye list sirf page khule rehne tak rehti hai; kuch save ya upload nahi hota.") + "</p>" +
+    '<div class="fbs-stats">' +
+      '<div class="fbs-stat"><div class="v">' + FB_GIVEN.length + '</div><div class="k">' +
+        esc(L("Feedbacks from this device", "Is device se feedbacks")) + "</div></div>" +
+      '<div class="fbs-stat"><div class="v">' +
+        (avg ? '<span class="gold">★</span> ' + avg.toFixed(1) : "—") + '</div><div class="k">' +
+        esc(L("Average rating", "Average rating")) + "</div></div>" +
+      '<div class="fbs-stat"><div class="v">😊 ' + happyCount + '</div><div class="k">' +
+        esc(L("Happy with service", "Service se happy")) + "</div></div>" +
+    "</div>" +
+    '<div class="fbs-filters" role="group" aria-label="' +
+      esc(L("Filter feedbacks", "Feedbacks filter karo")) + '">' +
+      defs.map(function(d){
+        var c = FB_GIVEN.filter(d.match).length;
+        return '<button type="button" class="chipbtn' + (FB_FILTER === d.id ? " on" : "") +
+          '" data-fbs-filter="' + d.id + '" aria-pressed="' +
+          (FB_FILTER === d.id ? "true" : "false") + '">' + esc(d.lab) +
+          '<span class="cnt">' + c + "</span></button>";
+      }).join("") +
+    "</div>" +
+    '<div class="fbs-list">' + list + "</div>";
+}
+function feedbacksHtml(){
+  return '<div class="fbs-wrap" data-fbs>' + feedbacksInnerHtml() + "</div>";
+}
+function wireFeedbacksList(root){
+  if (!root) return;
+  root.querySelectorAll("[data-fbs-filter]").forEach(function(b){
+    b.addEventListener("click", function(){
+      FB_FILTER = b.getAttribute("data-fbs-filter");
+      fbSyncFeedbacks();
+    });
+  });
+  root.querySelectorAll("[data-fbs-remove]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = Number(b.getAttribute("data-fbs-remove"));
+      FB_GIVEN = FB_GIVEN.filter(function(e){ return e.id !== id; });
+      fbSyncFeedbacks();
+    });
+  });
+}
+function fbSyncFeedbacks(){
+  document.querySelectorAll("[data-fbs]").forEach(function(el){
+    el.innerHTML = feedbacksInnerHtml();
+    wireFeedbacksList(el);
+  });
+}
+/* Copy / GitHub dabate hi feedback Feedbacks list me naam ke saath aa jata
+   hai. Wahi feedback dobara copy/GitHub ho to duplicate nahi banta. */
+function fbAddGiven(via){
+  if (fbIsEmpty()) return;
+  var sig = fbText();
+  var existing = FB_GIVEN.filter(function(e){ return e.sig === sig; })[0];
+  if (existing){
+    existing.via = via;
+    existing.at = Date.now();
+    FB_GIVEN = [existing].concat(FB_GIVEN.filter(function(e){ return e !== existing; }));
+  } else {
+    FB_GIVEN.unshift({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      sig: sig, via: via, at: Date.now(),
+      name: FB.name, rating: FB.rating, happy: FB.happy,
+      help: FB.help, helpDetail: FB.helpDetail, idea: FB.idea
+    });
+  }
+  FB_FILTER = "all";
+  fbSyncFeedbacks();
 }
 function feedbackHtml(){
   var stars = [1, 2, 3, 4, 5].map(function(n){
@@ -6178,6 +6447,13 @@ function feedbackHtml(){
                 "Example: ZIP khul rahi hai par ek chat nahi mil rahi…")) + '">' +
           esc(FB.helpDetail) + "</textarea></div>" +
     "</div>" +
+    /* 5) naam — Feedbacks list me yehi naam dikhega ki kisne diya */
+    '<div class="fb-field fb-namefield"><label>' +
+      esc(L("Your name / username (optional) — this name shows in the Feedbacks list below",
+            "Tumhara naam / username (optional) — neeche Feedbacks list me yehi naam dikhega")) + "</label>" +
+      '<input type="text" data-fb-name maxlength="60" autocomplete="off" placeholder="' +
+        esc(L("Example: Rahul / @rahul_fr7", "Example: Rahul / @rahul_fr7")) +
+        '" value="' + esc(FB.name) + '"></div>' +
     '<p class="fb-note">' + L(
       "<b>Please note:</b> this page has no server, so nothing is sent from here automatically and there is no Submit button on this page. Copy your feedback and send it anywhere you like, or open a GitHub issue — it opens in a new tab with your feedback already filled in, and it is sent only when you press Submit there (a GitHub account is needed for that). Your chats and personal data are never included; only what you see in the preview below goes. Please do not write personal chat details in the feedback.",
       "<b>Dhyaan do:</b> is page ka koi server nahi hai, isliye yahan se kuch bhi apne aap nahi jata aur is page par Submit button bhi nahi hai. Feedback copy karke jahan chaho bhej do, ya GitHub issue kholo — wo naye tab me tumhara feedback pehle se bhara hua khulega, aur wahan Submit dabane par hi jayega (uske liye GitHub account chahiye). Tumhari chats aur personal data isme kabhi shamil nahi hota; neeche preview me jo dikhta hai, bas wahi jayega. Feedback me personal chat ki baatein mat likho.") + "</p>" +
@@ -6195,6 +6471,8 @@ function feedbackHtml(){
         esc(L("Clear", "Saaf karo")) + "</button>" +
     "</div>" +
     '<div class="fb-msg" data-fb-msg role="alert"></div>' +
+    /* 6) Feedbacks — kisne kya feedback diya, Feedback ke andar hi */
+    feedbacksHtml() +
   "</section>";
 }
 function fbSync(){
@@ -6229,6 +6507,8 @@ function fbSync(){
     if (hd && hd.value !== FB.helpDetail && document.activeElement !== hd) hd.value = FB.helpDetail;
     var idEl = sec.querySelector("[data-fb-idea]");
     if (idEl && idEl.value !== FB.idea && document.activeElement !== idEl) idEl.value = FB.idea;
+    var nmEl = sec.querySelector("[data-fb-name]");
+    if (nmEl && nmEl.value !== FB.name && document.activeElement !== nmEl) nmEl.value = FB.name;
   });
 }
 function fbShowMsg(sec, text, ok){
@@ -6264,6 +6544,9 @@ function wireFeedback(root){
     if (hd) hd.addEventListener("input", function(){ FB.helpDetail = hd.value; fbSync(); });
     var idEl = sec.querySelector("[data-fb-idea]");
     if (idEl) idEl.addEventListener("input", function(){ FB.idea = idEl.value; fbSync(); });
+    var nmEl = sec.querySelector("[data-fb-name]");
+    if (nmEl) nmEl.addEventListener("input", function(){ FB.name = nmEl.value; fbSync(); });
+    wireFeedbacksList(sec);
     var copyBtn = sec.querySelector("[data-fb-copy]");
     if (copyBtn) copyBtn.addEventListener("click", function(){
       if (fbIsEmpty()){
@@ -6273,8 +6556,9 @@ function wireFeedback(root){
       }
       var text = fbText();
       function done(){
-        fbShowMsg(sec, L("Feedback copied. Paste it anywhere — WhatsApp, Instagram, GitHub, wherever you like.",
-                         "Feedback copy ho gaya. Jahan chaho paste kar do — WhatsApp, Instagram, GitHub, kahin bhi."), true);
+        fbAddGiven("copy");
+        fbShowMsg(sec, L("Feedback copied — and added to the Feedbacks list below with your name. Paste it anywhere — WhatsApp, Instagram, GitHub, wherever you like.",
+                         "Feedback copy ho gaya — aur neeche Feedbacks list me tumhare naam ke saath add bhi ho gaya. Jahan chaho paste kar do — WhatsApp, Instagram, GitHub, kahin bhi."), true);
       }
       function fallback(){
         var prev = sec.querySelector("[data-fb-preview]");
@@ -6296,13 +6580,14 @@ function wireFeedback(root){
         fbShowMsg(sec, L("First give a rating or write something — then open the GitHub issue.",
                          "Pehle rating do ya kuch likho — phir GitHub issue kholo."), false);
       } else {
-        fbShowMsg(sec, L("GitHub is opening in a new tab with your feedback filled in. Press Submit there to send it — nothing is sent until you do. This page and your loaded data stay right here.",
-                         "GitHub naye tab me tumhara feedback bhara hua khul raha hai. Wahan Submit dabane par hi feedback jayega — usse pehle kuch nahi jata. Ye page aur tumhara khula data yahin rahega."), true);
+        fbAddGiven("github");
+        fbShowMsg(sec, L("GitHub is opening in a new tab with your feedback filled in, and your feedback is in the Feedbacks list below. Press Submit there to send it — nothing is sent until you do, and then it joins the public Feedbacks list with your GitHub username. This page and your loaded data stay right here.",
+                         "GitHub naye tab me tumhara feedback bhara hua khul raha hai, aur tumhara feedback neeche Feedbacks list me aa gaya hai. Wahan Submit dabane par hi feedback jayega — usse pehle kuch nahi jata, aur phir wo public Feedbacks list me tumhare GitHub username ke saath dikhega. Ye page aur tumhara khula data yahin rahega."), true);
       }
     });
     var clearBtn = sec.querySelector("[data-fb-clear]");
     if (clearBtn) clearBtn.addEventListener("click", function(){
-      FB = { rating: 0, happy: "", help: "none", helpDetail: "", idea: "" };
+      FB = { rating: 0, happy: "", help: "none", helpDetail: "", idea: "", name: "" };
       fbSync();
       fbShowMsg(sec, "", true);
     });
