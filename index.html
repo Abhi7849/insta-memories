@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>Insta Memories — Instagram Chats Viewer</title>
 <meta name="referrer" content="no-referrer" />
@@ -12,7 +12,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; media-src blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
   :root{
@@ -431,6 +431,250 @@
   .shake{animation:shake .4s ease}
   @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+  /* ================================================================
+     Instagram-style dark shell (user reference screenshot):
+     desktop = left sidebar (Home/Reels/Messages/Search/Notifications/
+     Profile/More), mobile = top bar + bottom tabs, upar alag tab strip.
+     ================================================================ */
+  :root{
+    --bg:#000; --panel:#000; --panel2:#262626; --ink:#f5f5f5; --muted:#a8a8a8;
+    --line:#262626; --chip:#262626; --bubble-them:#262626;
+    --bar:rgba(0,0,0,.97); --hover:#1a1a1a; --activepill:#262626;
+    --shadow:none; --ig-blue:#0095f6;
+  }
+  body{
+    background:#000;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  body::before,body::after{display:none!important}
+  .wrap{max-width:935px;padding:0 16px 40px;perspective:none}
+  .wordmark{font-family:"Grand Hotel",cursive;font-weight:400;letter-spacing:.01em;color:var(--ink)}
+  /* flat IG surfaces — purani 3D/glass shadows band */
+  .drop,.panel,.stat,.step,.periodbar,.person,.threadpanel,.tab,.chipbtn,.btn,
+  .quickbar,.globalsearch,.searchpanel,.report,.privacypanel,.avatar,.bubble,.mediacell{
+    box-shadow:none!important;
+  }
+  [data-tilt]{transform:none!important}
+  .hero h1{text-shadow:none}
+  .drop .ring,.lockcard{animation:none}
+  .btn{background:var(--panel2);border-color:transparent;border-radius:8px}
+  .btn:hover{transform:none;background:#363636}
+  .btn.primary{background:var(--ig-blue);box-shadow:none!important}
+  .btn.primary:hover{background:#1877f2}
+  .chipbtn{background:var(--chip);border-color:transparent;border-radius:8px}
+  .chipbtn.on{background:var(--ink);color:#000;border-color:transparent}
+  .quickbar .chipbtn.on{background:var(--grad);color:#fff}
+  .panel,.threadpanel,.searchpanel,.privacypanel{border-radius:12px;background:#000}
+  .stat{background:#000}
+  .step{background:#000}
+  .periodbar,.quickbar{background:#000;border-radius:12px}
+  .globalsearch{background:var(--panel2);border:none;border-radius:8px;box-shadow:none}
+  .globalsearch:focus-within{border:none;outline:1px solid #555}
+  .search{background:var(--panel2);border:none;border-radius:8px}
+  .periodbar select{background:var(--panel2);border:none;border-radius:8px;color:var(--ink)}
+  .navbtn{background:var(--panel2);border:none;border-radius:8px;color:var(--ink)}
+  .langtoggle{background:var(--panel2);border:none;box-shadow:none}
+  .langtoggle button.on{background:var(--ink);color:#000}
+  .err{background:#3a171d;color:#ffb4b4;border-color:#5c2430}
+  .report.warn{background:#33270e;color:#ffd98a;border-color:#5c4718}
+  .secmsg.ok{background:#123528;color:#8fe3bb;border-color:#1f5c40}
+  .secmsg.err{background:#3a171d;color:#ffb4b4;border-color:#5c2430}
+  .result mark,.snip mark{background:#8a6d1a;color:#fff}
+
+  /* ---------- landing: IG login jaisa centered card ---------- */
+  #landing{max-width:620px;margin:0 auto;padding-top:8px}
+  .hero{padding:22px 4px 4px;text-align:center}
+  .hero .langrow{justify-content:flex-end}
+  .hero h1{font-family:"Grand Hotel",cursive;font-weight:400;font-size:clamp(46px,11vw,64px);line-height:1.05;margin:8px 0 12px}
+  .hero h1 .grad{background:none;-webkit-text-fill-color:var(--ink);color:var(--ink)}
+  .hero p{margin:0 auto;text-align:center;font-size:14.5px}
+  .drop{border:1px solid var(--line);border-radius:12px;background:#000;padding:30px 20px}
+  .drop.over{border-color:var(--accent);background:#111}
+  .steps{grid-template-columns:1fr}
+  @media (min-width:640px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{border-radius:12px}
+
+  /* ---------- app layout: sidebar + main ---------- */
+  #app.on{display:block}
+  .app-main{min-width:0}
+  .ig-topbar{
+    display:none;position:sticky;top:0;z-index:60;background:var(--bar);
+    border-bottom:1px solid var(--line);margin:0 -16px;padding:8px 16px;
+    align-items:center;gap:6px;
+  }
+  .ig-topbar .wordmark{font-size:30px;line-height:1;padding:2px 0}
+  .ig-topbar .spacer{flex:1}
+  .iconbtn{
+    position:relative;width:44px;height:44px;border:none;background:none;color:var(--ink);
+    display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;
+  }
+  .iconbtn:hover{background:var(--hover)}
+  .iconbtn svg{display:block}
+  .navbadge{
+    position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;
+    border-radius:99px;background:#ff3040;color:#fff;font-size:11px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  }
+  .navdot{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:#ff3040;border:2px solid #000}
+
+  /* left sidebar (desktop / tablet icon rail) */
+  .ig-sidebar{
+    display:none;position:fixed;left:0;top:0;bottom:0;width:248px;z-index:70;
+    background:#000;border-right:1px solid var(--line);
+    padding:22px 12px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    flex-direction:column;overflow-y:auto;
+  }
+  .side-logo{display:flex;align-items:center;gap:12px;padding:6px 12px 26px;color:var(--ink)}
+  .side-logo .wordmark{font-size:31px;line-height:1}
+  .side-logo svg{flex:none}
+  .side-nav{display:flex;flex-direction:column;gap:4px;flex:1}
+  .side-item.nav-more{margin-top:auto}
+  .side-item{
+    display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+    background:none;border:none;color:var(--ink);border-radius:8px;
+    padding:11px 12px;font-size:16px;font-weight:400;min-height:50px;position:relative;
+  }
+  .side-item:hover{background:var(--hover)}
+  .side-item:hover svg{transform:scale(1.06)}
+  .side-item svg{flex:none;transition:transform .15s}
+  .side-item.on{font-weight:700;background:var(--activepill)}
+  .side-item .navbadge{position:static;margin-left:auto}
+  .side-item .side-avatar{width:26px;height:26px;font-size:12px;flex:none}
+  .side-more{margin-top:auto;padding-top:14px}
+  @media (min-width:768px){
+    #app.on .ig-sidebar{display:flex}
+    .app-main{margin-left:248px}
+    .wrap{max-width:none;padding-left:0;padding-right:0}
+    .app-main-inner{max-width:1040px;margin:0 auto;padding:18px 24px 48px}
+    #landing{padding-left:16px;padding-right:16px}
+  }
+  @media (min-width:768px) and (max-width:1100px){
+    .ig-sidebar{width:76px;padding-left:10px;padding-right:10px;align-items:center}
+    .app-main{margin-left:76px}
+    .side-logo{padding:6px 0 26px}
+    .side-logo .wordmark{display:none}
+    .side-item{justify-content:center;padding:12px 0}
+    .side-item .side-lab{display:none}
+    .side-item .navbadge{position:absolute;top:4px;right:4px;margin:0}
+  }
+
+  /* profile header (IG profile jaisa) */
+  .profilebar{align-items:flex-start;gap:22px;padding:14px 2px 6px;flex-wrap:nowrap}
+  .story-ring{
+    flex:none;border-radius:50%;padding:3.5px;background:var(--grad);
+  }
+  .story-ring .avatar{border:3px solid #000;background:#262626}
+  .profilebar .avatar{width:84px;height:84px;font-size:32px}
+  .profile-main{flex:1;min-width:0}
+  .profile-name-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .profilebar h2{font-size:20px;font-weight:600}
+  .profile-stats{display:flex;gap:34px;margin:14px 0 10px;flex-wrap:wrap}
+  .profile-stats .pstat{font-size:14.5px;color:var(--ink)}
+  .profile-stats .pstat b{font-weight:700}
+  .profile-stats .pstat span{color:var(--muted)}
+  .profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .profile-actions .btn{flex:1 1 auto;justify-content:center;padding:8px 14px;font-size:14px;border-radius:8px;min-height:36px}
+  .profile-actions #resetBtn{color:#ff5c6c}
+  @media (max-width:560px){
+    .profilebar{gap:16px}
+    .profilebar .avatar{width:72px;height:72px;font-size:27px}
+    .profile-stats{gap:22px}
+  }
+
+  /* stories row: sabse zyada chat wale log, gradient ring ke saath */
+  .story-row{
+    display:flex;gap:16px;overflow-x:auto;padding:14px 2px 12px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .story-row::-webkit-scrollbar{display:none}
+  .story{
+    flex:none;width:74px;background:none;border:none;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;
+  }
+  .story .story-ring{padding:3px;display:block;line-height:0}
+  .story .avatar{width:58px;height:58px;font-size:22px;border:3px solid #000}
+  .story .story-name{
+    font-size:12px;max-width:74px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;color:var(--ink);
+  }
+  .story:hover .avatar{transform:scale(1.04)}
+  .story .avatar{transition:transform .15s}
+
+  /* upar wale alag tabs: IG profile tab-bar style */
+  .tabs{
+    display:flex;gap:0;flex-wrap:nowrap;margin:16px 0 14px;
+    border-top:1px solid var(--line);
+  }
+  .tab{
+    flex:1;background:none;border:none;border-top:1px solid transparent;margin-top:-1px;
+    border-radius:0;padding:13px 6px 11px;font-size:13px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+  }
+  .tab svg{flex:none}
+  .tab.on{background:none;color:var(--ink);border-top-color:var(--ink)}
+  .tab .cnt{margin-left:0}
+  @media (max-width:560px){.tab{font-size:11.5px;gap:5px}.tab .cnt{display:none}}
+
+  /* chat list: IG DM rows */
+  .person{background:none;border:none;border-radius:10px;padding:9px 10px;margin-bottom:2px}
+  .person:hover{transform:none;background:var(--hover)}
+  .person.on{box-shadow:none;background:var(--hover)}
+  .person .avatar{width:52px;height:52px}
+  .person .badge{background:none;color:var(--muted);padding:0}
+  .threadpanel{border-radius:12px}
+  .msg.me .bubble{background:#3797f0;color:#fff}
+  .rankrow,.ev,.filerow{border-bottom-color:var(--line)}
+  .mediacell{border-radius:4px}
+  .mediacell:hover{transform:none}
+  .stat .v{font-size:24px}
+  button.stat:hover{transform:none;background:var(--hover)}
+
+  /* More menu (sidebar / topbar hamburger se) */
+  .more-menu{
+    display:none;position:fixed;z-index:90;width:min(300px,calc(100vw - 24px));
+    background:#262626;border-radius:16px;padding:8px;
+    box-shadow:0 12px 40px rgba(0,0,0,.6);
+  }
+  .more-menu.on{display:block}
+  .more-item{
+    display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;
+    border:none;color:var(--ink);border-radius:10px;padding:12px 12px;font-size:15px;min-height:48px;
+  }
+  .more-item:hover{background:#363636}
+  .more-item.danger{color:#ff5c6c}
+  .more-item svg{flex:none}
+  .more-sep{height:1px;background:#3a3a3a;margin:6px 4px}
+  .more-lang{display:flex;align-items:center;gap:10px;padding:8px 12px}
+  .more-lang .langtoggle{margin-left:auto}
+
+  /* mobile: top bar + bottom tabs (IG app jaisa) */
+  .ig-bottomnav{display:none}
+  @media (max-width:767px){
+    #app.on .ig-topbar{display:flex}
+    .ig-bottomnav{
+      display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;
+      background:var(--bar);border-top:1px solid var(--line);
+      padding:4px 6px calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .bottom-item{
+      flex:1;background:none;border:none;color:var(--ink);border-radius:10px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+      padding:6px 2px 4px;font-size:10.5px;font-weight:500;min-height:52px;position:relative;
+    }
+    .bottom-item.on{font-weight:700}
+    .bottom-item::after{
+      content:"";width:5px;height:5px;border-radius:50%;background:transparent;margin-top:1px;
+    }
+    .bottom-item.on::after{background:var(--grad)}
+    .bottom-item .navbadge{top:1px;right:calc(50% - 22px)}
+    .bottom-item .side-avatar{width:26px;height:26px;font-size:12px}
+    #app.on{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .periodbar{top:57px}
+  }
+  #app.searching #quickbar,#app.searching #tabs,#app.searching #view,
+  #app.searching #storyRow,#app.searching .periodbar{display:none}
 </style>
 </head>
 <body>
@@ -441,7 +685,7 @@
     <div class="hero">
       <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Timeline / Files</b> tabs. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
     </div>
 
     <div class="drop" id="drop" data-tilt>
@@ -489,48 +733,104 @@
     <p class="foot" data-i18n="footNote">Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai.</p>
   </section>
 
-  <!-- ============ APP ============ -->
+  <!-- ============ APP: Instagram jaisa shell ============
+       Desktop: left sidebar tabs. Mobile: upar top bar, niche bottom tabs.
+       Upar alag tab strip (Timeline / Files) profile ke neeche. -->
   <section id="app" aria-live="polite">
-    <div class="profilebar">
-      <div class="avatar" id="profileAvatar">?</div>
-      <div>
-        <h2 id="profileName">Instagram data</h2>
-        <div id="profileFormer"></div>
-        <div class="sub" id="profileSub"></div>
+    <aside class="ig-sidebar" aria-label="Main navigation">
+      <div class="side-logo">
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+        <span class="wordmark">Insta Memories</span>
       </div>
-      <div class="spacer"></div>
-      <div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div>
-      <button class="btn" id="secBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="secBtn">PIN / Privacy</span></button>
-      <button class="btn" id="lockBtn" type="button" data-i18n="lock">Lock karo</button>
-      <button class="btn" id="resetBtn" type="button" data-i18n="wipe">Data wipe karo</button>
+      <nav class="side-nav" id="sideNav" aria-label="Sections"></nav>
+    </aside>
+
+    <div class="app-main"><div class="app-main-inner">
+      <header class="ig-topbar">
+        <span class="wordmark">Insta Memories</span>
+        <span class="spacer"></span>
+        <button class="iconbtn" type="button" data-nav-action="notifications" aria-label="Notifications">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C6 16.5 3 13.3 3 9.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.8c0 3.5-3 6.7-9 10.7z"/></svg>
+          <span class="navdot" id="topNotifDot" style="display:none"></span>
+        </button>
+        <button class="iconbtn" type="button" data-nav-action="more" aria-label="More" aria-haspopup="menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </header>
+
+      <div class="profilebar">
+        <div class="story-ring"><div class="avatar" id="profileAvatar">?</div></div>
+        <div class="profile-main">
+          <div class="profile-name-row">
+            <h2 id="profileName">Instagram data</h2>
+            <div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div>
+          </div>
+          <div class="profile-stats">
+            <span class="pstat"><b id="statChats">0</b> <span id="statChatsLab">chats</span></span>
+            <span class="pstat"><b id="statMessages">0</b> <span id="statMessagesLab">messages</span></span>
+            <span class="pstat"><b id="statPeople">0</b> <span id="statPeopleLab">followers + following</span></span>
+          </div>
+          <div id="profileFormer"></div>
+          <div class="sub" id="profileSub"></div>
+          <div class="profile-actions">
+            <button class="btn" id="secBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="secBtn">PIN / Privacy</span></button>
+            <button class="btn" id="lockBtn" type="button" data-i18n="lock">Lock karo</button>
+            <button class="btn" id="resetBtn" type="button" data-i18n="wipe">Data wipe karo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-row" id="storyRow" aria-label="People you chatted with most"></div>
+
+      <div id="loadReport"></div>
+
+      <div class="globalsearch" role="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="globalSearch" type="search" data-i18n-ph="searchPh" placeholder="Message search karo… kuch bhi type karo, related messages aa jayenge" aria-label="Search all messages" autocomplete="off" enterkeyhint="search">
+        <button class="searchclear" id="searchClear" type="button" aria-label="Clear search">✕</button>
+      </div>
+      <div id="searchResults"></div>
+
+      <div class="periodbar" aria-label="Month and year switch">
+        <span class="lab" data-i18n="monthYear">Month / Year:</span>
+        <button class="navbtn" id="prevMonth" type="button" aria-label="Previous month">‹</button>
+        <select id="monthSel" aria-label="Choose month"></select>
+        <select id="yearSel" aria-label="Choose year"></select>
+        <button class="navbtn" id="nextMonth" type="button" aria-label="Next month">›</button>
+        <button class="chipbtn" id="allTimeBtn" type="button">All time</button>
+        <span class="periodinfo" id="periodInfo"></span>
+      </div>
+
+      <div class="quickbar" id="quickbar" aria-label="Show only selected"></div>
+
+      <nav class="tabs" id="tabs" aria-label="More sections"></nav>
+      <main id="view"></main>
+      <p class="foot" data-i18n="appFoot">Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf. Kisi button par mouse le jaane par har feature ki hint sirf ek baar dikhti hai.</p>
+    </div></div>
+
+    <nav class="ig-bottomnav" id="bottomNav" aria-label="Main navigation"></nav>
+
+    <div class="more-menu" id="moreMenu" role="menu" aria-label="More">
+      <button class="more-item" type="button" data-more="sec" role="menuitem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span data-i18n="secBtn">PIN / Privacy</span>
+      </button>
+      <button class="more-item" type="button" data-more="lock" role="menuitem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span data-i18n="lock">Lock karo</span>
+      </button>
+      <div class="more-lang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span>Language</span>
+        <div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div>
+      </div>
+      <div class="more-sep"></div>
+      <button class="more-item danger" type="button" data-more="wipe" role="menuitem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/></svg>
+        <span data-i18n="wipe">Data wipe karo</span>
+      </button>
     </div>
-
-    <div id="loadReport"></div>
-
-    <div class="globalsearch" role="search">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="globalSearch" type="search" data-i18n-ph="searchPh" placeholder="Message search karo… kuch bhi type karo, related messages aa jayenge" aria-label="Search all messages" autocomplete="off" enterkeyhint="search">
-      <button class="searchclear" id="searchClear" type="button" aria-label="Clear search">✕</button>
-    </div>
-    <div id="searchResults"></div>
-
-    <div class="periodbar" aria-label="Month and year switch">
-      <span class="lab" data-i18n="monthYear">Month / Year:</span>
-      <button class="navbtn" id="prevMonth" type="button" aria-label="Previous month">‹</button>
-      <select id="monthSel" aria-label="Choose month"></select>
-      <select id="yearSel" aria-label="Choose year"></select>
-      <button class="navbtn" id="nextMonth" type="button" aria-label="Next month">›</button>
-      <button class="chipbtn" id="allTimeBtn" type="button">All time</button>
-      <span class="periodinfo" id="periodInfo"></span>
-    </div>
-
-    <div class="quickbar" id="quickbar" aria-label="Show only selected"></div>
-
-    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
-    <main id="view"></main>
-    <p class="foot" data-i18n="appFoot">Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf. Kisi button par mouse le jaane par har feature ki hint sirf ek baar dikhti hai.</p>
   </section>
-</div>
 
 <div class="lockscreen" id="lockscreen" role="dialog" aria-label="Insta Memories locked">
   <div class="lockcard">
@@ -635,8 +935,8 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Timeline / Files</b> tabs at the top. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Timeline / Files</b> tabs. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
   dropH: { en: "Drop your Instagram data file here", hi: "Apni Instagram data file yahan daalo" },
   dropP: {
     en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. The file opens right here in your browser; it is not uploaded anywhere.",
@@ -2052,34 +2352,159 @@ function stepMonth(dir){
   setPeriod(y, m);
 }
 
-/* ---------------- tabs ---------------- */
-var TABS = [
-  { id: "chats", label: "Chats" },
-  { id: "overview", label: "Overview" },
-  { id: "timeline", label: "Timeline" },
-  { id: "likes", label: "Likes & Comments" },
-  { id: "people", label: "Followers" },
-  { id: "media", label: "Images / Videos / Reels" },
-  { id: "files", label: "Files" }
+/* ---------------- Instagram jaisi navigation ----------------
+   Desktop: left sidebar — Home, Reels, Messages, Search, Notifications,
+   Profile, More (screenshot jaisa). Mobile: niche bottom tabs
+   (Home, Search, Reels, Messages, Profile) + upar top bar me
+   Notifications aur More. Upar alag tab strip: Timeline / Files.
+   Saare views wahi purane hain, bas jagah Instagram jaisi ho gayi. */
+var NAV_ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+  reels: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8 3l2.5 5.5M14 3l2.5 5.5"/><path d="m10.5 12 4.5 2.7-4.5 2.7z"/>',
+  plane: '<path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 15 21.5l-4-8.5-8.5-4z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>',
+  heart: '<path d="M12 20.5C6 16.5 3 13.3 3 9.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.8c0 3.5-3 6.7-9 10.7z"/>',
+  more: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
+};
+function navIcon(name, size){
+  return '<svg width="' + (size || 25) + '" height="' + (size || 25) + '" viewBox="0 0 24 24" fill="none" ' +
+    'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (NAV_ICONS[name] || NAV_ICONS.home) + "</svg>";
+}
+var SIDE_NAV = [
+  { tab: "overview", icon: "home",   label: "Home" },
+  { tab: "media",    icon: "reels",  label: "Reels",    quick: "reel" },
+  { tab: "chats",    icon: "plane",  label: "Messages", quick: "text", badge: "chats" },
+  { action: "search", icon: "search", label: "Search" },
+  { tab: "likes",    icon: "heart",  label: "Notifications", badge: "notif" },
+  { tab: "people",   icon: "profile", label: "Profile" },
+  { action: "more",  icon: "more",   label: "More" }
+];
+var BOTTOM_NAV = [
+  { tab: "overview", icon: "home",   label: "Home" },
+  { action: "search", icon: "search", label: "Search" },
+  { tab: "media",    icon: "reels",  label: "Reels",    quick: "reel" },
+  { tab: "chats",    icon: "plane",  label: "Messages", quick: "text", badge: "chats" },
+  { tab: "people",   icon: "profile", label: "Profile" }
+];
+var TOP_TABS = [
+  { id: "timeline", icon: "clock",  label: "Timeline" },
+  { id: "files",    icon: "folder", label: "Files" }
 ];
 function totalMessages(){ return S.threads.reduce(function(a, t){ return a + t.messages.length; }, 0); }
-function renderTabs(){
-  var counts = {
-    chats: S.threads.length, overview: null, timeline: S.events.length,
-    likes: S.likes.length + S.comments.length + S.saved.length,
-    people: S.followers.length + S.following.length,
-    media: galleryItems().length, files: S.files.length
-  };
-  $("tabs").innerHTML = TABS.map(function(t){
-    return '<button type="button" class="tab' + (S.tab === t.id ? " on" : "") + '" data-tab="' + t.id + '">' +
-      t.label + (counts[t.id] != null ? '<span class="cnt">' + fmtNum(counts[t.id]) + "</span>" : "") + "</button>";
-  }).join("");
-  $("tabs").querySelectorAll("[data-tab]").forEach(function(b){
+function navBadge(kind){
+  var n = kind === "chats" ? S.threads.length
+        : kind === "notif" ? S.likes.length + S.comments.length + S.saved.length : 0;
+  if (!n) return "";
+  return '<span class="navbadge">' + (n > 99 ? "99+" : fmtNum(n)) + "</span>";
+}
+function navItemHtml(item, cls){
+  var active = item.tab && S.tab === item.tab;
+  var name = S.profile.name || S.ownerName || "Insta Memories";
+  var icon = item.icon === "profile" ? avatarHtml(name, "side-avatar") : navIcon(item.icon);
+  var attrs = item.tab
+    ? ' data-tab="' + item.tab + '"' + (item.quick ? ' data-nav-quick="' + item.quick + '"' : "")
+    : ' data-nav-action="' + item.action + '"';
+  return '<button type="button" class="' + cls + (active ? " on" : "") +
+    (item.action === "more" ? " nav-more" : "") + '"' + attrs +
+    ' aria-label="' + item.label + '"' + (active ? ' aria-current="page"' : "") + ">" +
+    icon + '<span class="side-lab">' + item.label + "</span>" +
+    (item.badge ? navBadge(item.badge) : "") + "</button>";
+}
+function goTab(tab, quick){
+  closeMoreMenu();
+  if (S.globalSearch) clearGlobalSearch();
+  S.tab = tab;
+  if (quick && S.quick !== quick) setQuick(quick, false); /* andar renderView ho jata hai */
+  else renderView();
+  renderTabs();
+  window.scrollTo(0, 0);
+}
+function focusGlobalSearch(){
+  closeMoreMenu();
+  window.scrollTo(0, 0);
+  var input = $("globalSearch");
+  if (input) setTimeout(function(){ input.focus(); input.select(); }, 60);
+}
+function wireNavButtons(root){
+  if (!root) return;
+  root.querySelectorAll("[data-tab]").forEach(function(b){
     b.addEventListener("click", function(){
-      S.tab = b.getAttribute("data-tab");
-      renderTabs(); renderView();
+      goTab(b.getAttribute("data-tab"), b.getAttribute("data-nav-quick"));
     });
   });
+  root.querySelectorAll("[data-nav-action]").forEach(function(b){
+    b.addEventListener("click", function(ev){
+      var a = b.getAttribute("data-nav-action");
+      if (a === "search") focusGlobalSearch();
+      else if (a === "notifications") goTab("likes");
+      else if (a === "more"){ ev.stopPropagation(); toggleMoreMenu(b); }
+    });
+  });
+}
+function renderStories(){
+  var row = $("storyRow");
+  if (!row || !S) return;
+  var top = S.threads.slice()
+    .sort(function(a, b){ return b.messages.length - a.messages.length; })
+    .slice(0, 14);
+  row.style.display = top.length ? "" : "none";
+  row.innerHTML = top.map(function(t){
+    var nm = t.displayName || t.title || "?";
+    return '<button type="button" class="story" data-story-thread="' + esc(t.id) +
+      '" data-open-thread="' + esc(t.id) + '" aria-label="' +
+      esc(L("Open chat with ", "Chat kholo: ") + nm) + '">' +
+      '<span class="story-ring">' + avatarHtml(nm) + "</span>" +
+      '<span class="story-name">' + esc(nm) + "</span></button>";
+  }).join("");
+  row.querySelectorAll("[data-story-thread]").forEach(function(b){
+    b.addEventListener("click", function(){
+      openThreadFromSearch(b.getAttribute("data-story-thread"), null);
+    });
+  });
+  hydrateMedia(row);
+}
+function renderTabs(){
+  var counts = { timeline: S.events.length, files: S.files.length };
+  $("tabs").innerHTML = TOP_TABS.map(function(t){
+    return '<button type="button" class="tab' + (S.tab === t.id ? " on" : "") + '" data-tab="' + t.id + '">' +
+      navIcon(t.icon, 19) + "<span>" + t.label + "</span>" +
+      '<span class="cnt">' + fmtNum(counts[t.id]) + "</span></button>";
+  }).join("");
+  $("sideNav").innerHTML = SIDE_NAV.map(function(i){ return navItemHtml(i, "side-item"); }).join("");
+  $("bottomNav").innerHTML = BOTTOM_NAV.map(function(i){ return navItemHtml(i, "bottom-item"); }).join("");
+  var dot = $("topNotifDot");
+  if (dot) dot.style.display =
+    (S.likes.length + S.comments.length + S.saved.length) ? "" : "none";
+  wireNavButtons($("tabs"));
+  wireNavButtons($("sideNav"));
+  wireNavButtons($("bottomNav"));
+  hydrateMedia($("sideNav"));
+  hydrateMedia($("bottomNav"));
+  var pb = document.querySelector(".profilebar");
+  if (pb) hydrateMedia(pb);
+  renderStories();
+}
+/* ---- More menu: PIN / Lock / Language / Wipe ---- */
+function closeMoreMenu(){
+  var m = $("moreMenu");
+  if (m) m.classList.remove("on");
+}
+function toggleMoreMenu(anchor){
+  var m = $("moreMenu");
+  if (!m) return;
+  if (m.classList.contains("on")){ m.classList.remove("on"); return; }
+  m.classList.add("on");
+  if (window.innerWidth >= 768){
+    /* sidebar ke More button ke upar khulta hai, IG desktop jaisa */
+    m.style.left = "12px"; m.style.right = "auto";
+    m.style.top = "auto"; m.style.bottom = "76px"; m.style.width = "264px";
+  } else {
+    m.style.left = "auto"; m.style.right = "12px";
+    m.style.bottom = "auto"; m.style.top = "62px"; m.style.width = "";
+  }
 }
 function renderLoadReport(){
   /* Pura data aaya ya nahi — saaf-saaf batao, chup-chaap aadha mat dikhao. */
@@ -2145,6 +2570,15 @@ function renderProfileSub(){
     (S.profile.username ? "@" + S.profile.username + " · " : "") +
     fmtNum(S.threads.length) + " chats · " + fmtNum(totalMessages()) + " messages" +
     (range ? " · " + range : "");
+  /* IG profile wale stats: chats / messages / followers+following */
+  if ($("statChats")){
+    $("statChats").textContent = fmtNum(S.threads.length);
+    $("statMessages").textContent = fmtNum(totalMessages());
+    $("statPeople").textContent = fmtNum(S.followers.length + S.following.length);
+    $("statChatsLab").textContent = "chats";
+    $("statMessagesLab").textContent = "messages";
+    $("statPeopleLab").textContent = L("followers + following", "followers + following");
+  }
 }
 function showApp(){
   clearGlobalSearch();
@@ -3295,6 +3729,14 @@ function clearAppDom(){
   $("searchResults").innerHTML = "";
   $("loadReport").innerHTML = "";
   $("tabs").innerHTML = "";
+  if ($("sideNav")) $("sideNav").innerHTML = "";
+  if ($("bottomNav")) $("bottomNav").innerHTML = "";
+  if ($("storyRow")) $("storyRow").innerHTML = "";
+  if ($("topNotifDot")) $("topNotifDot").style.display = "none";
+  ["statChats","statMessages","statPeople"].forEach(function(id){
+    if ($(id)) $(id).textContent = "0";
+  });
+  closeMoreMenu();
   $("quickbar").innerHTML = "";
   $("periodInfo").innerHTML = "";
   $("profileName").textContent = "Instagram data";
@@ -3332,6 +3774,7 @@ function showLockScreen(){
 }
 async function lockApp(){
   if (!$("app").classList.contains("on") || SEC.locked || SEC.busy) return;
+  closeMoreMenu();
   hideHoverTip();
   closeLightbox();
   closeSecDialog();
@@ -3858,25 +4301,50 @@ function tipFor(el){
     return quickTip(el.getAttribute("data-mtype"), false);
   if (el.hasAttribute && el.hasAttribute("data-quick-jump"))
     return quickTip(el.getAttribute("data-quick-jump"), false);
+  /* ---- IG nav: Search / More / Notifications ---- */
+  if (el.hasAttribute && el.hasAttribute("data-nav-action")){
+    var na = el.getAttribute("data-nav-action");
+    if (na === "search") return T("search", "Search", "Search",
+      "Click and the search bar at the top gets ready — type any word and related text messages from all chats appear instantly.",
+      "Click karte hi upar wala search bar ready ho jayega — koi bhi word type karo, saari chats ke related text messages turant aa jayenge.");
+    if (na === "notifications") return T("heart", "Notifications", "Notifications",
+      "Your likes, comments and saved posts, with account names and dates — like Instagram notifications.",
+      "Tumhari likes, comments aur saved posts, account ke naam aur date ke saath — Instagram notifications jaisa.");
+    return T("info", "More", "More",
+      "Click for more options: PIN / Privacy, Lock, language (English/Hinglish) and Data wipe.",
+      "Click karte hi aur options khulenge: PIN / Privacy, Lock, language (English/Hinglish) aur Data wipe.");
+  }
+  if (el.hasAttribute && el.hasAttribute("data-more")){
+    var mo = el.getAttribute("data-more");
+    if (mo === "sec") return T("shield", "PIN lock and privacy", "PIN lock aur privacy",
+      "Click to set an optional PIN lock and see how your privacy works here. With a PIN, locking encrypts your data (AES-256).",
+      "Click karke optional PIN lock set karo aur dekho privacy yahan kaise kaam karti hai. PIN ke saath lock karte hi data encrypt (AES-256) ho jata hai.");
+    if (mo === "lock") return T("lock", "Lock", "Lock karo",
+      "Click and the screen locks instantly — chats hide so nobody nearby can see. Nothing is deleted; unlock brings everything back.",
+      "Click karte hi screen lock ho jayegi — chats chhup jayengi taaki paas khada koi na dekh sake. Kuch delete nahi hota; unlock karte hi sab wapas.");
+    return T("trash", "Wipe data", "Data wipe karo",
+      "Click and all loaded data is cleared from this browser's memory immediately, back to the start page. Your ZIP file and Instagram account are not touched. This happens instantly, without asking again.",
+      "Click karte hi saara khula data is browser ki memory se turant saaf ho jayega, start page par wapas. Tumhari ZIP file aur Instagram account ko kuch nahi hoga. Ye turant hota hai, dobara poochha nahi jayega.");
+  }
   /* ---- tabs ---- */
   if (el.hasAttribute && el.hasAttribute("data-tab")){
     var tabs = {
-      chats: ["chat", "Chats", "Chats",
+      chats: ["chat", "Messages", "Messages",
         "All your conversations, person by person. Tap a name to open that chat — by default only real text messages show inside (“Liked a message”, emoji-only and reel-share messages stay hidden). Use the filter above for images, videos, reels or voice.",
         "Tumhari saari baatcheet, ek-ek insaan ke hisaab se. Naam par tap karte hi uski chat khulegi — andar by default sirf real text messages dikhenge (“Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge). Images, videos, reels ya voice ke liye upar wala filter dabao."],
-      overview: ["eye", "Overview", "Overview",
+      overview: ["eye", "Home (Overview)", "Home (Overview)",
         "A summary: total messages, people, images, videos, reels, likes — plus activity by year and who you chatted with most.",
         "Ek summary: kul messages, log, images, videos, reels, likes — saath me saal ke hisaab se activity aur sabse zyada chat kiske saath hui."],
       timeline: ["clock", "Timeline", "Timeline",
         "Everything in date order — chats, likes, comments, follows, posts — like a diary of your Instagram life in the selected period. You can also download it as CSV.",
         "Sab kuch date ke order me — chats, likes, comments, follows, posts — chune hue period me tumhari Instagram life ki diary jaisa. CSV download bhi kar sakte ho."],
-      likes: ["heart", "Likes & Comments", "Likes aur Comments",
+      likes: ["heart", "Notifications (Likes & Comments)", "Notifications (Likes aur Comments)",
         "Posts you liked, comments you wrote and posts you saved, with account names and dates.",
         "Jo posts tumne like ki, jo comments tumne likhe aur jo posts save ki — account ke naam aur date ke saath."],
-      people: ["people", "Followers / Following", "Followers / Following",
+      people: ["people", "Profile (Followers / Following)", "Profile (Followers / Following)",
         "Who follows you and who you follow, with dates. Search a name to find someone quickly.",
         "Kaun tumhe follow karta hai aur tum kisko follow karte ho, date ke saath. Naam search karke kisi ko turant dhoond sakte ho."],
-      media: ["image", "Images / Videos / Reels", "Images / Videos / Reels",
+      media: ["image", "Reels (Images / Videos / Reels)", "Reels (Images / Videos / Reels)",
         "All media in one gallery — photos, videos, reels (including reels shared in chats) and voice notes. Filter by type or by where it came from, tap to see big.",
         "Saara media ek gallery me — photos, videos, reels (chats me share ki gayi reels bhi) aur voice notes. Type ya jagah ke hisaab se filter karo, tap karke bada dekho."],
       files: ["file", "Files", "Files",
@@ -4076,6 +4544,8 @@ function tipKey(el){
   if ((v = attr("data-mtype")) != null) return "quick:" + v;
   if ((v = attr("data-quick-jump")) != null) return "quick:" + v;
   if ((v = attr("data-tab")) != null) return "tab:" + v;
+  if ((v = attr("data-nav-action")) != null) return "nav:" + v;
+  if ((v = attr("data-more")) != null) return "more:" + v;
   if ((v = attr("data-ssort")) != null) return "ssort:" + v;
   if (attr("data-open-msg") != null) return "open-msg";
   if (attr("data-open-thread") != null) return "open-thread";
@@ -4437,6 +4907,26 @@ document.addEventListener("DOMContentLoaded", function(){
     document.addEventListener(ev, noteActivity, { passive: true });
   });
   $("resetBtn").addEventListener("click", wipeAll);
+  /* IG shell: mobile top bar (Notifications / More) + More menu */
+  wireNavButtons(document.querySelector(".ig-topbar"));
+  document.querySelectorAll("[data-more]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var a = b.getAttribute("data-more");
+      closeMoreMenu();
+      if (a === "sec") openSecDialog();
+      else if (a === "lock") lockApp();
+      else if (a === "wipe") wipeAll();
+    });
+  });
+  document.addEventListener("click", function(e){
+    var m = $("moreMenu");
+    if (m && m.classList.contains("on") && !m.contains(e.target) &&
+        !(e.target.closest && e.target.closest("[data-nav-action='more']")))
+      closeMoreMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") closeMoreMenu();
+  });
   $("lightboxClose").addEventListener("click", closeLightbox);
   $("lightbox").addEventListener("click", function(e){ if (e.target === this) closeLightbox(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeLightbox(); });
