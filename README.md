@@ -59,6 +59,16 @@ View your Instagram **Download Your Information** export locally: old chats, lik
 
 > **Note:** a chat that was permanently deleted from Instagram does not appear in the data file either. This viewer shows exactly what is inside your downloaded file.
 
+## 📱 See it on your phone too
+
+You do not need a computer — the viewer works on your phone as well:
+
+1. **Open this page on your phone** — open the [live viewer](https://abhi7849.github.io/insta-memories/) in your phone's browser.
+2. **Download the ZIP on your phone** — when Instagram sends the download link, download the export ZIP on the phone itself.
+3. **Choose the file** — tap **Choose ZIP / JSON / HTML file** and pick the ZIP from your downloads. It opens right there on the phone — nothing is uploaded.
+4. **Browse with the bottom tabs** — once it opens, the phone view gets Instagram-style bottom tabs, so you can move around just like the app.
+5. **Optional: add it to your home screen** — in the browser menu, choose **Add to Home screen** to keep Insta Memories one tap away, like an app.
+
 ## 🔒 Privacy & security
 
 Your Instagram export is some of your most personal data. Insta Memories is built so that it stays yours:
