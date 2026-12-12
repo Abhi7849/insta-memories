@@ -264,6 +264,15 @@
   .fb-star.on{color:#ffc531;text-shadow:0 2px 12px rgba(255,197,49,.45)}
   .fb-star:hover{transform:scale(1.12)}
   .fb-ratinglab{font-weight:800;font-size:14px;margin-left:8px}
+  .fb-q{font-weight:800;font-size:16px;margin:16px 0 9px}
+  .fb-happy{display:flex;gap:9px;flex-wrap:wrap}
+  .fb-happybtn{
+    border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+    border-radius:999px;padding:10px 18px;font-weight:800;font-size:14.5px;min-height:46px;
+  }
+  .fb-happybtn.on{background:var(--grad);color:#fff;border-color:transparent}
+  .fb-note{color:var(--muted);font-size:13px;line-height:1.6;margin:16px 0 0}
+  .fb-note b{color:var(--ink)}
   .fb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:640px){.fb-grid{grid-template-columns:1fr}}
   .fb-field label{display:block;font-weight:800;font-size:13.5px;margin-bottom:6px}
@@ -770,6 +779,61 @@
   }
   #app.searching #quickbar,#app.searching #tabs,#app.searching #view,
   #app.searching #storyRow,#app.searching .periodbar{display:none}
+
+  /* ================================================================
+     Browser jaise back / forward / refresh arrows + focused screen:
+     ek option click karo to sirf wohi khulta hai (profile, stories,
+     search, month/year, quick filter aur upar wale tabs chhup jate
+     hain), bahar aane ke liye upar ← → ↻ arrows hamesha rehte hain.
+     ================================================================ */
+  .browser-nav{
+    position:sticky;top:0;z-index:59;display:flex;align-items:center;gap:2px;
+    background:var(--bar);border-bottom:1px solid var(--line);
+    margin:0 -4px 12px;padding:6px 2px;
+  }
+  .browser-nav .bnav-btn{
+    width:44px;height:44px;border:none;background:none;color:var(--ink);
+    border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .browser-nav .bnav-btn:hover:not(:disabled){background:var(--hover)}
+  .browser-nav .bnav-btn:disabled{color:#555;cursor:default}
+  .browser-nav .bnav-btn svg{display:block}
+  #navRefresh.spinning svg{animation:navspin .55s linear}
+  @keyframes navspin{to{transform:rotate(360deg)}}
+  .browser-loc{
+    flex:1;min-width:0;margin-left:8px;background:var(--panel2);border-radius:999px;
+    padding:8px 16px;display:flex;align-items:baseline;gap:9px;overflow:hidden;
+  }
+  .browser-loc .loc-title{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .browser-loc .loc-sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (min-width:768px){.app-main-inner{padding-top:8px}}
+  @media (max-width:767px){
+    .browser-nav{top:61px;margin-left:-16px;margin-right:-16px;padding-left:8px;padding-right:12px}
+    .bottom-item{font-size:10px}
+  }
+  #app.focused .profilebar,#app.focused #storyRow,#app.focused #loadReport,
+  #app.focused .globalsearch,#app.focused #searchResults,#app.focused .periodbar,
+  #app.focused #quickbar,#app.focused #tabs,#app.focused .foot{display:none!important}
+  .chatgrid.focus-thread,.chatgrid.focus-list{grid-template-columns:1fr}
+  #app.focused .backbtn{display:inline-flex}
+  .side-logo{background:none;border:none;cursor:pointer;text-align:left;font:inherit}
+  .wordmark-btn{background:none;border:none;cursor:pointer;padding:2px 0;color:var(--ink)}
+
+  /* ---------- Feedback: hamesha dikhne wala prominent button ---------- */
+  .side-item.nav-feedback{margin-top:auto;font-weight:700}
+  .side-item.nav-feedback svg,.bottom-item.nav-feedback svg{color:#ffc531}
+  .bottom-item.nav-feedback{font-weight:700}
+  .more-item.more-feedback{font-weight:800;color:#ffc531}
+  .feedback-cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    background:var(--grad);color:#fff;border:none;border-radius:12px;
+    padding:15px 18px;font-size:16px;font-weight:800;min-height:54px;text-align:center;
+  }
+  .feedback-cta:active{transform:scale(.99)}
+  .landing-feedback{margin-top:18px}
+  .profile-actions .feedback-btn{background:var(--grad);color:#fff;border:none;font-weight:800}
+  .ov-feedback-cta{margin-bottom:14px}
+  .fb-flash{outline:3px solid #ffc531;outline-offset:3px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -780,7 +844,11 @@
     <div class="hero">
       <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.</p>
+      <button type="button" class="feedback-cta landing-feedback" id="landingFeedbackBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffc531" stroke="#fff" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+        <span data-i18n="feedbackCta">Review / Feedback — rating do, help ya naya idea batao</span>
+      </button>
     </div>
 
     <div class="drop" id="drop" data-tilt>
@@ -821,7 +889,7 @@
           <li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li>
           <li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li>
           <li><b>File chuno:</b> upar <b>“ZIP / JSON / HTML file chuno”</b> button tap karo (phone par drag &amp; drop nahi chalta) aur Downloads se apni ZIP select kar do. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li>
-          <li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Reels, Messages, Search, Profile</b> tabs aur upar notifications. Kisi chat par tap karo, wapas jaane ke liye upar wala back button dabao.</li>
+          <li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Search, Reels, Messages, ★ Feedback, Profile</b> tabs aur upar notifications aur ☰ menu (Feedback usme bhi hai). Kisi option par tap karte hi sirf wohi screen khulegi — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh).</li>
         </ol>
         <p class="phone-note"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p></span>
       </div>
@@ -847,16 +915,16 @@
        Upar alag tab strip (Timeline / Files) profile ke neeche. -->
   <section id="app" aria-live="polite">
     <aside class="ig-sidebar" aria-label="Main navigation">
-      <div class="side-logo">
+      <button type="button" class="side-logo" id="homeLogoBtn" aria-label="Home">
         <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
         <span class="wordmark">Insta Memories</span>
-      </div>
+      </button>
       <nav class="side-nav" id="sideNav" aria-label="Sections"></nav>
     </aside>
 
     <div class="app-main"><div class="app-main-inner">
       <header class="ig-topbar">
-        <span class="wordmark">Insta Memories</span>
+        <button type="button" class="wordmark wordmark-btn" id="topHomeBtn" aria-label="Home">Insta Memories</button>
         <span class="spacer"></span>
         <button class="iconbtn" type="button" data-nav-action="notifications" aria-label="Notifications">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C6 16.5 3 13.3 3 9.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 3.8c0 3.5-3 6.7-9 10.7z"/></svg>
@@ -866,6 +934,23 @@
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </header>
+
+      <!-- Browser jaise arrows: back / forward / refresh + abhi kahan ho -->
+      <nav class="browser-nav" id="browserNav" aria-label="Back, forward and refresh">
+        <button type="button" class="bnav-btn" id="navBack" aria-label="Back" disabled>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="m11 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="bnav-btn" id="navForward" aria-label="Forward" disabled>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13 5 7 7-7 7"/></svg>
+        </button>
+        <button type="button" class="bnav-btn" id="navRefresh" aria-label="Refresh">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <div class="browser-loc" aria-live="polite">
+          <span class="loc-title" id="navLocTitle">Home</span>
+          <span class="loc-sub" id="navLocSub"></span>
+        </div>
+      </nav>
 
       <div class="profilebar">
         <div class="story-ring"><div class="avatar" id="profileAvatar">?</div></div>
@@ -883,6 +968,7 @@
           <div class="sub" id="profileSub"></div>
           <div class="profile-actions">
             <button class="btn" id="secBtn" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="secBtn">PIN / Privacy</span></button>
+            <button class="btn feedback-btn" id="profileFeedbackBtn" type="button">★ Feedback</button>
             <button class="btn" id="lockBtn" type="button" data-i18n="lock">Lock karo</button>
             <button class="btn" id="resetBtn" type="button" data-i18n="wipe">Data wipe karo</button>
           </div>
@@ -920,6 +1006,11 @@
     <nav class="ig-bottomnav" id="bottomNav" aria-label="Main navigation"></nav>
 
     <div class="more-menu" id="moreMenu" role="menu" aria-label="More">
+      <button class="more-item more-feedback" type="button" data-more="feedback" role="menuitem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffc531" stroke="#ffc531" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3-1.1-6.4L.4 9.4l6.5-.9z"/></svg>
+        <span>★ Review / Feedback</span>
+      </button>
+      <div class="more-sep"></div>
       <button class="more-item" type="button" data-more="sec" role="menuitem">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
         <span data-i18n="secBtn">PIN / Privacy</span>
@@ -1044,8 +1135,11 @@ try {
 function L(en, hi){ return LANG === "en" ? en : hi; }
 var STR = {
   heroP: {
-    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. A chat opens with <b>only real text messages by default</b> — “Liked a message”, emoji-only and reel-share messages stay hidden. To see photos, videos, reels or voice, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
-    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Chat khulte hi <b>by default sirf real text messages</b> dikhenge — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Photos, videos, reels ya voice dekhne ke liye upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats, likes, comments, followers — everything shows by month and year. Tap a person and <b>only their full chat shows</b> — text, photos, videos, reels and voice together. To see just one type, tap the <b>Show only</b> filter above. And with the <b>search bar</b>, type anything and related text messages appear instantly. The layout is just like Instagram — <b>Home, Reels, Messages, Search, Notifications and Profile</b> tabs on the side (bottom on mobile), with <b>Overview / Timeline / Files</b> tabs at the top. <b>Overview</b> shows mutual conversations, one-sided text, people who totally ignore you, and a <b>Connection Scoreboard</b> (medals for the top 3) built from messages sent and received, with a relation detail for every person. Tap any option and <b>only that screen opens</b> — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh. The <b>★ Feedback</b> button is always there (sidebar, bottom tabs and the ☰ menu) for rating, help or upgrade ideas. <b>New here?</b> Hover a button once for a short hint. If someone changed their username, their former username shows on a separate line at the top of the chat.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats, likes, comments, followers — sab month aur year ke hisaab se dikhega. Kisi insaan par click karte hi <b>sirf uski poori chat</b> dikhegi — text, photos, videos, reels aur voice sab ek saath. Sirf ek type dekhna ho to upar <b>Sirf ye dekho</b> filter dabao. Aur <b>search bar</b> me kuch bhi type karo — related text messages turant aa jayenge. Layout bilkul Instagram jaisa hai — side me (mobile par niche) <b>Home, Reels, Messages, Search, Notifications, Profile</b> tabs, aur upar <b>Overview / Timeline / Files</b> tabs. <b>Overview</b> me mutual conversation, one-sided text, totally ignores wale log aur bheje/mile messages se bana <b>Connection Scoreboard</b> (top 3 ko medal) dikhega, har insaan ki relation detail ke saath. Kisi option par click karte hi <b>sirf wohi screen khulegi</b> — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh). <b>★ Feedback</b> button hamesha dikhega (sidebar, niche wale tabs aur ☰ menu me) — rating, help ya naya idea dene ke liye. <b>Naye ho?</b> Kisi button par pehli baar mouse le jaane par chhoti si hint dikhegi. Kisi ne username badla ho to purana username chat ke upar alag line me dikhega.' },
+  feedbackCta: {
+    en: "Review / Feedback — give stars, ask for help, share an upgrade idea",
+    hi: "Review / Feedback — rating do, help ya naya idea batao" },
   dropH: { en: "Drop your Instagram data file here", hi: "Apni Instagram data file yahan daalo" },
   dropP: {
     en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. The file opens right here in your browser; it is not uploaded anywhere.",
@@ -1073,8 +1167,8 @@ var STR = {
     hi: "Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai." },
   phoneH: { en: "See it on your phone too — here's how", hi: "Phone par bhi dekho — aise khulega" },
   phoneBody: {
-    en: "<ol><li><b>Open this same page on your phone:</b> send this page's link to your phone (for example, to yourself on WhatsApp) and open it in your phone browser — <b>Chrome</b> on Android or <b>Safari</b> on iPhone. No separate app to download.</li><li><b>Download the ZIP on your phone:</b> use Instagram's download link to save the ZIP on your phone; it will be in your <b>Downloads</b> folder.</li><li><b>Choose the file:</b> tap the <b>“Choose ZIP / JSON / HTML file”</b> button above (drag &amp; drop does not work on phones) and select your ZIP from Downloads. If your export came in several ZIP parts, select all parts together.</li><li><b>The phone layout looks different:</b> just like the Instagram app — <b>Home, Reels, Messages, Search and Profile</b> tabs at the bottom, notifications at the top. Tap any chat to open it, and use the back button at the top to go back.</li></ol><p class=\"phone-note\"><b>Want an app-like icon?</b> In Chrome tap the ⋮ menu → <b>Add to Home screen</b>; in Safari tap Share → <b>Add to Home Screen</b> — then it opens in one tap. A <b>big ZIP</b> may take a little longer to open on a phone, so do not close the tab; for a very large file, a laptop/Windows PC will open it faster.</p>",
-    hi: "<ol><li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li><li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li><li><b>File chuno:</b> upar <b>“ZIP / JSON / HTML file chuno”</b> button tap karo (phone par drag &amp; drop nahi chalta) aur Downloads se apni ZIP select kar do. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li><li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Reels, Messages, Search, Profile</b> tabs aur upar notifications. Kisi chat par tap karo, wapas jaane ke liye upar wala back button dabao.</li></ol><p class=\"phone-note\"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p>" },
+    en: "<ol><li><b>Open this same page on your phone:</b> send this page's link to your phone (for example, to yourself on WhatsApp) and open it in your phone browser — <b>Chrome</b> on Android or <b>Safari</b> on iPhone. No separate app to download.</li><li><b>Download the ZIP on your phone:</b> use Instagram's download link to save the ZIP on your phone; it will be in your <b>Downloads</b> folder.</li><li><b>Choose the file:</b> tap the <b>“Choose ZIP / JSON / HTML file”</b> button above (drag &amp; drop does not work on phones) and select your ZIP from Downloads. If your export came in several ZIP parts, select all parts together.</li><li><b>The phone layout looks different:</b> just like the Instagram app — <b>Home, Search, Reels, Messages, ★ Feedback and Profile</b> tabs at the bottom, notifications and the ☰ menu (Feedback is in there too) at the top. Tap any option and only that screen opens — use the <b>← → ↻ arrows</b> at the top to go back, forward or refresh.</li></ol><p class=\"phone-note\"><b>Want an app-like icon?</b> In Chrome tap the ⋮ menu → <b>Add to Home screen</b>; in Safari tap Share → <b>Add to Home Screen</b> — then it opens in one tap. A <b>big ZIP</b> may take a little longer to open on a phone, so do not close the tab; for a very large file, a laptop/Windows PC will open it faster.</p>",
+    hi: "<ol><li><b>Yehi page phone me kholo:</b> is page ka link apne phone par bhej kar (jaise WhatsApp par khud ko) phone ke browser — <b>Chrome</b> (Android) ya <b>Safari</b> (iPhone) — me kholo. Alag app download karne ki zaroorat nahi hai.</li><li><b>ZIP phone me download karo:</b> Instagram ke download link se ZIP phone me download karo; wo phone ke <b>Downloads</b> folder me milegi.</li><li><b>File chuno:</b> upar <b>“ZIP / JSON / HTML file chuno”</b> button tap karo (phone par drag &amp; drop nahi chalta) aur Downloads se apni ZIP select kar do. Export ke kai ZIP parts hain to saare parts ek saath select karo.</li><li><b>Phone par style alag dikhega:</b> bilkul Instagram app jaisa — niche <b>Home, Search, Reels, Messages, ★ Feedback, Profile</b> tabs aur upar notifications aur ☰ menu (Feedback usme bhi hai). Kisi option par tap karte hi sirf wohi screen khulegi — bahar aane ke liye upar wale <b>← → ↻ arrows</b> use karo (back, forward, refresh).</li></ol><p class=\"phone-note\"><b>App jaisa icon chahiye?</b> Chrome me ⋮ menu → <b>Add to Home screen</b>, Safari me Share → <b>Add to Home Screen</b> — phir ek tap me khul jayega. <b>Badi ZIP</b> ko phone par khulne me thoda zyada time lag sakta hai, tab band mat karna; bahut badi file ho to laptop/Windows par zyada fast khulegi.</p>" },
   lock: { en: "Lock", hi: "Lock karo" },
   wipe: { en: "Wipe data", hi: "Data wipe karo" },
   lockTipTitle: { en: "What happens when you lock?", hi: "Lock karne par kya hoga?" },
@@ -1151,6 +1245,7 @@ function setLang(l){
     renderTabs();
     renderView();
     if (S.globalSearch) renderSearchResults();
+    updateBrowserNav();
   }
 }
 var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -1354,9 +1449,10 @@ function freshState(){
     avatarMap: dict(),        /* person name (lowercase) -> profile pic path in export */
     period: { year:"all", month:"all" },
     tab: "chats",
+    focused: false,         /* true = sirf chuna hua option khula hai, baaki chrome chhupa */
     selectedThread: null,
-    quick: "text",          /* all | text | image | video | reel | voice — "Sirf ye dekho"; default sirf real text */
-    chatType: "text",
+    quick: "all",           /* all | image | video | reel | voice — "Sirf ye dekho"; default poori chat */
+    chatType: "all",
     chatSearch: "", threadLimit: 400, chatListLimit: 300,
     globalSearch: "", searchLimit: 60, searchSort: "best", searchIndex: null,
     highlightMsg: null, threadRange: null,
@@ -1387,7 +1483,6 @@ function periodLabel(){
 /* ---------------- "Sirf ye dekho" type filters ---------------- */
 var QUICK_DEFS = [
   { id: "all",   en: "Everything",        hi: "Sab kuch" },
-  { id: "text",  en: "Chats only (Text)", hi: "Sirf Chats (Text)" },
   { id: "image", en: "Images only",       hi: "Sirf Images" },
   { id: "video", en: "Videos only",       hi: "Sirf Videos" },
   { id: "reel",  en: "Reels only",        hi: "Sirf Reels" },
@@ -1398,14 +1493,13 @@ function quickShort(d){
   var t = quickLabel(d);
   return LANG === "en" ? t.replace(/ only.*$/, "") : t.replace("Sirf ", "");
 }
-var TYPE_UNIT = { all: "msg", text: "text", image: "photos", video: "videos", reel: "reels", voice: "voice" };
+var TYPE_UNIT = { all: "msg", image: "photos", video: "videos", reel: "reels", voice: "voice" };
 function isReelLink(link){ return !!link && /\/reels?\//i.test(link); }
 /* "Real text" matlab insaan ke likhe hue words. Instagram export me kuch
    messages text jaise dikhte hain par hote system wale hain — "Liked a
    message", "Reacted ❤️ to your message" — aur kuch sirf emoji wale hote
-   hain (😂😂🔥). Chat default me sirf real text dikhta hai; ye wale aur
-   reel-share/photo/video/voice tabhi dikhte hain jab user khud upar se
-   Sab kuch / Images / Videos / Reels / Voice chune. */
+   hain (😂😂🔥). Ye pehchan search aur connection score ki ginti ke liye
+   hai; chat me kisi insaan par click karte hi uski poori chat dikhti hai. */
 function isSystemText(text){
   var s = String(text || "").trim().replace(/\s+/g, " ");
   if (!s) return false;
@@ -1432,7 +1526,6 @@ function isRealText(m){
 }
 function msgMatchesType(m, type){
   if (!type || type === "all") return true;
-  if (type === "text") return isRealText(m);
   if (type === "image") return m.photos.length > 0;
   if (type === "video") return m.videos.length > 0;
   if (type === "reel") return !!m.share; /* reel/post share — link se reel pehchante hain, baaki shares bhi yahin */
@@ -1447,23 +1540,23 @@ function msgSubType(m){
   return isRealText(m) ? "text" : "other"; /* liked/emoji-only "text" nahi ginne */
 }
 function setQuick(q, jump){
+  if (jump) navBegin();
   S.threadRange = null; S.highlightMsg = null;
   S.quick = q;
   S.chatType = q;
-  S.mediaType = (q === "text") ? "all" : q;
+  S.mediaType = q;
   S.threadLimit = 400; S.mediaLimit = 120;
   if (jump){
-    if (q === "text") S.tab = "chats";
-    else if (q === "image" || q === "video" || q === "reel" || q === "voice") S.tab = "media";
+    /* ek option click = sirf wohi khulega; bahar aane ke liye ← arrow */
+    if (q === "image" || q === "video" || q === "reel" || q === "voice") S.tab = "media";
+    S.focused = true;
     renderTabs();
   }
   renderView();
+  if (jump){ navPush(); window.scrollTo(0, 0); }
 }
 function quickCounts(){
-  var counts = { text: 0, image: 0, video: 0, reel: 0, voice: 0 };
-  S.threads.forEach(function(t){
-    t.messages.forEach(function(m){ if (inPeriod(m.ts) && isRealText(m)) counts.text++; });
-  });
+  var counts = { image: 0, video: 0, reel: 0, voice: 0 };
   galleryItems().forEach(function(it){
     if ((S.period.year !== "all" || S.period.month !== "all") && !inPeriod(it.ts)) return;
     if (counts[it.mtype] != null) counts[it.mtype]++;
@@ -2482,7 +2575,8 @@ var NAV_ICONS = {
   more: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
-  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  star: '<path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.4l-5.8 3 1.1-6.4L.4 9.4l6.5-.9z"/>'
 };
 function navIcon(name, size){
   return '<svg width="' + (size || 25) + '" height="' + (size || 25) + '" viewBox="0 0 24 24" fill="none" ' +
@@ -2492,17 +2586,19 @@ function navIcon(name, size){
 var SIDE_NAV = [
   { tab: "overview", icon: "home",   label: "Home" },
   { tab: "media",    icon: "reels",  label: "Reels",    quick: "reel" },
-  { tab: "chats",    icon: "plane",  label: "Messages", quick: "text", badge: "chats" },
+  { tab: "chats",    icon: "plane",  label: "Messages", quick: "all", badge: "chats" },
   { action: "search", icon: "search", label: "Search" },
   { tab: "likes",    icon: "heart",  label: "Notifications", badge: "notif" },
   { tab: "people",   icon: "profile", label: "Profile" },
+  { tab: "feedback", icon: "star",   label: "Feedback" },
   { action: "more",  icon: "more",   label: "More" }
 ];
 var BOTTOM_NAV = [
   { tab: "overview", icon: "home",   label: "Home" },
   { action: "search", icon: "search", label: "Search" },
   { tab: "media",    icon: "reels",  label: "Reels",    quick: "reel" },
-  { tab: "chats",    icon: "plane",  label: "Messages", quick: "text", badge: "chats" },
+  { tab: "chats",    icon: "plane",  label: "Messages", quick: "all", badge: "chats" },
+  { tab: "feedback", icon: "star",   label: "Feedback" },
   { tab: "people",   icon: "profile", label: "Profile" }
 ];
 var TOP_TABS = [
@@ -2525,22 +2621,185 @@ function navItemHtml(item, cls){
     ? ' data-tab="' + item.tab + '"' + (item.quick ? ' data-nav-quick="' + item.quick + '"' : "")
     : ' data-nav-action="' + item.action + '"';
   return '<button type="button" class="' + cls + (active ? " on" : "") +
-    (item.action === "more" ? " nav-more" : "") + '"' + attrs +
+    (item.action === "more" ? " nav-more" : "") +
+    (item.tab === "feedback" ? " nav-feedback" : "") + '"' + attrs +
     ' aria-label="' + item.label + '"' + (active ? ' aria-current="page"' : "") + ">" +
     icon + '<span class="side-lab">' + item.label + "</span>" +
     (item.badge ? navBadge(item.badge) : "") + "</button>";
 }
+/* ---------------- browser jaise back / forward / refresh ----------------
+   Ek option click karo to sirf wohi screen khulti hai (focused). Upar
+   wale ← → arrows se peeche/aage ja sakte ho, ↻ se wahi screen dobara
+   load hoti hai. Refresh page reload NAHI karta — data memory me hai,
+   reload karne se file dobara daalni padegi; isliye sirf screen
+   dobara banti hai, data waisa ka waisa rehta hai. */
+var NAVHIST = { list: [], idx: -1, applying: false, navigating: false, scrollGuardUntil: 0 };
+var NAV_FIELDS = ["tab","focused","quick","chatType","mediaType","selectedThread",
+  "globalSearch","searchSort","chatSearch","tlType","tlSearch","likeFilter","likeSearch",
+  "peopleSearch","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","fileSearch","openFile"];
+function navSnapshot(){
+  var snap = { period: { year: S.period.year, month: S.period.month },
+               scrollY: window.scrollY || 0 };
+  NAV_FIELDS.forEach(function(k){ snap[k] = S[k]; });
+  return snap;
+}
+function navSame(a, b){
+  if (!a || !b) return false;
+  if (a.period.year !== b.period.year || a.period.month !== b.period.month) return false;
+  return NAV_FIELDS.every(function(k){ return a[k] === b[k]; });
+}
+function navBegin(){ NAVHIST.navigating = true; }
+function navPush(){
+  NAVHIST.navigating = false;
+  if (!S || !$("app").classList.contains("on")) return;
+  var snap = navSnapshot();
+  if (navSame(NAVHIST.list[NAVHIST.idx], snap)){ updateBrowserNav(); return; }
+  NAVHIST.list = NAVHIST.list.slice(0, NAVHIST.idx + 1);
+  NAVHIST.list.push(snap);
+  if (NAVHIST.list.length > 60) NAVHIST.list.shift();
+  NAVHIST.idx = NAVHIST.list.length - 1;
+  updateBrowserNav();
+}
+function navSyncCurrent(){
+  /* usi screen ke andar filter/month/search badla to current entry fresh rakho,
+     taaki back karke forward aane par wahi haal mile */
+  if (NAVHIST.applying || NAVHIST.navigating) return;
+  var cur = NAVHIST.list[NAVHIST.idx];
+  if (!cur || !S) return;
+  var snap = navSnapshot();
+  NAV_FIELDS.forEach(function(k){ cur[k] = snap[k]; });
+  cur.period = snap.period;
+}
+function navReset(){
+  NAVHIST.list = S ? [navSnapshot()] : [];
+  NAVHIST.idx = NAVHIST.list.length - 1;
+  NAVHIST.applying = false; NAVHIST.navigating = false;
+  updateBrowserNav();
+}
+function navClear(){
+  NAVHIST.list = []; NAVHIST.idx = -1;
+  NAVHIST.applying = false; NAVHIST.navigating = false;
+  var app = $("app");
+  if (app) app.classList.remove("focused");
+  updateBrowserNav();
+}
+function navScreenLabel(snap){
+  if (!snap) return "Home";
+  if (!snap.focused) return snap.globalSearch && snap.globalSearch.trim() ? "Search" : "Home";
+  if (snap.tab === "chats" && snap.selectedThread){
+    var t = S.threads.filter(function(x){ return x.id === snap.selectedThread; })[0];
+    if (t) return t.displayName || t.title || "Chat";
+  }
+  if (snap.tab === "media" && snap.mediaType && snap.mediaType !== "all")
+    return quickLabel(QUICK_DEFS.filter(function(d){ return d.id === snap.mediaType; })[0]) || "Media";
+  if (snap.tab === "chats" && snap.chatType && snap.chatType !== "all")
+    return L("Chats — ", "Chats — ") +
+      quickShort(QUICK_DEFS.filter(function(d){ return d.id === snap.chatType; })[0]);
+  return { overview: "Overview", chats: "Messages", timeline: "Timeline",
+           likes: "Notifications", people: "Profile", media: "Media",
+           files: "Files", feedback: "★ Feedback" }[snap.tab] || "Home";
+}
+function updateBrowserNav(){
+  var back = $("navBack"), fwd = $("navForward"), ref = $("navRefresh");
+  if (!back) return;
+  var prev = NAVHIST.list[NAVHIST.idx - 1], next = NAVHIST.list[NAVHIST.idx + 1];
+  back.disabled = !prev;
+  fwd.disabled = !next;
+  back.setAttribute("aria-label", prev
+    ? L("Back: ", "Peeche: ") + navScreenLabel(prev) : L("Back", "Peeche"));
+  back.title = back.getAttribute("aria-label");
+  fwd.setAttribute("aria-label", next
+    ? L("Forward: ", "Aage: ") + navScreenLabel(next) : L("Forward", "Aage"));
+  fwd.title = fwd.getAttribute("aria-label");
+  ref.setAttribute("aria-label",
+    L("Refresh this screen (your loaded data stays)", "Ye screen refresh karo (khula data waisa hi rahega)"));
+  ref.title = ref.getAttribute("aria-label");
+  var cur = NAVHIST.list[NAVHIST.idx];
+  $("navLocTitle").textContent = S && $("app").classList.contains("on")
+    ? navScreenLabel(cur || navSnapshot()) : "Home";
+  $("navLocSub").textContent = S && $("app").classList.contains("on")
+    ? periodLabel() : "";
+  var app = $("app");
+  if (app && S && NAVHIST.list.length) app.classList.toggle("focused", !!S.focused);
+}
+function navApply(entry){
+  if (!entry || !S) return;
+  NAVHIST.applying = true;
+  NAV_FIELDS.forEach(function(k){ if (entry[k] !== undefined) S[k] = entry[k]; });
+  S.period = { year: entry.period.year, month: entry.period.month };
+  S.threadRange = null; S.highlightMsg = null;
+  S.threadLimit = 400;
+  var input = $("globalSearch");
+  if (input) input.value = S.globalSearch || "";
+  renderPeriodControls();
+  renderTabs();
+  renderView();
+  renderSearchResults();
+  NAVHIST.applying = false;
+  updateBrowserNav();
+  NAVHIST.scrollGuardUntil = Date.now() + 350;
+  window.scrollTo(0, entry.scrollY || 0);
+}
+function navBack(){
+  if ($("lightbox").classList.contains("on")){ closeLightbox(); return; }
+  if (NAVHIST.idx <= 0) return;
+  NAVHIST.idx--;
+  navApply(NAVHIST.list[NAVHIST.idx]);
+}
+function navForward(){
+  if (NAVHIST.idx >= NAVHIST.list.length - 1) return;
+  NAVHIST.idx++;
+  navApply(NAVHIST.list[NAVHIST.idx]);
+}
+function navRefresh(){
+  if (!S || !$("app").classList.contains("on")) return;
+  var btn = $("navRefresh"), y = window.scrollY || 0;
+  btn.classList.remove("spinning"); void btn.offsetWidth;
+  btn.classList.add("spinning");
+  setTimeout(function(){ btn.classList.remove("spinning"); }, 600);
+  S.galleryCache = null; /* counts/gallery taaza banein */
+  renderPeriodControls();
+  renderTabs();
+  renderView();
+  renderSearchResults();
+  updateBrowserNav();
+  NAVHIST.scrollGuardUntil = Date.now() + 350;
+  window.scrollTo(0, y);
+}
+function goHome(){
+  /* logo / naam click = poora home page (profile, stories, sab) */
+  closeMoreMenu();
+  if (!S.focused && !S.globalSearch){ window.scrollTo(0, 0); return; }
+  navBegin();
+  clearGlobalSearch();
+  S.focused = false;
+  renderTabs();
+  renderView();
+  navPush();
+  window.scrollTo(0, 0);
+}
 function goTab(tab, quick){
   closeMoreMenu();
+  navBegin();
   if (S.globalSearch) clearGlobalSearch();
   S.tab = tab;
+  if (tab === "chats") S.selectedThread = null; /* Messages = logon ki list */
+  S.focused = true; /* sirf yehi option khulega */
   if (quick && S.quick !== quick) setQuick(quick, false); /* andar renderView ho jata hai */
   else renderView();
   renderTabs();
+  navPush();
   window.scrollTo(0, 0);
 }
 function focusGlobalSearch(){
   closeMoreMenu();
+  if (S.focused){
+    navBegin();
+    S.focused = false;
+    renderTabs();
+    renderView();
+    navPush();
+  }
   window.scrollTo(0, 0);
   var input = $("globalSearch");
   if (input) setTimeout(function(){ input.focus(); input.select(); }, 60);
@@ -2704,11 +2963,13 @@ function showApp(){
   var name = S.profile.name || S.ownerName || "Insta Memories";
   $("profileName").textContent = name;
   $("profileAvatar").outerHTML = avatarHtml(name).replace('class="avatar"', 'class="avatar" id="profileAvatar"');
+  S.focused = false;
   renderProfileSub();
   renderLoadReport();
   renderPeriodControls();
   renderTabs();
   renderView();
+  navReset();
   window.scrollTo(0, 0);
 }
 function renderView(){
@@ -2721,7 +2982,16 @@ function renderView(){
   else if (S.tab === "people") renderPeople(v);
   else if (S.tab === "media") renderMedia(v);
   else if (S.tab === "files") renderFiles(v);
+  else if (S.tab === "feedback") renderFeedbackView(v);
   hydrateMedia(v);
+  navSyncCurrent();
+  updateBrowserNav();
+}
+function renderFeedbackView(v){
+  /* Feedback click = sirf feedback khulega: stars, happy with service,
+     phir suggestion / update feature */
+  v.innerHTML = feedbackHtml();
+  wireFeedback(v);
 }
 
 /* ---------------- global message search ----------------
@@ -2799,6 +3069,7 @@ function renderSearchResults(){
   var box = $("searchResults");
   if (!box) return;
   var q = S ? S.globalSearch : "";
+  navSyncCurrent(); /* search query current screen me yaad rahe, back par wapas mile */
   $("app").classList.toggle("searching", !!q.trim());
   $("searchClear").classList.toggle("on", !!q);
   if (!q.trim() || !S || !S.threads.length){ box.innerHTML = ""; return; }
@@ -2827,7 +3098,7 @@ function renderSearchResults(){
     html += '<div class="peoplehits">' + found.people.map(function(t){
       return '<button type="button" class="chipbtn" data-open-thread="' + esc(t.id) + '">' +
         avatarHtml(t.displayName) + esc(t.displayName) +
-        '<span class="cnt">' + fmtNum(t.messages.filter(isRealText).length) + " text</span></button>";
+        '<span class="cnt">' + fmtNum(t.messages.length) + " messages</span></button>";
     }).join("") + "</div>";
   }
   if (results.length){
@@ -2877,31 +3148,26 @@ function clearGlobalSearch(){
 function openThreadFromSearch(threadId, msgIdx){
   var t = S.threads.filter(function(x){ return x.id === threadId; })[0];
   if (!t) return;
+  navBegin();
   clearGlobalSearch();
   S.period.year = "all"; S.period.month = "all";
-  /* search result khulne par bhi sirf real text — liked/emoji/reel wale
-     msgs aas-paas bhi nahi dikhenge */
-  S.quick = "text"; S.chatType = "text"; S.mediaType = "all";
+  /* kisi insaan par click = sirf uski poori chat, koi Text tab/filter nahi */
+  S.quick = "all"; S.chatType = "all"; S.mediaType = "all";
   S.tab = "chats";
+  S.focused = true; /* sirf is insaan ki chat */
   S.selectedThread = threadId;
   S.threadLimit = 400;
   if (msgIdx != null && isFinite(msgIdx)){
     S.highlightMsg = { threadId: threadId, idx: msgIdx };
-    /* threadRange filtered (sirf-text) list ki position par hota hai,
-       isliye raw index ko text-list wali position me badlo */
-    var pos = 0, totalText = 0;
-    t.messages.forEach(function(m, i){
-      if (!isRealText(m)) return;
-      if (i < msgIdx) pos++;
-      totalText++;
-    });
-    S.threadRange = { start: Math.max(0, pos - 60), end: Math.min(totalText, pos + 61) };
+    /* poori chat dikhti hai, isliye raw index hi position hai */
+    S.threadRange = { start: Math.max(0, msgIdx - 60), end: Math.min(t.messages.length, msgIdx + 61) };
   } else {
     S.highlightMsg = null; S.threadRange = null;
   }
   renderPeriodControls();
   renderTabs();
   renderView();
+  navPush();
   if (msgIdx != null){
     var el = document.querySelector('[data-msg-idx="' + msgIdx + '"]');
     if (el){
@@ -2997,7 +3263,7 @@ function renderChats(v){
       : (LANG === "en" ? "No chats in " + esc(periodLabel()) + ". Change the month/year above."
                        : esc(periodLabel()) + " me kisi se chat nahi hui. Upar se month/year badal ke dekho.")) + "</div>";
 
-  var chatCounts = { all: 0, text: 0, image: 0, video: 0, reel: 0, voice: 0 };
+  var chatCounts = { all: 0, image: 0, video: 0, reel: 0, voice: 0 };
   S.threads.forEach(function(t){
     t.messages.forEach(function(m){
       if (!inPeriod(m.ts)) return;
@@ -3011,23 +3277,35 @@ function renderChats(v){
         quickShort(d) + '<span class="cnt">' + fmtNum(chatCounts[d.id]) + "</span></button>";
     }).join("") + "</div>";
 
-  v.innerHTML = chipsHtml +
-    '<div class="chatgrid' + (sel ? " thread-open" : "") + '" id="chatGrid">' +
-      '<div class="chatlist">' +
-        '<input class="search" id="chatSearch" type="search" placeholder="' + L("Search name or message…", "Naam ya message search karo…") + '" value="' + esc(S.chatSearch) + '" aria-label="Chat search">' +
-        '<div class="peoplehead">' + head + "</div>" + listHtml +
-      "</div>" +
-      '<div class="threadpanel" id="threadPanel">' + (sel ? threadHtml(sel) : 
-        '<div class="empty">' + L("Choose a name on the left,<br>their full chat will show here.", "Left side se kisi ka naam chuno,<br>uski poori chat yahan dikhegi.") + '</div>') +
-      "</div>" +
+  var listBlock =
+    '<div class="chatlist">' +
+      '<input class="search" id="chatSearch" type="search" placeholder="' + L("Search name or message…", "Naam ya message search karo…") + '" value="' + esc(S.chatSearch) + '" aria-label="Chat search">' +
+      '<div class="peoplehead">' + head + "</div>" + listHtml +
     "</div>";
+  var threadBlock =
+    '<div class="threadpanel" id="threadPanel">' + (sel ? threadHtml(sel) :
+      '<div class="empty">' + L("Choose a name on the left,<br>their full chat will show here.", "Left side se kisi ka naam chuno,<br>uski poori chat yahan dikhegi.") + '</div>') +
+    "</div>";
+  if (S.focused && sel){
+    /* specific user click = sirf uski poori chat, list/chips kuch nahi */
+    v.innerHTML = '<div class="chatgrid focus-thread" id="chatGrid">' + threadBlock + "</div>";
+  } else if (S.focused){
+    /* Messages / type option = sirf logon ki list */
+    v.innerHTML = chipsHtml +
+      '<div class="chatgrid focus-list" id="chatGrid">' + listBlock + "</div>";
+  } else {
+    v.innerHTML = chipsHtml +
+      '<div class="chatgrid' + (sel ? " thread-open" : "") + '" id="chatGrid">' +
+        listBlock + threadBlock +
+      "</div>";
+  }
 
   var morePeople = $("morePeopleBtn");
   if (morePeople) morePeople.addEventListener("click", function(){
     S.chatListLimit += 300; renderView();
   });
   var search = $("chatSearch");
-  search.addEventListener("input", function(){
+  if (search) search.addEventListener("input", function(){
     S.chatSearch = search.value;
     var pos = search.selectionStart;
     renderView();
@@ -3036,21 +3314,30 @@ function renderChats(v){
   });
   v.querySelectorAll("[data-chattype]").forEach(function(b){
     b.addEventListener("click", function(){
-      /* chats ke andar hi raho — sirf selected type ke messages dikhao */
+      /* ek option click = sirf wohi khulega; bahar aane ke liye ← arrow */
+      navBegin();
       S.threadRange = null; S.highlightMsg = null;
       S.quick = b.getAttribute("data-chattype");
       S.chatType = S.quick;
-      S.mediaType = S.quick === "text" ? "all" : S.quick;
+      S.mediaType = S.quick;
       S.threadLimit = 400;
+      S.focused = true;
       renderView();
+      navPush();
+      window.scrollTo(0, 0);
     });
   });
   v.querySelectorAll("[data-thread]").forEach(function(b){
     b.addEventListener("click", function(){
+      navBegin();
       S.selectedThread = b.getAttribute("data-thread");
+      /* specific user = sirf uski poori chat; Text/media filter hata do */
+      S.quick = "all"; S.chatType = "all"; S.mediaType = "all";
       S.threadRange = null; S.highlightMsg = null;
       S.threadLimit = 400;
+      S.focused = true;
       renderView();
+      navPush();
       /* chat latest message par khule; page hi scroll hota hai, andar koi box nahi */
       var msgs = $("msgs");
       if (msgs && msgs.lastElementChild){
@@ -3090,19 +3377,6 @@ function threadHtml(t){
     (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div></div>";
 
   html += '<div class="msgs" id="msgs">';
-  if (S.chatType === "text"){
-    /* naye user ko pata chale ki kuch chhupa hai aur kaise dikhega —
-       msgs khud nahi dikhte, sirf ye ek note line dikhti hai */
-    var hiddenNoise = t.messages.filter(function(m){
-      return inPeriod(m.ts) && !isRealText(m);
-    }).length;
-    if (hiddenNoise > 0)
-      html += '<div class="sysmsg">' + (LANG === "en"
-        ? "Only real text messages are showing — " + fmtNum(hiddenNoise) +
-          " liked / emoji-only / photo / video / reel / voice messages are hidden. Tap Images, Videos, Reels or Voice above to see those, or Everything to see all."
-        : "Sirf real text messages dikh rahe hain — " + fmtNum(hiddenNoise) +
-          " liked / sirf-emoji / photo / video / reel / voice wale msgs chhupe hain. Wo dekhne ke liye upar Images, Videos, Reels ya Voice dabao, ya sab ke liye Sab kuch.") + "</div>";
-  }
   if (!total){
     html += '<div class="empty">' + (LANG === "en"
       ? "Nothing" + (S.chatType !== "all" ? " of this type" : "") + " with " + esc(t.displayName) + " in " + esc(periodLabel()) +
@@ -3152,7 +3426,6 @@ function msgHtml(m, isGroup, idx){
   var me = m.sender && m.sender === S.ownerName;
   var isCall = /call/i.test(m.type || "");
   if (isCall && !isRealText(m)){
-    if ((S.chatType || "all") === "text") return ""; /* text mode me call placeholder bhi nahi */
     var dur = "";
     if (m.callDuration){
       var sec = Number(m.callDuration);
@@ -3182,10 +3455,10 @@ function msgHtml(m, isGroup, idx){
       "</span>";
     if (m.share.text) inner += '<div class="bubble">' + linkify(m.share.text) + "</div>";
   }
-  if (m.text && (ct === "all" || (ct === "text" && isRealText(m))))
+  if (m.text && ct === "all")
     inner += '<div class="bubble">' + linkify(m.text) + "</div>";
   if (!inner) inner = '<div class="bubble" style="opacity:.65">Message</div>';
-  if (m.reactions.length && ct !== "text"){ /* text mode me reaction line bhi chhupi */
+  if (m.reactions.length){
     inner += '<div class="react">' + m.reactions.map(function(r){
       return esc(r.reaction) + (r.actor ? " " + esc(r.actor) : "");
     }).join(" · ") + "</div>";
@@ -3199,9 +3472,12 @@ function msgHtml(m, isGroup, idx){
 function wireThread(v){
   var back = $("backToList");
   if (back) back.addEventListener("click", function(){
-    S.selectedThread = null; S.threadRange = null; S.highlightMsg = null; renderView();
-    var grid = $("chatGrid");
-    if (grid) window.scrollTo(0, Math.max(0, grid.getBoundingClientRect().top + window.scrollY - 70));
+    navBegin();
+    S.selectedThread = null; S.threadRange = null; S.highlightMsg = null;
+    S.focused = true;
+    renderView();
+    navPush();
+    window.scrollTo(0, 0);
   });
   function loadEarlier(all){
     /* purane messages upar judte hain — jahan padh rahe the, wahin raho */
@@ -3640,7 +3916,12 @@ function renderOverview(v){
       L("Nobody is totally ignoring you in this period.", "Is period me koi tumhe totally ignore nahi kar raha.")) +
     '<h3 class="ov-subhead">' + esc(L("Totals — ", "Totals — ") + periodLabel()) + "</h3>";
 
-  v.innerHTML = connectionHtml +
+  v.innerHTML =
+    '<button type="button" class="feedback-cta ov-feedback-cta" data-feedback-open>' +
+      "★ " + esc(L("Review / Feedback — stars do, happy with service? suggestion / update idea batao",
+                   "Review / Feedback — stars do, service se happy ho? suggestion / update idea batao")) +
+    "</button>" +
+    connectionHtml +
     '<div class="stats">' +
       stat(fmtNum(msgP), "Messages · " + periodLabel()) +
       stat(fmtNum(Object.keys(peopleP).length), L("People chatted with", "Logon se chat")) +
@@ -3684,19 +3965,34 @@ function renderOverview(v){
     return '<button type="button" class="stat" data-quick-jump="' + quick + '"><div class="v">' + esc(val) +
       '</div><div class="k">' + esc(key) + "</div></button>";
   }
+  v.querySelectorAll("[data-feedback-open]").forEach(function(b){
+    b.addEventListener("click", function(){ goTab("feedback"); });
+  });
   v.querySelectorAll("[data-quick-jump]").forEach(function(b){
     b.addEventListener("click", function(){ setQuick(b.getAttribute("data-quick-jump"), true); });
   });
   v.querySelectorAll("[data-year]").forEach(function(b){
     b.addEventListener("click", function(){
-      S.tab = "chats"; renderTabs();
+      navBegin();
+      S.tab = "chats"; S.focused = true; renderTabs();
       setPeriod(Number(b.getAttribute("data-year")), "all");
+      navPush();
+      window.scrollTo(0, 0);
     });
   });
   v.querySelectorAll("[data-open-thread]").forEach(function(b){
     b.addEventListener("click", function(){
+      navBegin();
       S.selectedThread = b.getAttribute("data-open-thread");
-      S.tab = "chats"; renderTabs(); renderView();
+      S.quick = "all"; S.chatType = "all"; S.mediaType = "all";
+      S.threadRange = null; S.highlightMsg = null; S.threadLimit = 400;
+      S.tab = "chats"; S.focused = true; renderTabs(); renderView();
+      navPush();
+      var msgs = $("msgs");
+      if (msgs && msgs.lastElementChild){
+        var y = msgs.lastElementChild.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 24;
+        window.scrollTo(0, Math.max(0, y));
+      }
     });
   });
   /* Overview connection controls */
@@ -3833,8 +4129,17 @@ function renderTimeline(v){
   v.querySelectorAll("[data-open-thread]").forEach(function(a){
     a.addEventListener("click", function(ev){
       ev.preventDefault();
+      navBegin();
       S.selectedThread = a.getAttribute("data-open-thread");
-      S.tab = "chats"; renderTabs(); renderView();
+      S.quick = "all"; S.chatType = "all"; S.mediaType = "all";
+      S.threadRange = null; S.highlightMsg = null; S.threadLimit = 400;
+      S.tab = "chats"; S.focused = true; renderTabs(); renderView();
+      navPush();
+      var msgs = $("msgs");
+      if (msgs && msgs.lastElementChild){
+        var y = msgs.lastElementChild.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 24;
+        window.scrollTo(0, Math.max(0, y));
+      }
     });
   });
   $("csvBtn").addEventListener("click", function(){
@@ -4047,11 +4352,15 @@ function renderMedia(v){
 
   v.querySelectorAll("[data-mtype]").forEach(function(b){
     b.addEventListener("click", function(){
+      navBegin();
       S.quick = b.getAttribute("data-mtype");
       S.mediaType = S.quick;
       S.chatType = S.quick;
       S.mediaLimit = 120; S.threadLimit = 400;
+      S.focused = true;
       renderView();
+      navPush();
+      window.scrollTo(0, 0);
     });
   });
   v.querySelectorAll("[data-mf]").forEach(function(b){
@@ -4089,9 +4398,13 @@ function renderFiles(v){
   var rows = S.files.filter(function(f){ return !q || f.path.toLowerCase().indexOf(q) !== -1; });
   var open = S.files.filter(function(f){ return f.path === S.openFile; })[0];
 
-  var html = '<div class="panel"><h3>' + L("All files in the export (", "Export ki saari files (") + fmtNum(S.files.length) + ")</h3>" +
+  var onlyFile = !!(open && S.focused);
+  var html = '<div class="panel"><h3>' + (onlyFile
+      ? esc(L("File", "File"))
+      : L("All files in the export (", "Export ki saari files (") + fmtNum(S.files.length) + ")") + "</h3>" +
+    (onlyFile ? "" :
     '<p class="hint">' + L("Everything that was inside the file is here. Tap any JSON/HTML file to read the data inside it.", "Jo kuch file ke andar tha, sab yahan hai. Kisi JSON/HTML file par tap karke uska andar ka data padh sakte ho.") + '</p>' +
-    '<input class="search" id="fileSearch" type="search" placeholder="' + L("Search files… (like message, likes, followers)", "File search karo… (jaise message, likes, followers)") + '" value="' + esc(S.fileSearch) + '" aria-label="File search">';
+    '<input class="search" id="fileSearch" type="search" placeholder="' + L("Search files… (like message, likes, followers)", "File search karo… (jaise message, likes, followers)") + '" value="' + esc(S.fileSearch) + '" aria-label="File search">');
   if (open){
     html += '<div style="margin-bottom:14px"><b style="word-break:break-all">' + esc(open.path) + "</b> " +
       '<button type="button" class="chipbtn" id="closeFile" style="margin-left:8px">' + L("Close", "Band karo") + '</button>';
@@ -4127,33 +4440,39 @@ function renderFiles(v){
     }
     html += "</div>";
   }
-  html += rows.slice(0, 600).map(function(f){
+  if (!onlyFile) html += rows.slice(0, 600).map(function(f){
     return '<button type="button" class="filerow" data-file="' + esc(f.path) + '">' +
       '<span class="grow"><span class="fp">' + esc(f.path) + "</span>" +
       '<span class="fm" style="display:block">' + esc(f.kind.toUpperCase()) +
       (f.size ? " · " + fmtSize(f.size) : "") + (f.error ? L(" · could not read", " · padh nahi payi") : "") + "</span></span>" +
       "<span>›</span></button>";
   }).join("");
-  if (rows.length > 600) html += '<p class="hint" style="text-align:center">' + L("First 600 files — search to find the rest.", "Pehli 600 files — search karke baaki dhoondo.") + '</p>';
-  if (!rows.length) html += '<div class="empty">' + L("No such file found.", "Aisi koi file nahi mili.") + '</div>';
+  if (!onlyFile && rows.length > 600) html += '<p class="hint" style="text-align:center">' + L("First 600 files — search to find the rest.", "Pehli 600 files — search karke baaki dhoondo.") + '</p>';
+  if (!onlyFile && !rows.length) html += '<div class="empty">' + L("No such file found.", "Aisi koi file nahi mili.") + '</div>';
   html += "</div>";
   v.innerHTML = html;
 
   var s = $("fileSearch");
-  s.addEventListener("input", function(){
+  if (s) s.addEventListener("input", function(){
     S.fileSearch = s.value;
     var pos = s.selectionStart; renderView();
     var s2 = $("fileSearch"); if (s2){ s2.focus(); try { s2.setSelectionRange(pos, pos); } catch(e){} }
   });
   v.querySelectorAll("[data-file]").forEach(function(b){
     b.addEventListener("click", function(){
+      navBegin();
       S.openFile = b.getAttribute("data-file");
+      S.focused = true; /* sirf yehi file khulegi */
       renderView();
+      navPush();
       window.scrollTo(0, 0);
     });
   });
   var cf = $("closeFile");
-  if (cf) cf.addEventListener("click", function(){ S.openFile = null; renderView(); });
+  if (cf) cf.addEventListener("click", function(){
+    if (NAVHIST.idx > 0){ navBack(); return; }
+    S.openFile = null; renderView();
+  });
 }
 
 /* ---------------- lightbox ---------------- */
@@ -4220,7 +4539,7 @@ function snapshotState(){
   };
 }
 function uiState(){
-  return { period: S.period, tab: S.tab, selectedThread: S.selectedThread,
+  return { period: S.period, tab: S.tab, focused: !!S.focused, selectedThread: S.selectedThread,
     quick: S.quick, chatType: S.chatType, chatSearch: S.chatSearch,
     globalSearch: S.globalSearch, searchSort: S.searchSort,
     tlType: S.tlType, tlSearch: S.tlSearch, likeFilter: S.likeFilter,
@@ -4272,6 +4591,7 @@ async function buildVault(pin, includeMedia, onProgress){
   return { salt: salt, key: key, vault: vault };
 }
 function clearAppDom(){
+  navClear();
   $("view").innerHTML = "";
   $("searchResults").innerHTML = "";
   $("loadReport").innerHTML = "";
@@ -4395,7 +4715,7 @@ function restoreFromSnapshot(snap, ui){
     }
   });
   if (ui){
-    ["period","tab","selectedThread","quick","chatType","chatSearch","globalSearch",
+    ["period","tab","focused","selectedThread","quick","chatType","chatSearch","globalSearch",
      "searchSort","tlType","tlSearch","likeFilter","likeSearch","peopleSearch",
      "mediaType","mediaFilter","mediaSearch","ovFilter","ovSearch","ovOpen","ovShow",
      "fileSearch","openFile"]
@@ -4412,6 +4732,7 @@ function restoreFromSnapshot(snap, ui){
   renderPeriodControls();
   renderTabs();
   renderView();
+  navReset();
   $("globalSearch").value = S.globalSearch || "";
   renderSearchResults();
   if (ui && ui.scrollY) window.scrollTo(0, ui.scrollY);
@@ -4447,7 +4768,7 @@ function wipeAll(){
   threadMap = dict();
   resetSecurity();
   SEC.autoLockMin = null;
-  $("app").classList.remove("on");
+  $("app").classList.remove("on", "focused", "searching");
   $("landing").style.display = "";
   $("progress").classList.remove("on");
   window.scrollTo(0, 0);
@@ -4649,11 +4970,8 @@ function tipName(el){
 function quickTip(id, inChat){
   var map = {
     all: ["eye", "Everything", "Sab kuch",
-      "Click and everything shows — text, photos, videos, reels, voice, and also “Liked a message” and emoji-only messages. Nothing stays hidden. By default chats show only real text, so use this only when you want it all.",
-      "Click karte hi sab kuch dikhega — text, photos, videos, reels, voice, aur “Liked a message” aur sirf-emoji wale msgs bhi. Kuch chhupa nahi rahega. Default me chat me sirf real text dikhta hai, ye tabhi dabao jab sab dekhna ho."],
-    text: ["chat", "Text chats only (default)", "Sirf text chats (default)",
-      "This is the default: only real written messages show. “Liked a message”, emoji-only messages, reel shares, photos, videos and voice notes stay hidden until you tap Images, Videos, Reels, Voice or Everything above.",
-      "Ye default hai: sirf real likhe hue messages dikhenge. “Liked a message”, sirf-emoji wale msgs, reel share, photos, videos aur voice notes chhupe rahenge, jab tak upar Images, Videos, Reels, Voice ya Sab kuch na dabao."],
+      "Click and everything shows — text, photos, videos, reels, voice, and also “Liked a message” and emoji-only messages. Nothing stays hidden.",
+      "Click karte hi sab kuch dikhega — text, photos, videos, reels, voice, aur “Liked a message” aur sirf-emoji wale msgs bhi. Kuch chhupa nahi rahega."],
     image: ["image", "Images only", "Sirf images",
       "Only photos/images will show, from all chats and posts of the selected month/year. Tap any photo to see it big.",
       "Sirf photos/images dikhengi, chune hue month/year ki saari chats aur posts se. Kisi photo par tap karte hi badi dikhegi."],
@@ -4838,8 +5156,8 @@ function tipFor(el){
       "Ye poore page ka time control karta hai: month aur year chuno, chats, media, likes aur timeline sab sirf usi period ke dikhenge. <b>All time</b> me sab kuch dikhta hai.");
   if (el.classList && el.classList.contains("lab") && el.closest(".quickbar"))
     return T("filter", "Show only… filter", "Sirf ye dekho… filter",
-      "These buttons filter by type. Chats show only real text by default — “Liked a message”, emoji-only and reel-share messages stay hidden. Tap Images, Videos, Reels or Voice to see those instead. The number on each button is how many there are in the selected period.",
-      "Ye buttons type ke hisaab se filter karte hain. Chat me by default sirf real text dikhta hai — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rehte hain. Wo dekhne ke liye Images, Videos, Reels ya Voice dabao. Har button par wala number batata hai chune hue period me kitne hain.");
+      "These buttons filter by type. Tap a person and only their full chat shows; tap Images, Videos, Reels or Voice to see just that type instead. The number on each button is how many there are in the selected period.",
+      "Ye buttons type ke hisaab se filter karte hain. Kisi insaan par tap karte hi sirf uski poori chat dikhegi; sirf ek type dekhna ho to Images, Videos, Reels ya Voice dabao. Har button par wala number batata hai chune hue period me kitne hain.");
   /* ---- quick filter + chat type + media type ---- */
   if (el.hasAttribute && el.hasAttribute("data-quick"))
     return quickTip(el.getAttribute("data-quick"), false);
@@ -4878,8 +5196,8 @@ function tipFor(el){
   if (el.hasAttribute && el.hasAttribute("data-tab")){
     var tabs = {
       chats: ["chat", "Messages", "Messages",
-        "All your conversations, person by person. Tap a name to open that chat — by default only real text messages show inside (“Liked a message”, emoji-only and reel-share messages stay hidden). Use the filter above for images, videos, reels or voice.",
-        "Tumhari saari baatcheet, ek-ek insaan ke hisaab se. Naam par tap karte hi uski chat khulegi — andar by default sirf real text messages dikhenge (“Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge). Images, videos, reels ya voice ke liye upar wala filter dabao."],
+        "All your conversations, person by person. Tap a name and only that person's full chat shows — text, photos, videos, reels and voice together.",
+        "Tumhari saari baatcheet, ek-ek insaan ke hisaab se. Naam par tap karte hi sirf usi insaan ki poori chat dikhegi — text, photos, videos, reels aur voice sab ek saath."],
       overview: ["eye", "Overview", "Overview",
         "Mutual conversations, one-sided text, people who totally ignore you, and a Connection Scoreboard (best connection on top, medals for the top 3) from messages sent and received — plus totals and activity by year. Tap + on any person for their full relation detail.",
         "Mutual conversation, one-sided text, totally ignore karne wale log, aur bheje/mile messages se bana Connection Scoreboard (best connection sabse upar, top 3 ko medal) — saath me totals aur saal ki activity. Kisi insaan par + dabane se uski poori relation detail dikhegi."],
@@ -4926,8 +5244,8 @@ function tipFor(el){
   if (el.hasAttribute && el.hasAttribute("data-open-thread"))
     return T("chat", name ? "Open " + esc(name) + "'s chat" : "Open chat",
              name ? esc(name) + " ki chat kholo" : "Chat kholo",
-      "Click and the chat opens with only real text messages — “Liked a message”, emoji-only and reel-share messages stay hidden. Use the filter above if you want images, videos, reels or voice.",
-      "Click karte hi chat sirf real text messages ke saath khulegi — “Liked a message”, sirf-emoji aur reel-share wale msgs chhupe rahenge. Images, videos, reels ya voice chahiye to upar wala filter dabao.");
+      "Click and only this person's full chat opens — text, photos, videos, reels and voice together.",
+      "Click karte hi sirf is insaan ki poori chat khulegi — text, photos, videos, reels aur voice sab ek saath.");
   if (el.hasAttribute && el.hasAttribute("data-thread"))
     return T("chat", name ? esc(name) + " — open chat" : "Open chat",
              name ? esc(name) + " — chat kholo" : "Chat kholo",
@@ -5103,6 +5421,8 @@ function tipKey(el){
   if (attr("data-ovdetail") != null) return "ovdetail";
   if (attr("data-ovmore") != null) return "ovmore";
   if ((v = attr("data-ovfilter")) != null) return "ovfilter:" + v;
+  if (attr("data-feedback-open") != null) return "feedback-open";
+  if (attr("data-fb-happy") != null) return "fb-happy";
   if (attr("data-open-thread") != null) return "open-thread";
   if (attr("data-thread") != null) return "open-chat";
   if (attr("data-year") != null) return "year";
@@ -5172,16 +5492,14 @@ var SHORT_TIPS = {
                     "Month/year limit hat jayegi — sab kuch ek saath dikhega."],
   "quick:all": ["Everything shows, including liked/emoji-only messages.",
                 "Sab kuch dikhega, liked/sirf-emoji wale msgs bhi."],
-  "quick:text": ["Default: only real text messages. Liked, emoji-only and reel shares stay hidden.",
-                 "Default: sirf real text messages. Liked, sirf-emoji aur reel-share chhupe rahenge."],
   "quick:image": ["Only photos. Tap one to see it big.", "Sirf photos. Tap karte hi badi dikhegi."],
   "quick:video": ["Only videos. Tap one to play it big.", "Sirf videos. Tap karte hi badi chalegi."],
   "quick:reel": ["Only reels, including reels shared in chats.",
                  "Sirf reels, chats me share ki gayi reels bhi."],
   "quick:voice": ["Only voice notes. Press play to listen.",
                   "Sirf voice notes. Play dabakar sun sakte ho."],
-  "tab:chats": ["Chats person by person. Tap a name to open; only real text shows by default.",
-                "Chats insaan ke hisaab se. Naam tap karte hi khulegi; default sirf real text dikhega."],
+  "tab:chats": ["Chats person by person. Tap a name and only their full chat shows.",
+                "Chats insaan ke hisaab se. Naam tap karte hi sirf uski poori chat dikhegi."],
   "tab:overview": ["Mutual, one-sided, totally ignores, and the Connection Scoreboard with medals for the top 3.",
                    "Mutual, one-sided, totally ignores, aur Connection Scoreboard — top 3 ko medal."],
   "fb-star": ["Tap to give stars. Tap the same star again to remove the rating. Nothing is sent from this page.",
@@ -5217,10 +5535,32 @@ var SHORT_TIPS = {
                 "Saari photos, videos, reels aur voice ek gallery me."],
   "tab:files": ["Every file in your export. Tap one to peek inside.",
                 "Export ki har file. Tap karke andar jhaank sakte ho."],
+  "tab:feedback": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
+                   "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
+  "more:feedback": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
+                    "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
+  "feedback-open": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
+                    "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
+  "fb-happy": ["Tell us if you are happy with the service. Tap again to remove.",
+               "Batao service se happy ho ya nahi. Dobara dabane se hat jayega."],
+  "id:navBack": ["Back to the previous screen — like a browser back button.",
+                 "Pichli screen par wapas — browser ke back button jaisa."],
+  "id:navForward": ["Forward again, after going back.",
+                    "Back ke baad phir aage wali screen par."],
+  "id:navRefresh": ["Reloads only this screen. Your loaded data stays — the file will not be asked again.",
+                    "Sirf ye screen dobara load hogi. Khula data waisa hi rahega — file dobara nahi maangegi."],
+  "id:landingFeedbackBtn": ["Jump to the feedback form: stars, happy with service?, suggestion.",
+                            "Seedha feedback form par: stars, service se happy ho?, suggestion."],
+  "id:profileFeedbackBtn": ["Stars, happy with service?, and your suggestion — opens only the feedback screen.",
+                            "Stars, service se happy ho?, aur tumhara suggestion — sirf feedback screen khulegi."],
+  "id:homeLogoBtn": ["Back to the full home page — profile, stories, everything.",
+                     "Poore home page par wapas — profile, stories, sab kuch."],
+  "id:topHomeBtn": ["Back to the full home page — profile, stories, everything.",
+                    "Poore home page par wapas — profile, stories, sab kuch."],
   "open-chat": ["Opens this chat. Badge = messages matching the current filter.",
                 "Ye chat khulegi. Badge = current filter me kitne messages hain."],
-  "open-thread": ["Opens the chat with only real text messages.",
-                  "Chat sirf real text messages ke saath khulegi."],
+  "open-thread": ["Opens only this person's full chat.",
+                  "Sirf is insaan ki poori chat khulegi."],
   "open-msg": ["Opens this exact message inside its chat, highlighted.",
                "Yehi message uski chat me highlight hokar khulega."],
   "id:backToList": ["Back to the people list.", "Logon ki list par wapas."],
@@ -5353,7 +5693,7 @@ function wireHoverTips(){
    khol sakte ho (title/body pehle se bhara milega; wahan Submit
    dabane par hi feedback jayega). Chats/personal data isme kabhi
    shamil nahi hota — preview me jo dikhta hai, bas wahi jayega. */
-var FB = { rating: 0, help: "none", helpDetail: "", idea: "" };
+var FB = { rating: 0, happy: "", help: "none", helpDetail: "", idea: "" };
 var FB_GITHUB_ISSUE = "https://github.com/Abhi7849/insta-memories/issues/new";
 function fbHelpOptions(){
   return [
@@ -5381,14 +5721,19 @@ function fbText(){
     L("Rating: ", "Rating: ") + stars,
     L("Help needed: ", "Help chahiye: ") + (helpLab ? helpLab.lab : FB.help)
   ];
+  if (FB.happy)
+    lines.push(L("Happy with service: ", "Service se happy: ") +
+      (FB.happy === "yes" ? L("Yes, happy", "Haan, happy hu")
+       : FB.happy === "okay" ? L("Okay", "Theek-thaak")
+       : L("Not happy", "Happy nahi hu")));
+  if (FB.idea.trim())
+    lines.push(L("Suggestion / update this feature: ", "Suggestion / ye feature update karo: ") + FB.idea.trim());
   if (FB.helpDetail.trim())
     lines.push(L("Help detail: ", "Help ki detail: ") + FB.helpDetail.trim());
-  if (FB.idea.trim())
-    lines.push(L("Upgrade idea: ", "Upgrade idea: ") + FB.idea.trim());
   return lines.join("\n");
 }
 function fbIsEmpty(){
-  return !FB.rating && !FB.helpDetail.trim() && !FB.idea.trim() && FB.help === "none";
+  return !FB.rating && !FB.happy && !FB.helpDetail.trim() && !FB.idea.trim() && FB.help === "none";
 }
 function feedbackHtml(){
   var stars = [1, 2, 3, 4, 5].map(function(n){
@@ -5396,36 +5741,53 @@ function feedbackHtml(){
       '" data-fb-star="' + n + '" aria-label="' + n + ' / 5" aria-pressed="' +
       (FB.rating === n ? "true" : "false") + '">★</button>';
   }).join("");
+  function happyBtn(id, lab){
+    return '<button type="button" class="fb-happybtn' + (FB.happy === id ? " on" : "") +
+      '" data-fb-happy="' + id + '" aria-pressed="' + (FB.happy === id ? "true" : "false") +
+      '">' + lab + "</button>";
+  }
   return '<section class="panel fb-section" aria-label="' +
     esc(L("Review and feedback", "Review aur feedback")) + '">' +
-    "<h3>" + esc(L("Review / Feedback — help make it better",
-                   "Review / Feedback — ise aur behtar banane me help karo")) + "</h3>" +
-    '<p class="hint">' + L(
-      "Give stars, tell us where you need help, or suggest an upgrade. <b>Please note:</b> this page has no server, so nothing is sent from here automatically and there is no Submit button on this page. Copy your feedback and send it anywhere you like, or open a GitHub issue — it opens in a new tab with your feedback already filled in, and it is sent only when you press Submit there (a GitHub account is needed for that). Your chats and personal data are never included; only what you see in the preview below goes. Please do not write personal chat details in the feedback.",
-      "Stars do, batao kis cheez me help chahiye, ya naya upgrade idea do. <b>Dhyaan do:</b> is page ka koi server nahi hai, isliye yahan se kuch bhi apne aap nahi jata aur is page par Submit button bhi nahi hai. Feedback copy karke jahan chaho bhej do, ya GitHub issue kholo — wo naye tab me tumhara feedback pehle se bhara hua khulega, aur wahan Submit dabane par hi jayega (uske liye GitHub account chahiye). Tumhari chats aur personal data isme kabhi shamil nahi hota; neeche preview me jo dikhta hai, bas wahi jayega. Feedback me personal chat ki baatein mat likho.") + "</p>" +
+    "<h3>★ " + esc(L("Review / Feedback", "Review / Feedback")) + "</h3>" +
+    /* 1) stars — click karte hi sabse pehle */
+    '<div class="fb-q" style="margin-top:4px">' + esc(L("How many stars?", "Kitne stars doge?")) + "</div>" +
     '<div class="fb-stars" role="group" aria-label="' + esc(L("Your rating", "Tumhari rating")) + '">' +
       stars + '<span class="fb-ratinglab" data-fb-ratinglab>' +
       esc(FB.rating ? FB.rating + "/5 — " + fbRatingLabel(FB.rating)
                     : L("Tap a star to rate", "Rating ke liye star dabao")) + "</span></div>" +
+    /* 2) happy with service? */
+    '<div class="fb-q">' + esc(L("Happy with service?", "Service se happy ho?")) + "</div>" +
+    '<div class="fb-happy" role="group" aria-label="' +
+      esc(L("Happy with service?", "Service se happy ho?")) + '">' +
+      happyBtn("yes", "😊 " + esc(L("Yes, happy", "Haan, happy hu"))) +
+      happyBtn("okay", "😐 " + esc(L("Okay", "Theek-thaak"))) +
+      happyBtn("no", "😞 " + esc(L("Not happy", "Happy nahi hu"))) +
+    "</div>" +
+    /* 3) suggestion / update feature */
+    '<div class="fb-q">' + esc(L("Suggestion — you can update this feature…",
+                                 "Suggestion — ye feature update karo…")) + "</div>" +
+    '<div class="fb-field"><textarea data-fb-idea maxlength="2000" style="min-height:104px" placeholder="' +
+      esc(L("Example: show who replies fastest… / this button should also…",
+            "Example: kaun sabse fast reply karta hai, ye dikhao… / is button me ye bhi hona chahiye…")) + '">' +
+      esc(FB.idea) + "</textarea></div>" +
+    /* 4) help chahiye to */
+    '<div class="fb-q">' + esc(L("Need help with something?", "Kisi cheez me help chahiye?")) + "</div>" +
     '<div class="fb-grid">' +
       '<div class="fb-field"><label>' + esc(L("Help needed with", "Kis cheez me help chahiye")) + "</label>" +
         '<select data-fb-help aria-label="' + esc(L("Help needed with", "Kis cheez me help chahiye")) + '">' +
         fbHelpOptions().map(function(o){
           return '<option value="' + o.id + '"' + (FB.help === o.id ? " selected" : "") +
             ">" + esc(o.lab) + "</option>";
-        }).join("") + "</select>" +
-        '<label style="margin-top:12px">' + esc(L("Help detail (optional)", "Help ki detail (optional)")) + "</label>" +
-        '<textarea data-fb-helpdetail maxlength="2000" placeholder="' +
+        }).join("") + "</select></div>" +
+      '<div class="fb-field"><label>' + esc(L("Help detail (optional)", "Help ki detail (optional)")) + "</label>" +
+        '<textarea data-fb-helpdetail maxlength="2000" style="min-height:52px" placeholder="' +
           esc(L("Example: my ZIP opens but one chat is missing…",
                 "Example: ZIP khul rahi hai par ek chat nahi mil rahi…")) + '">' +
           esc(FB.helpDetail) + "</textarea></div>" +
-      '<div class="fb-field"><label>' + esc(L("Upgrade idea — what new feature do you want?",
-                                               "Upgrade idea — kaunsa naya feature chahiye?")) + "</label>" +
-        '<textarea data-fb-idea maxlength="2000" style="min-height:172px" placeholder="' +
-          esc(L("Example: show who replies fastest…",
-                "Example: kaun sabse fast reply karta hai, ye dikhao…")) + '">' +
-          esc(FB.idea) + "</textarea></div>" +
     "</div>" +
+    '<p class="fb-note">' + L(
+      "<b>Please note:</b> this page has no server, so nothing is sent from here automatically and there is no Submit button on this page. Copy your feedback and send it anywhere you like, or open a GitHub issue — it opens in a new tab with your feedback already filled in, and it is sent only when you press Submit there (a GitHub account is needed for that). Your chats and personal data are never included; only what you see in the preview below goes. Please do not write personal chat details in the feedback.",
+      "<b>Dhyaan do:</b> is page ka koi server nahi hai, isliye yahan se kuch bhi apne aap nahi jata aur is page par Submit button bhi nahi hai. Feedback copy karke jahan chaho bhej do, ya GitHub issue kholo — wo naye tab me tumhara feedback pehle se bhara hua khulega, aur wahan Submit dabane par hi jayega (uske liye GitHub account chahiye). Tumhari chats aur personal data isme kabhi shamil nahi hota; neeche preview me jo dikhta hai, bas wahi jayega. Feedback me personal chat ki baatein mat likho.") + "</p>" +
     '<div class="fb-previewlab">' + esc(L("Preview — exactly this will be copied / filled in the GitHub issue:",
                                           "Preview — bilkul yehi copy hoga / GitHub issue me bharega:")) + "</div>" +
     '<textarea class="fb-preview" data-fb-preview readonly aria-label="' +
@@ -5453,6 +5815,11 @@ function fbSync(){
       var n = Number(b.getAttribute("data-fb-star"));
       b.classList.toggle("on", FB.rating >= n);
       b.setAttribute("aria-pressed", FB.rating === n ? "true" : "false");
+    });
+    sec.querySelectorAll("[data-fb-happy]").forEach(function(b){
+      var on = FB.happy === b.getAttribute("data-fb-happy");
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     var lab = sec.querySelector("[data-fb-ratinglab]");
     if (lab) lab.textContent = FB.rating
@@ -5488,6 +5855,13 @@ function wireFeedback(root){
       b.addEventListener("click", function(){
         var n = Number(b.getAttribute("data-fb-star"));
         FB.rating = FB.rating === n ? 0 : n; /* same star dobara = rating hatao */
+        fbSync();
+      });
+    });
+    sec.querySelectorAll("[data-fb-happy]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-fb-happy");
+        FB.happy = FB.happy === id ? "" : id; /* dobara dabao = hatao */
         fbSync();
       });
     });
@@ -5535,7 +5909,7 @@ function wireFeedback(root){
     });
     var clearBtn = sec.querySelector("[data-fb-clear]");
     if (clearBtn) clearBtn.addEventListener("click", function(){
-      FB = { rating: 0, help: "none", helpDetail: "", idea: "" };
+      FB = { rating: 0, happy: "", help: "none", helpDetail: "", idea: "" };
       fbSync();
       fbShowMsg(sec, "", true);
     });
@@ -5608,6 +5982,31 @@ document.addEventListener("DOMContentLoaded", function(){
   $("searchClear").addEventListener("click", function(){
     clearGlobalSearch();
     $("globalSearch").focus();
+  });
+  /* browser jaise arrows + Feedback hamesha visible */
+  $("navBack").addEventListener("click", navBack);
+  $("navForward").addEventListener("click", navForward);
+  $("navRefresh").addEventListener("click", navRefresh);
+  $("homeLogoBtn").addEventListener("click", goHome);
+  $("topHomeBtn").addEventListener("click", goHome);
+  $("profileFeedbackBtn").addEventListener("click", function(){ goTab("feedback"); });
+  $("landingFeedbackBtn").addEventListener("click", function(){
+    var el = $("feedbackLanding");
+    if (!el) return;
+    el.scrollIntoView({ behavior: "instant", block: "start" });
+    el.classList.add("fb-flash");
+    setTimeout(function(){ el.classList.remove("fb-flash"); }, 1600);
+  });
+  window.addEventListener("scroll", function(){
+    var cur = NAVHIST.list[NAVHIST.idx];
+    if (cur && Date.now() > NAVHIST.scrollGuardUntil) cur.scrollY = window.scrollY || 0;
+  }, { passive: true });
+  document.addEventListener("keydown", function(e){
+    if (!e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowLeft"){ e.preventDefault(); navBack(); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); navForward(); }
   });
   $("prevMonth").addEventListener("click", function(){ stepMonth(-1); });
   $("nextMonth").addEventListener("click", function(){ stepMonth(1); });
@@ -5695,7 +6094,8 @@ document.addEventListener("DOMContentLoaded", function(){
     b.addEventListener("click", function(){
       var a = b.getAttribute("data-more");
       closeMoreMenu();
-      if (a === "sec") openSecDialog();
+      if (a === "feedback") goTab("feedback");
+      else if (a === "sec") openSecDialog();
       else if (a === "lock") lockApp();
       else if (a === "wipe") wipeAll();
     });
