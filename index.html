@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Insta Memories — Purani Instagram Chats Viewer</title>
+<title>Insta Memories — Instagram Chats Viewer</title>
 <meta name="referrer" content="no-referrer" />
 <!-- Security: data kahin bahar nahi ja sakta. connect-src 'none' = koi fetch/XHR/beacon nahi;
      img/media sirf blob: (tumhari apni file) — bahari tracking/exfiltration blocked. -->
@@ -29,7 +29,9 @@
     }
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{touch-action:pan-y;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
   body{
     margin:0; color:var(--ink);
     background:
@@ -37,7 +39,6 @@
       radial-gradient(820px 520px at 92% 4%, rgba(79,91,213,.18), transparent 60%),
       radial-gradient(760px 620px at 55% 108%, rgba(250,126,30,.14), transparent 62%),
       var(--bg);
-    background-attachment:fixed;
     font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
@@ -85,6 +86,12 @@
   .err{background:#fdecec;color:#8c1d1d;border:1px solid #f5c2c2;border-radius:14px;padding:14px 16px;margin-top:16px;font-size:14.5px;line-height:1.5;display:none}
   @media (prefers-color-scheme: dark){.err{background:#3a171d;color:#ffb4b4;border-color:#5c2430}}
   .err.on{display:block}
+  .report{border-radius:16px;padding:14px 16px;margin:0 0 14px;font-size:14.5px;line-height:1.6;box-shadow:var(--shadow)}
+  .report.ok{background:var(--panel);border:1px solid var(--line)}
+  .report.warn{background:#fff4e0;color:#6b4a00;border:1px solid #f0d9a8}
+  @media (prefers-color-scheme: dark){.report.warn{background:#33270e;color:#ffd98a;border-color:#5c4718}}
+  .report ul{margin:6px 0 0;padding-left:20px}
+  .report li{word-break:break-all}
 
   /* ---------- app ---------- */
   #app{display:none}
@@ -170,7 +177,7 @@
   .person .meta{text-align:right;flex:none}
   .person .dt{color:var(--muted);font-size:12px;font-weight:700}
   .person .badge{display:inline-block;margin-top:4px;background:var(--chip);color:var(--accent);font-weight:800;font-size:12px;border-radius:99px;padding:2px 9px}
-  .threadpanel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .threadpanel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
   .threadhead{display:flex;align-items:center;gap:11px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .threadhead .avatar{width:42px;height:42px;font-size:16px}
   .threadhead h3{margin:0;font-size:16.5px}
@@ -181,7 +188,8 @@
     .chatgrid:not(.thread-open) .threadpanel{display:none}
     .backbtn{display:inline-flex}
   }
-  .msgs{padding:16px 14px 20px;display:flex;flex-direction:column;gap:3px;max-height:72vh;overflow-y:auto}
+  .msgs{padding:16px 14px 20px;display:flex;flex-direction:column;gap:3px}
+  .chatlist,.threadpanel{touch-action:pan-y}
   .daysep{align-self:center;background:var(--chip);color:var(--muted);font-size:12px;font-weight:800;border-radius:99px;padding:4px 13px;margin:14px 0 8px}
   .msg{max-width:78%;display:flex;flex-direction:column}
   .msg.me{align-self:flex-end;align-items:flex-end}
@@ -230,13 +238,18 @@
   .filerow .grow{flex:1;min-width:0}
   .filerow .fp{font-weight:700;font-size:13.5px;word-break:break-all;line-height:1.4}
   .filerow .fm{color:var(--muted);font-size:12.5px}
-  pre.raw{background:var(--panel2);border-radius:12px;padding:14px;overflow:auto;max-height:60vh;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  pre.raw{background:var(--panel2);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
   .lightbox{position:fixed;inset:0;background:rgba(8,6,12,.92);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
   .lightbox.on{display:flex}
   .lightbox img,.lightbox video{max-width:96vw;max-height:88vh;border-radius:14px}
   .lightbox .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;color:#111;font-size:19px;font-weight:800}
   .foot{color:var(--muted);font-size:13px;text-align:center;margin-top:26px;line-height:1.6}
+  .langrow{display:flex;justify-content:flex-end;margin-bottom:6px}
+  .langtoggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;box-shadow:var(--shadow)}
+  .langtoggle button{border:none;background:transparent;border-radius:999px;padding:7px 16px;font-weight:800;font-size:13.5px;min-height:36px;color:var(--muted)}
+  .langtoggle button.on{background:var(--grad);color:#fff}
   /* ---- 3D depth layer ---- */
+  @media (hover:hover) and (pointer:fine){
   body::before,body::after{content:"";position:fixed;inset:-12%;pointer-events:none;z-index:0}
   body::before{
     background:
@@ -250,9 +263,9 @@
     background-size:26px 26px;
     transform:translate3d(calc(var(--mx,0)*-12px),calc(var(--my,0)*-12px),0);
   }
+  }
   .wrap{position:relative;z-index:1;perspective:1200px}
   .drop,.panel,.stat,.step,.periodbar{
-    backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);
     box-shadow:0 18px 42px rgba(23,18,29,.13),0 3px 10px rgba(23,18,29,.07),inset 0 1px 0 rgba(255,255,255,.45);
   }
   .person,.threadpanel,.tab,.chipbtn{box-shadow:0 8px 22px rgba(23,18,29,.09),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -287,40 +300,42 @@
   <!-- ============ UPLOAD / EMPTY STATE ============ -->
   <section id="landing">
     <div class="hero">
+      <div class="langrow"><div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div></div>
       <h1>Insta <span class="grad">Memories</span></h1>
-      <p>Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega. <b>Sirf ye dekho</b> filter se sirf text chats, sirf images, sirf videos ya sirf reels alag se bhi dekh sakte ho.</p>
+      <p data-i18n="heroP">Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega. <b>Sirf ye dekho</b> filter se sirf text chats, sirf images, sirf videos ya sirf reels alag se bhi dekh sakte ho.</p>
     </div>
 
     <div class="drop" id="drop" data-tilt>
       <div class="ring"><div>
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
       </div></div>
-      <h2>Apni Instagram data file yahan daalo</h2>
-      <p>ZIP file seedha daal sakte ho — ya ZIP khol ke andar ke JSON / HTML files, ya poora folder. File yahin tumhare browser me khulti hai, kahin upload nahi hoti.</p>
+      <h2 data-i18n="dropH">Apni Instagram data file yahan daalo</h2>
+      <p data-i18n="dropP">ZIP file seedha daal sakte ho — ya ZIP khol ke andar ke JSON / HTML files, ya poora folder. File yahin tumhare browser me khulti hai, kahin upload nahi hoti.</p>
       <div class="btnrow">
-        <button class="btn primary" id="pickFiles" type="button">ZIP / JSON / HTML file chuno</button>
-        <button class="btn" id="pickFolder" type="button">Poora folder chuno</button>
+        <button class="btn primary" id="pickFiles" type="button" data-i18n="pickFiles">ZIP / JSON / HTML file chuno</button>
+        <button class="btn" id="pickFolder" type="button" data-i18n="pickFolder">Poora folder chuno</button>
       </div>
-      <p class="privacy">Drag &amp; drop bhi chalega. Badi ZIP ko khulne me thoda time lag sakta hai.</p>
+      <p class="privacy" data-i18n="privacy">Drag &amp; drop bhi chalega. Badi ZIP ko khulne me thoda time lag sakta hai.<br>
+      <b>Export ke kai ZIP parts aaye hain?</b> Saare parts ek saath select karo (Ctrl/Cmd dabakar) — warna sirf ek part ki chats dikhengi, pura data nahi.</p>
       <input type="file" id="fileInput" accept=".zip,.json,.html,.htm" multiple hidden>
       <input type="file" id="folderInput" webkitdirectory hidden>
     </div>
 
     <div class="progress" id="progress" role="status">
-      <b id="progressText">File padh raha hu…</b>
+      <b id="progressText" data-i18n="reading">File padh raha hu…</b>
       <div class="bar"><i id="progressBar"></i></div>
     </div>
     <div class="err" id="loadError" role="alert"></div>
 
     <div class="steps">
-      <div class="step" data-tilt><b><span class="n">1</span>Instagram me data maango</b>
-        <p>Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → apna account chuno.</p></div>
-      <div class="step" data-tilt><b><span class="n">2</span>JSON + All time chuno</b>
-        <p>Format me <code>JSON</code> select karo (HTML bhi chalega, par JSON me chats sabse saaf dikhte hain) aur date range <code>All time</code> rakho, taaki purana sab aaye.</p></div>
-      <div class="step" data-tilt><b><span class="n">3</span>ZIP yahan daal do</b>
-        <p>Instagram kuch der me download link dega. ZIP download karke upar daal do — phir month/year switch karke kisi bhi time ki chats dekho.</p></div>
+      <div class="step" data-tilt><b><span class="n">1</span><span data-i18n="step1T">Instagram me data maango</span></b>
+        <p data-i18n="step1P">Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → apna account chuno.</p></div>
+      <div class="step" data-tilt><b><span class="n">2</span><span data-i18n="step2T">JSON + All time chuno</span></b>
+        <p data-i18n="step2P">Format me <code>JSON</code> select karo (HTML bhi chalega, par JSON me chats sabse saaf dikhte hain) aur date range <code>All time</code> rakho, taaki purana sab aaye.</p></div>
+      <div class="step" data-tilt><b><span class="n">3</span><span data-i18n="step3T">ZIP yahan daal do</span></b>
+        <p data-i18n="step3P">Instagram kuch der me download link dega. ZIP download karke upar daal do — phir month/year switch karke kisi bhi time ki chats dekho.</p></div>
     </div>
-    <p class="foot">Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai.</p>
+    <p class="foot" data-i18n="footNote">Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai.</p>
   </section>
 
   <!-- ============ APP ============ -->
@@ -332,25 +347,28 @@
         <div class="sub" id="profileSub"></div>
       </div>
       <div class="spacer"></div>
-      <button class="btn" id="lockBtn" type="button">Lock karo</button>
-      <button class="btn" id="resetBtn" type="button">Data wipe karo</button>
+      <div class="langtoggle" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">Hinglish</button></div>
+      <button class="btn" id="lockBtn" type="button" data-i18n="lock">Lock karo</button>
+      <button class="btn" id="resetBtn" type="button" data-i18n="wipe">Data wipe karo</button>
     </div>
 
+    <div id="loadReport"></div>
+
     <div class="periodbar" aria-label="Month and year switch">
-      <span class="lab">Month / Year:</span>
-      <button class="navbtn" id="prevMonth" type="button" aria-label="Pichhla month">‹</button>
-      <select id="monthSel" aria-label="Month chuno"></select>
-      <select id="yearSel" aria-label="Year chuno"></select>
-      <button class="navbtn" id="nextMonth" type="button" aria-label="Agla month">›</button>
+      <span class="lab" data-i18n="monthYear">Month / Year:</span>
+      <button class="navbtn" id="prevMonth" type="button" aria-label="Previous month">‹</button>
+      <select id="monthSel" aria-label="Choose month"></select>
+      <select id="yearSel" aria-label="Choose year"></select>
+      <button class="navbtn" id="nextMonth" type="button" aria-label="Next month">›</button>
       <button class="chipbtn" id="allTimeBtn" type="button">All time</button>
       <span class="periodinfo" id="periodInfo"></span>
     </div>
 
-    <div class="quickbar" id="quickbar" aria-label="Sirf selected cheez dekho"></div>
+    <div class="quickbar" id="quickbar" aria-label="Show only selected"></div>
 
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
     <main id="view"></main>
-    <p class="foot">Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf.</p>
+    <p class="foot" data-i18n="appFoot">Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf.</p>
   </section>
 </div>
 
@@ -361,14 +379,14 @@
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       </div>
     </div>
-    <h2>Insta Memories locked</h2>
-    <p>Tumhari chats chhupa di gayi hain taaki paas khada koi na dekh sake.</p>
-    <button class="btn primary" id="unlockBtn" type="button">Unlock karo</button>
+    <h2 data-i18n="lockedH">Insta Memories locked</h2>
+    <p data-i18n="lockedP">Tumhari chats chhupa di gayi hain taaki paas khada koi na dekh sake.</p>
+    <button class="btn primary" id="unlockBtn" type="button" data-i18n="unlock">Unlock karo</button>
   </div>
 </div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Media preview">
-  <button class="x" id="lightboxClose" type="button" aria-label="Band karo">✕</button>
+  <button class="x" id="lightboxClose" type="button" aria-label="Close">✕</button>
   <div id="lightboxBody"></div>
 </div>
 
@@ -379,6 +397,82 @@
    information" export (ZIP / JSON / HTML / folder) fully locally.
    ================================================================ */
 var $ = function(id){ return document.getElementById(id); };
+
+/* ---------------- language: English / Hinglish ----------------
+   Choice yaad rehti hai: sirf language preference browser me save hoti hai
+   (chat data kabhi save nahi hota). L(english, hinglish) har UI string ke liye. */
+var LANG = "hi";
+try {
+  var savedLang = localStorage.getItem("insta-memories-lang");
+  if (savedLang === "en" || savedLang === "hi") LANG = savedLang;
+  else if (/lang=en/.test(location.hash)) LANG = "en";
+} catch(e){}
+function L(en, hi){ return LANG === "en" ? en : hi; }
+var STR = {
+  heroP: {
+    en: 'See your old chats, likes, everything — from one file. Drop your Instagram <b>Download your information</b> file here; old chats (with photos/videos), likes, comments, followers — everything shows by month and year. With the <b>Show only</b> filter you can also see only text chats, only images, only videos or only reels.',
+    hi: 'Purani chats, likes, sab kuch — ek file se wapas dekho. Instagram se <b>Download your information</b> wali file yahan daalo; purane chats (photos/videos ke saath), likes, comments, followers — sab month aur year ke hisaab se dikhega. <b>Sirf ye dekho</b> filter se sirf text chats, sirf images, sirf videos ya sirf reels alag se bhi dekh sakte ho.' },
+  dropH: { en: "Drop your Instagram data file here", hi: "Apni Instagram data file yahan daalo" },
+  dropP: {
+    en: "You can drop the ZIP directly — or the JSON / HTML files inside it, or the whole folder. The file opens right here in your browser; it is not uploaded anywhere.",
+    hi: "ZIP file seedha daal sakte ho — ya ZIP khol ke andar ke JSON / HTML files, ya poora folder. File yahin tumhare browser me khulti hai, kahin upload nahi hoti." },
+  pickFiles: { en: "Choose ZIP / JSON / HTML file", hi: "ZIP / JSON / HTML file chuno" },
+  pickFolder: { en: "Choose whole folder", hi: "Poora folder chuno" },
+  privacy: {
+    en: 'Drag &amp; drop works too. A big ZIP may take a little time to open.<br><b>Got the export in several ZIP parts?</b> Select all parts together (hold Ctrl/Cmd) — otherwise you will see only one part\'s chats, not the full data.',
+    hi: 'Drag &amp; drop bhi chalega. Badi ZIP ko khulne me thoda time lag sakta hai.<br><b>Export ke kai ZIP parts aaye hain?</b> Saare parts ek saath select karo (Ctrl/Cmd dabakar) — warna sirf ek part ki chats dikhengi, pura data nahi.' },
+  reading: { en: "Reading file…", hi: "File padh raha hu…" },
+  step1T: { en: "Request your data on Instagram", hi: "Instagram me data maango" },
+  step1P: {
+    en: "Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → choose your account.",
+    hi: "Instagram app → <b>Settings → Accounts Centre → Your information and permissions → Download your information</b> → apna account chuno." },
+  step2T: { en: "Choose JSON + All time", hi: "JSON + All time chuno" },
+  step2P: {
+    en: "Select <code>JSON</code> as the format (HTML also works, but chats look cleanest in JSON) and keep the date range <code>All time</code>, so everything old is included.",
+    hi: "Format me <code>JSON</code> select karo (HTML bhi chalega, par JSON me chats sabse saaf dikhte hain) aur date range <code>All time</code> rakho, taaki purana sab aaye." },
+  step3T: { en: "Drop the ZIP here", hi: "ZIP yahan daal do" },
+  step3P: {
+    en: "Instagram will give you a download link after a while. Download the ZIP and drop it above — then switch month/year to see chats from any time.",
+    hi: "Instagram kuch der me download link dega. ZIP download karke upar daal do — phir month/year switch karke kisi bhi time ki chats dekho." },
+  footNote: {
+    en: "Note: a chat that was permanently deleted from Instagram does not appear in the data file either. This viewer shows exactly what is inside your downloaded file.",
+    hi: "Note: jo chat Instagram se permanently delete ho chuki hai, wo data file me bhi nahi aati. Ye viewer wahi dikhata hai jo tumhari download ki hui file ke andar hai." },
+  lock: { en: "Lock", hi: "Lock karo" },
+  wipe: { en: "Wipe data", hi: "Data wipe karo" },
+  monthYear: { en: "Month / Year:", hi: "Month / Year:" },
+  appFoot: {
+    en: "Everything opened inside your browser — the file was not sent anywhere. The screen auto-locks when you switch app/tab; tapping <b>Wipe data</b> clears all data from memory.",
+    hi: "Sab kuch tumhare browser me hi khula hai — file kahin bheji nahi gayi. Dusri app/tab par jaate hi screen auto-lock ho jayegi; <b>Data wipe karo</b> dabate hi saara data memory se saaf." },
+  lockedH: { en: "Insta Memories locked", hi: "Insta Memories locked" },
+  lockedP: {
+    en: "Your chats are hidden so nobody standing nearby can see them.",
+    hi: "Tumhari chats chhupa di gayi hain taaki paas khada koi na dekh sake." },
+  unlock: { en: "Unlock", hi: "Unlock karo" }
+};
+function applyStaticLang(){
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var entry = STR[el.getAttribute("data-i18n")];
+    if (entry) el.innerHTML = entry[LANG] || entry.hi;
+  });
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-lang") === LANG);
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");
+  });
+  document.documentElement.lang = LANG === "en" ? "en" : "hi";
+}
+function setLang(l){
+  LANG = l === "en" ? "en" : "hi";
+  try { localStorage.setItem("insta-memories-lang", LANG); } catch(e){}
+  try { history.replaceState(null, "", "#lang=" + LANG); } catch(e){}
+  applyStaticLang();
+  if (typeof S !== "undefined" && S && S.threads && $("app").classList.contains("on")){
+    renderProfileSub();
+    renderLoadReport();
+    renderPeriodControls();
+    renderTabs();
+    renderView();
+  }
+}
 var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 var MONTHS_S = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -443,7 +537,7 @@ function avatarHtml(name, cls){
   /* Profile pic from the export when we found one; initials avatar otherwise. */
   if (typeof S !== "undefined" && S && S.avatarMap){
     var pic = S.avatarMap[n.toLowerCase()];
-    if (pic) return '<div class="avatar ' + (cls||"") + '"><img data-media="' + esc(pic) + '" alt="' + esc(n) + ' ki profile photo"></div>';
+    if (pic) return '<div class="avatar ' + (cls||"") + '"><img data-media="' + esc(pic) + '" alt="' + esc(n) + L(' profile photo', ' ki profile photo') + '"></div>';
   }
   var initial = esc((n[0] || "?").toUpperCase());
   return '<div class="avatar ' + (cls||"") + '" style="background:linear-gradient(135deg,hsl(' + hueOf(n) + ',72%,52%),hsl(' + ((hueOf(n)+55)%360) + ',78%,46%))" aria-hidden="true">' + initial + "</div>";
@@ -512,7 +606,9 @@ function freshState(){
     selectedThread: null,
     quick: "all",           /* all | text | image | video | reel | voice — "Sirf ye dekho" */
     chatType: "all",
-    chatSearch: "", threadLimit: 400,
+    chatSearch: "", threadLimit: 400, chatListLimit: 300,
+    report: { totalFiles: 0, messageFiles: 0, rawMessages: 0, dupMessages: 0,
+              failed: [], emptyThreads: 0 },
     tlSearch: "", tlType: "all", tlLimit: 300,
     likeFilter: "likes", likeSearch: "", likeLimit: 300,
     peopleSearch: "",
@@ -532,17 +628,22 @@ function periodLabel(){
   if (S.period.year === "all" && S.period.month === "all") return "All time";
   if (S.period.month !== "all" && S.period.year !== "all") return MONTHS[S.period.month] + " " + S.period.year;
   if (S.period.year !== "all") return String(S.period.year);
-  return MONTHS[S.period.month] + " (har saal)";
+  return MONTHS[S.period.month] + L(" (every year)", " (har saal)");
 }
 /* ---------------- "Sirf ye dekho" type filters ---------------- */
 var QUICK_DEFS = [
-  { id: "all",   label: "Sab kuch" },
-  { id: "text",  label: "Sirf Chats (Text)" },
-  { id: "image", label: "Sirf Images" },
-  { id: "video", label: "Sirf Videos" },
-  { id: "reel",  label: "Sirf Reels" },
-  { id: "voice", label: "Sirf Voice" }
+  { id: "all",   en: "Everything",        hi: "Sab kuch" },
+  { id: "text",  en: "Chats only (Text)", hi: "Sirf Chats (Text)" },
+  { id: "image", en: "Images only",       hi: "Sirf Images" },
+  { id: "video", en: "Videos only",       hi: "Sirf Videos" },
+  { id: "reel",  en: "Reels only",        hi: "Sirf Reels" },
+  { id: "voice", en: "Voice only",        hi: "Sirf Voice" }
 ];
+function quickLabel(d){ return d ? (LANG === "en" ? d.en : d.hi) : ""; }
+function quickShort(d){
+  var t = quickLabel(d);
+  return LANG === "en" ? t.replace(/ only.*$/, "") : t.replace("Sirf ", "");
+}
 var TYPE_UNIT = { all: "msg", text: "text", image: "photos", video: "videos", reel: "reels", voice: "voice" };
 function isReelLink(link){ return !!link && /\/reels?\//i.test(link); }
 function msgMatchesType(m, type){
@@ -588,10 +689,10 @@ function renderQuick(){
   var bar = $("quickbar");
   if (!bar || !S) return;
   var counts = quickCounts();
-  bar.innerHTML = '<span class="lab">Sirf ye dekho:</span>' + QUICK_DEFS.map(function(d){
+  bar.innerHTML = '<span class="lab">' + L("Show only:", "Sirf ye dekho:") + '</span>' + QUICK_DEFS.map(function(d){
     var c = d.id === "all" ? null : counts[d.id];
     return '<button type="button" class="chipbtn' + (S.quick === d.id ? " on" : "") + '" data-quick="' + d.id + '">' +
-      d.label + (c != null ? '<span class="cnt">' + fmtNum(c) + "</span>" : "") + "</button>";
+      quickLabel(d) + (c != null ? '<span class="cnt">' + fmtNum(c) + "</span>" : "") + "</button>";
   }).join("");
   bar.querySelectorAll("[data-quick]").forEach(function(b){
     b.addEventListener("click", function(){ setQuick(b.getAttribute("data-quick"), true); });
@@ -711,7 +812,7 @@ function hydrateMedia(root){
     el.dataset.done = "1";
     var entry = findMedia(el.getAttribute("data-media"));
     if (!entry){
-      el.outerHTML = '<span class="sharechip">Media file export me nahi mili</span>';
+      el.outerHTML = '<span class="sharechip">' + L("Media file not found in export", "Media file export me nahi mili") + '</span>';
       return;
     }
     mediaUrl(entry).then(function(url){
@@ -732,12 +833,12 @@ async function collectEntries(fileList){
     var rel = f.webkitRelativePath || f.name;
     var ext = extOf(f.name);
     if (ext === "zip"){
-      if (typeof JSZip === "undefined") throw new Error("ZIP kholne wali library load nahi hui — internet check karke page refresh karo, ya ZIP khol ke andar ke JSON files daal do.");
-      setProgress(5 + (i / files.length) * 20, "ZIP khol raha hu: " + f.name + " …");
+      if (typeof JSZip === "undefined") throw new Error(L("The ZIP library did not load — check your internet and refresh the page, or unzip it and drop the JSON files inside.", "ZIP kholne wali library load nahi hui — internet check karke page refresh karo, ya ZIP khol ke andar ke JSON files daal do."));
+      setProgress(5 + (i / files.length) * 20, L("Opening ZIP: ", "ZIP khol raha hu: ") + f.name + " …");
       var zip = await JSZip.loadAsync(f);
       var names = Object.keys(zip.files);
       if (names.length > MAX_ENTRIES)
-        throw new Error("ZIP me bahut zyada files hain (" + fmtNum(names.length) + ") — ye asli Instagram export nahi lagti, suraksha ke liye rok diya.");
+        throw new Error(L("The ZIP has too many files (", "ZIP me bahut zyada files hain (") + fmtNum(names.length) + L(") — this does not look like a real Instagram export, stopped for safety.", ") — ye asli Instagram export nahi lagti, suraksha ke liye rok diya."));
       names.forEach(function(name){
         var zf = zip.files[name];
         if (zf.dir) return;
@@ -766,10 +867,12 @@ async function loadFiles(fileList){
   if (!fileList || !fileList.length) return;
   $("loadError").classList.remove("on");
   S = freshState();
+  threadMap = dict(); /* purani load ki chats nayi me merge na hon */
   try {
-    setProgress(3, "File padh raha hu…");
+    setProgress(3, L("Reading file…", "File padh raha hu…"));
     var entries = await collectEntries(fileList);
-    if (!entries.length) throw new Error("Is file ke andar kuch nahi mila. Instagram ki Download your information wali ZIP daalo.");
+    if (!entries.length) throw new Error(L("Nothing found inside this file. Drop the Instagram Download your information ZIP.", "Is file ke andar kuch nahi mila. Instagram ki Download your information wali ZIP daalo."));
+    S.report.totalFiles = entries.length;
 
     /* register media first so message photos can resolve */
     entries.forEach(function(e){
@@ -788,16 +891,18 @@ async function loadFiles(fileList){
       var e = textEntries[i];
       if (i % 8 === 0){
         setProgress(25 + (i / Math.max(1, textEntries.length)) * 65,
-          "Padh raha hu… " + (i + 1) + " / " + textEntries.length + " files");
+          L("Reading… ", "Padh raha hu… ") + (i + 1) + " / " + textEntries.length + " files");
         await new Promise(function(r){ setTimeout(r, 0); });
       }
-      var rec = { path: e.path, size: e.size, kind: extOf(e.path), text: null, parsed: null, error: null };
+      var rec = { path: e.path, size: e.size, kind: extOf(e.path), text: null, parsed: null,
+                  error: null, getText: e.getText };
       try {
-        if (e.size > MAX_TEXT_FILE) throw new Error("File bahut badi hai (" + fmtSize(e.size) + ") — suraksha limit 64 MB, skip kar di.");
-        totalText += e.size || 0;
-        if (totalText > MAX_TOTAL_TEXT) throw new Error("Saari text files milakar 384 MB se zyada ho gayi — suraksha ke liye aage ki files skip kar di.");
+        if (e.size > MAX_TEXT_FILE) throw new Error(L("File is too big (", "File bahut badi hai (") + fmtSize(e.size) + L(") — safety limit 64 MB, skipped.", ") — suraksha limit 64 MB, skip kar di."));
         rec.text = await e.getText();
-        if (rec.text.length > MAX_TEXT_FILE) throw new Error("File bahut badi hai — suraksha limit 64 MB, skip kar di.");
+        if (!rec.size) rec.size = rec.text.length;
+        totalText += rec.text.length;
+        if (rec.text.length > MAX_TEXT_FILE) throw new Error(L("File is too big — safety limit 64 MB, skipped.", "File bahut badi hai — suraksha limit 64 MB, skip kar di."));
+        if (totalText > MAX_TOTAL_TEXT) throw new Error(L("All text files together exceed 384 MB — this file was skipped for safety.", "Saari text files milakar 384 MB se zyada ho gayi — suraksha ke liye ye file skip kar di."));
         if (rec.kind === "json"){
           rec.parsed = JSON.parse(rec.text);
           parseJsonFile(rec.path, rec.parsed);
@@ -806,7 +911,14 @@ async function loadFiles(fileList){
         }
       } catch (err){
         rec.error = String(err && err.message || err);
+        S.report.failed.push({ path: rec.path, error: rec.error });
       }
+      /* Badi files ka raw text/parsed memory me mat rakho — phone par tab crash
+         hota hai aur aadha data dikhta hai. Files tab me tap karne par
+         getText se dobara khul jayegi. */
+      if (rec.text && rec.text.length > 1500000){ rec.text = null; rec.parsed = null; }
+      if (rec.extractedText && rec.extractedText.length > 200000)
+        rec.extractedText = rec.extractedText.slice(0, 200000);
       S.files.push(rec);
     }
     /* media + other files also listed in Files tab */
@@ -818,14 +930,14 @@ async function loadFiles(fileList){
     S.files.sort(function(a, b){ return a.path < b.path ? -1 : 1; });
 
     finishParse();
-    setProgress(100, "Ho gaya!");
+    setProgress(100, L("Done!", "Ho gaya!"));
     if (!S.threads.length && !S.events.length && !S.likes.length && !S.followers.length){
-      throw new Error("File khul gayi par isme Instagram data jaisa kuch nahi mila (" + entries.length + " files dekhi). Sahi wali Download your information ZIP daalo — JSON format wali sabse best hai.");
+      throw new Error(L("The file opened but nothing like Instagram data was found in it (", "File khul gayi par isme Instagram data jaisa kuch nahi mila (") + entries.length + L(" files checked). Drop the correct Download your information ZIP — the JSON format one is best.", " files dekhi). Sahi wali Download your information ZIP daalo — JSON format wali sabse best hai."));
     }
     showApp();
   } catch (err){
     $("progress").classList.remove("on");
-    showError(err && err.message ? err.message : "File nahi khul payi. Dobara try karo.");
+    showError(err && err.message ? err.message : L("Could not open the file. Try again.", "File nahi khul payi. Dobara try karo."));
   }
 }
 
@@ -878,47 +990,83 @@ function mapVal(item, keys){
 }
 
 var threadMap = dict();
+function participantNames(json){
+  var out = [];
+  if (Array.isArray(json.participants)){
+    json.participants.forEach(function(p){
+      var n = fix(typeof p === "string" ? p : (p && p.name) || "");
+      if (n && out.indexOf(n) === -1) out.push(n);
+    });
+  }
+  return out;
+}
 function parseThread(path, json){
-  var folder = path.replace(/\/[^\/]*$/, "");
-  var key = normPath(folder);
+  /* json ya to {participants,messages,title} hai, ya seedha messages ki array */
+  var msgsIn = Array.isArray(json) ? json : (json.messages || []);
+  var parts = Array.isArray(json) ? [] : participantNames(json);
+  var title = Array.isArray(json) ? "" : fix(json.title || "");
+  var hasFolder = path.indexOf("/") !== -1;
+  var folder = hasFolder ? path.replace(/\/[^\/]*$/, "") : "";
+  /* ZIP/folder me folder hi chat ki pehchan hai (message_1..message_10 ek hi chat).
+     Sirf alag-alag JSON files chuni hon to har chat ka message_1.json ek hi naam ka
+     hota hai — tab participants+title se alag rakho, warna chats aapas me ghul jayengi. */
+  var key = hasFolder ? normPath(folder)
+    : "flat|" + parts.slice().sort().join("|").toLowerCase() + "|" + title.toLowerCase();
   var t = threadMap[key];
   if (!t){
-    t = { id: key, title: "", participants: [], messages: [], path: folder };
+    t = { id: key, title: "", participants: [], messages: [], path: folder || path };
     threadMap[key] = t;
     S.threads.push(t);
   }
-  if (json.title) t.title = fix(json.title);
-  if (Array.isArray(json.participants)){
-    json.participants.forEach(function(p){
-      var n = fix(p && p.name || "");
-      if (n && t.participants.indexOf(n) === -1) t.participants.push(n);
-    });
-  }
-  (json.messages || []).forEach(function(m){
+  if (title) t.title = title;
+  parts.forEach(function(n){
+    if (t.participants.indexOf(n) === -1) t.participants.push(n);
+  });
+  S.report.messageFiles++;
+  msgsIn.forEach(function(m){
     if (!m || typeof m !== "object") return;
     var msg = {
-      ts: normTs(m.timestamp_ms != null ? m.timestamp_ms : m.timestamp),
-      sender: fix(m.sender_name || ""),
-      text: fix(m.content || ""),
+      ts: normTs(m.timestamp_ms != null ? m.timestamp_ms
+        : m.timestamp != null ? m.timestamp
+        : m.created_at != null ? m.created_at
+        : m.creation_timestamp),
+      sender: fix(m.sender_name || m.sender || m.author || ""),
+      text: fix(m.content != null ? m.content : (m.text || "")),
       photos: [], videos: [], audio: [], share: null, reactions: [],
-      type: m.type || "Generic"
+      type: m.type || "Generic",
+      callDuration: m.call_duration != null ? m.call_duration : null
     };
-    (m.photos || []).forEach(function(p){ if (p && p.uri) msg.photos.push(p.uri); });
-    (m.videos || []).forEach(function(v){ if (v && v.uri) msg.videos.push(v.uri); });
-    (m.audio_files || []).forEach(function(a){ if (a && a.uri) msg.audio.push(a.uri); });
-    if (m.gif && m.gif.uri) msg.photos.push(m.gif.uri);
-    if (m.sticker && m.sticker.uri) msg.photos.push(m.sticker.uri);
+    function addUri(uri){
+      if (!uri || typeof uri !== "string") return;
+      var e = extOf(uri);
+      var bucket = isVideoExt(e) ? msg.videos : isAudioExt(e) ? msg.audio : msg.photos;
+      if (bucket.indexOf(uri) === -1) bucket.push(uri);
+    }
+    (m.photos || []).forEach(function(p){ if (p) addUri(p.uri || p); });
+    (m.videos || []).forEach(function(v){ if (v) addUri(v.uri || v); });
+    (m.audio_files || []).forEach(function(a){ if (a) addUri(a.uri || a); });
+    /* baaki har field jisme media uri ho (gif, sticker, media, files…) — kuch chhoote na */
+    Object.keys(m).forEach(function(k){
+      if (k === "photos" || k === "videos" || k === "audio_files" || k === "share") return;
+      var val = m[k];
+      if (val && typeof val === "object" && !Array.isArray(val) && typeof val.uri === "string") addUri(val.uri);
+      else if (Array.isArray(val)) val.forEach(function(it){
+        if (it && typeof it === "object" && typeof it.uri === "string" && isMediaExt(extOf(it.uri))) addUri(it.uri);
+      });
+    });
     if (m.share && (m.share.link || m.share.share_text)){
       msg.share = { link: m.share.link || null, text: fix(m.share.share_text || "") };
     }
     (m.reactions || []).forEach(function(r){
       if (r && r.reaction) msg.reactions.push({ reaction: fix(r.reaction), actor: fix(r.actor || "") });
     });
+    if (msg.sender && t.participants.indexOf(msg.sender) === -1) t.participants.push(msg.sender);
     msg.photos.concat(msg.videos).concat(msg.audio).forEach(function(uri){
       var np = normPath(uri);
       if (!S.mediaMeta[np]) S.mediaMeta[np] = { ts: msg.ts, caption: "", kind: "chat" };
     });
     t.messages.push(msg);
+    S.report.rawMessages++;
   });
 }
 
@@ -948,6 +1096,7 @@ function parseMediaJson(path, json){
       S.mediaMeta[np] = { ts: ts, caption: fix(node.title || ""), kind: kind };
       if (ts) S.events.push({ ts: ts, type: kind, sub: kind === "reel" ? "reel" : isVideoExt(extOf(node.uri)) ? "video" : "image",
         title: kind === "reel" ? "Reel post ki" : kind === "story" ? "Story lagayi" : "Post kiya",
+        titleEn: kind === "reel" ? "Posted a reel" : kind === "story" ? "Added a story" : "Made a post",
         detail: fix(node.title || ""), href: null, person: "" });
       found++;
     }
@@ -1008,7 +1157,15 @@ function parseJsonFile(path, json){
   var p = normPath(path);
   var base = baseName(p);
 
-  if (json && Array.isArray(json.messages) && Array.isArray(json.participants)){
+  /* Chat file: messages array ho to chat hi hai — participants ho ya na ho.
+     (Pehle dono shartein thi, isliye kuch exports ki poori chats gayab ho jati thi.) */
+  if (json && Array.isArray(json.messages) &&
+      (Array.isArray(json.participants) || /message|inbox|thread|direct/.test(p) ||
+       json.messages.some(function(m){ return m && (m.sender_name || m.timestamp_ms); }))){
+    parseThread(path, json); return;
+  }
+  if (Array.isArray(json) && json.length && /message|inbox|thread|direct/.test(p) &&
+      json.some(function(m){ return m && typeof m === "object" && (m.sender_name || m.timestamp_ms); })){
     parseThread(path, json); return;
   }
   if (/personal_information|profile/.test(p) && !/photo/.test(p)){ parseProfile(json); }
@@ -1053,94 +1210,228 @@ function parseJsonFile(path, json){
   genericEvents(path, json);
 }
 
-/* ---------------- HTML parsing (best effort) ---------------- */
+/* ---------------- HTML parsing ----------------
+   Instagram ka default export HTML hota hai. Purana parser sirf 2-6 line wale
+   blocks leta tha — lambe messages, photo wale messages aur sender ke naam
+   chup-chaap kho jate the ("pura msgs recover nahi hua"). Naya parser date
+   wali line se message block tak chadhta hai, isliye har message milta hai. */
+var HTML_MONTHS = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+function parseHtmlDate(s){
+  if (!s) return null;
+  s = String(s).trim().replace(/\s+/g, " ");
+  var m = /^([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})(?:,? (?:at )?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?$/.exec(s)
+       || /^(\d{1,2}) ([A-Za-z]{3,9})\.? (\d{4})(?:,? (?:at )?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?$/.exec(s);
+  if (m){
+    var monName = isNaN(Number(m[1])) ? m[1] : m[2];
+    var day = isNaN(Number(m[1])) ? Number(m[2]) : Number(m[1]);
+    var mon = HTML_MONTHS[monName.slice(0, 3).toLowerCase()];
+    if (mon == null) return null;
+    var hh = m[4] ? Number(m[4]) : 0, mm = m[5] ? Number(m[5]) : 0, ss = m[6] ? Number(m[6]) : 0;
+    if (m[7]){
+      var pm = /pm/i.test(m[7]);
+      if (pm && hh < 12) hh += 12;
+      if (!pm && hh === 12) hh = 0;
+    }
+    return new Date(Number(m[3]), mon, day, hh, mm, ss).getTime();
+  }
+  m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(s);
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]),
+                         m[4] ? Number(m[4]) : 0, m[5] ? Number(m[5]) : 0, m[6] ? Number(m[6]) : 0).getTime();
+  return null;
+}
+function htmlTextLines(el){
+  /* innerText parsed (non-rendered) document me bharosemand nahi — khud lines banao */
+  var out = [];
+  (function walk(node, depth){
+    if (!node || depth > 40) return;
+    if (node.nodeType === 3){ out.push(node.nodeValue); return; }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE") return;
+    if (tag === "BR"){ out.push("\n"); return; }
+    var block = /^(DIV|P|LI|TR|H1|H2|H3|H4|SECTION|ARTICLE|BLOCKQUOTE)$/.test(tag);
+    if (block) out.push("\n");
+    for (var i = 0; i < node.childNodes.length; i++) walk(node.childNodes[i], depth + 1);
+    if (block) out.push("\n");
+  })(el, 0);
+  return out.join("").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
+}
+function resolveRelPath(folder, src){
+  src = decodeURIComponentSafe(String(src || "").trim());
+  if (!src || /^(https?:|data:|blob:)/i.test(src)) return null;
+  var parts = (folder ? folder.split("/") : []).concat(src.split("/"));
+  var out = [];
+  parts.forEach(function(seg){
+    if (!seg || seg === ".") return;
+    if (seg === "..") out.pop(); else out.push(seg);
+  });
+  return out.join("/");
+}
 function parseHtmlFile(rec){
   var doc = new DOMParser().parseFromString(rec.text, "text/html");
   var p = normPath(rec.path);
-  var bodyText = (doc.body ? doc.body.innerText : "") || "";
-  rec.extractedText = bodyText.replace(/\n{3,}/g, "\n\n").trim();
+  rec.extractedText = doc.body ? htmlTextLines(doc.body).join("\n") : "";
 
-  var dateRe = /(\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},\s*\d{4}(?:\s*(?:at|,)?\s*\d{1,2}:\d{2}\s*(?:AM|PM|am|pm)?)?|\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2})?)/;
-
-  /* message thread HTML: blocks ending with a date line */
-  if (/message/.test(p)){
-    var folder = rec.path.replace(/\/[^\/]*$/, "");
-    var key = normPath(folder);
-    var msgs = [];
-    var blocks = doc.querySelectorAll("div, li, tr");
-    var seenBlock = new Set();
-    blocks.forEach(function(el){
-      var lines = (el.innerText || "").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
-      if (lines.length < 2 || lines.length > 6) return;
-      var last = lines[lines.length - 1];
-      var m = dateRe.exec(last);
-      if (!m || last.length > 60) return;
-      var ts = Date.parse(m[1].replace(" at ", " "));
-      if (isNaN(ts)) return;
-      var content = lines.slice(1, -1).join("\n") || lines[0];
-      var sender = lines.length > 2 ? lines[0] : "";
-      var sig = ts + "|" + sender + "|" + content;
-      if (seenBlock.has(sig)) return;
-      seenBlock.add(sig);
-      msgs.push({ ts: ts, sender: fix(sender), text: fix(content),
-                  photos: [], videos: [], audio: [], share: null, reactions: [], type: "Generic" });
+  if (/message|inbox|thread|direct/.test(p) && doc.body){
+    /* 1) date wali leaf lines dhoondo */
+    var leaves = [];
+    doc.body.querySelectorAll("div,span,li,td,p,time").forEach(function(el){
+      if (el.children.length) return; /* sirf leaf */
+      var txt = (el.textContent || "").trim().replace(/\s+/g, " ");
+      if (txt.length < 8 || txt.length > 60) return;
+      var ts = parseHtmlDate(txt);
+      if (ts != null) leaves.push({ el: el, ts: ts });
     });
-    if (msgs.length){
-      var t = threadMap[key];
-      if (!t){
-        t = { id: key, title: fix(baseName(folder).replace(/[_-]+/g, " ")), participants: [], messages: [], path: folder };
-        threadMap[key] = t; S.threads.push(t);
-      }
-      msgs.forEach(function(m){
-        t.messages.push(m);
-        if (m.sender && t.participants.indexOf(m.sender) === -1) t.participants.push(m.sender);
+    if (leaves.length){
+      /* 2) har ancestor me kitni date-lines hain, gin lo */
+      var counts = new Map();
+      leaves.forEach(function(lf){
+        var n = lf.el;
+        while (n && n !== doc.body){ counts.set(n, (counts.get(n) || 0) + 1); n = n.parentElement; }
       });
-      return;
+      var folder = rec.path.indexOf("/") !== -1 ? rec.path.replace(/\/[^\/]*$/, "") : "";
+      var blocks = [], seenBlock = new Set();
+      leaves.forEach(function(lf){
+        /* date leaf se upar chadho jab tak block me sirf yahi ek message ho */
+        var block = lf.el, n = lf.el.parentElement, depth = 0;
+        while (n && n !== doc.body && depth < 10){
+          if ((counts.get(n) || 0) !== 1) break;
+          if (n.querySelector("h1,h2")) break;
+          block = n;
+          if (/(^|\s)_a6-g(\s|$)/.test(n.className || "")) break;
+          n = n.parentElement; depth++;
+        }
+        if (seenBlock.has(block)) return;
+        seenBlock.add(block);
+        blocks.push({ block: block, ts: lf.ts });
+      });
+      /* 3) har block se sender / text / media nikalo */
+      var raw = blocks.map(function(b){
+        var senderEl = b.block.querySelector("._a6-h");
+        var lines = htmlTextLines(b.block).filter(function(line){
+          return !(line.length <= 60 && parseHtmlDate(line) != null);
+        });
+        var sender = senderEl ? (senderEl.textContent || "").trim() : "";
+        if (sender) lines = lines.filter(function(l, i){ return !(i === 0 && l === sender); });
+        var photos = [], videos = [], audio = [], share = null;
+        b.block.querySelectorAll("img,video,audio,source").forEach(function(me){
+          var uri = resolveRelPath(folder, me.getAttribute("src") || "");
+          if (!uri || !isMediaExt(extOf(uri))) return;
+          var e = extOf(uri);
+          var bucket = isVideoExt(e) ? videos : isAudioExt(e) ? audio : photos;
+          if (bucket.indexOf(uri) === -1) bucket.push(uri);
+        });
+        b.block.querySelectorAll("a[href]").forEach(function(a){
+          var href = a.getAttribute("href") || "";
+          if (!share && /instagram\.com\/(reels?|p|tv)\//i.test(href))
+            share = { link: href, text: (a.textContent || "").trim() };
+        });
+        return { ts: b.ts, sender: sender, lines: lines, photos: photos,
+                 videos: videos, audio: audio, share: share };
+      });
+      /* sender pehchan: pehli line jo baar-baar aaye, ya jo is file me kahin
+         sender ke roop me pehle se mili ho, wahi naam hai */
+      var firstCounts = dict(), knownSenders = dict();
+      raw.forEach(function(r){
+        if (r.sender) knownSenders[r.sender] = 1;
+        if (!r.sender && r.lines.length) firstCounts[r.lines[0]] = (firstCounts[r.lines[0]] || 0) + 1;
+      });
+      var msgs = raw.map(function(r){
+        var sender = r.sender, lines = r.lines;
+        if (!sender && lines.length >= 1 && knownSenders[lines[0]]){
+          sender = lines[0]; lines = lines.slice(1);
+        } else if (!sender && lines.length >= 2 && lines[0].length <= 60 &&
+            (firstCounts[lines[0]] >= 2 || raw.length === 1)){
+          sender = lines[0]; lines = lines.slice(1);
+        } else if (!sender && lines.length === 1 &&
+                   (r.photos.length || r.videos.length || r.audio.length) && lines[0].length <= 60){
+          sender = lines[0]; lines = [];
+        }
+        return { ts: r.ts, sender: fix(sender), text: fix(lines.join("\n")),
+                 photos: r.photos, videos: r.videos, audio: r.audio,
+                 share: r.share, reactions: [], type: "Generic", callDuration: null };
+      }).filter(function(m){
+        return m.text || m.photos.length || m.videos.length || m.audio.length || m.share || m.sender;
+      });
+      if (msgs.length){
+        var senders = [];
+        msgs.forEach(function(m){
+          if (m.sender && senders.indexOf(m.sender) === -1) senders.push(m.sender);
+          m.photos.concat(m.videos).concat(m.audio).forEach(function(uri){
+            var np = normPath(uri);
+            if (!S.mediaMeta[np]) S.mediaMeta[np] = { ts: m.ts, caption: "", kind: "chat" };
+          });
+        });
+        var docTitle = fix((doc.title || "").trim());
+        if (/^(messages?|instagram|inbox|direct)$/i.test(docTitle)) docTitle = "";
+        var key = folder ? normPath(folder)
+          : "flat|" + senders.slice().sort().join("|").toLowerCase() + "|" + docTitle.toLowerCase();
+        var t = threadMap[key];
+        if (!t){
+          t = { id: key, title: docTitle || fix(baseName(folder || rec.path).replace(/[_-]+/g, " ")),
+                participants: [], messages: [], path: folder || rec.path };
+          threadMap[key] = t; S.threads.push(t);
+        }
+        if (docTitle && !t.title) t.title = docTitle;
+        msgs.forEach(function(m){
+          t.messages.push(m);
+          S.report.rawMessages++;
+          if (m.sender && t.participants.indexOf(m.sender) === -1) t.participants.push(m.sender);
+        });
+        S.report.messageFiles++;
+        return;
+      }
     }
   }
 
-  /* generic: links + nearby date, else dated lines */
+  /* generic: links + nearby date */
   var label = baseName(p).replace(/\.html?$/i, "").replace(/[_-]+/g, " ");
   var seen = dict();
   doc.querySelectorAll("a[href]").forEach(function(a){
     var href = a.getAttribute("href");
     var text = (a.textContent || "").trim();
-    var ctx = a.parentElement ? (a.parentElement.innerText || "") : "";
-    var m = dateRe.exec(ctx);
-    var ts = m ? Date.parse(m[1].replace(" at ", " ")) : null;
-    if (ts && !isNaN(ts) && (text || href)){
+    var ctxLines = a.parentElement ? htmlTextLines(a.parentElement) : [];
+    var ts = null;
+    ctxLines.forEach(function(line){ if (ts == null && line.length <= 60) ts = parseHtmlDate(line); });
+    if (ts != null && (text || href)){
       var key = ts + "|" + text + "|" + href;
       if (seen[key]) return; seen[key] = 1;
       S.events.push({ ts: ts, type: "other", title: fix(text) || label, detail: label, href: href, person: "" });
     }
   });
 }
-
 function finishParse(){
   threadMap = dict();
-  /* dedupe + sort messages in each thread */
+  /* dedupe + sort messages in each thread. Duplicate sirf tab hat-ta hai jab
+     sab kuch ek jaisa ho (export ke do parts me same message) — videos/voice/
+     call bhi key me hain, taaki asli alag messages na hatein. */
   S.threads.forEach(function(t){
     var seen = dict();
     t.messages = t.messages.filter(function(m){
-      var k = m.ts + "|" + m.sender + "|" + m.text + "|" + m.photos.join(",") + "|" + (m.share ? m.share.link : "");
-      if (seen[k]) return false; seen[k] = 1; return true;
+      var k = [m.ts, m.sender, m.text, m.type || "", m.callDuration || "",
+               m.photos.join(","), m.videos.join(","), m.audio.join(","),
+               m.share ? (m.share.link || "") + "|" + (m.share.text || "") : ""].join("|");
+      if (seen[k]){ S.report.dupMessages++; return false; }
+      seen[k] = 1; return true;
     });
     t.messages.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
     if (!t.title) t.title = t.participants.join(", ") || "Chat";
   });
+  S.report.emptyThreads = S.threads.filter(function(t){ return !t.messages.length; }).length;
   S.threads = S.threads.filter(function(t){ return t.messages.length; });
 
-  /* owner = profile name, else participant present in most threads */
-  if (S.profile.name) S.ownerName = S.profile.name;
-  else {
-    var counts = dict();
-    S.threads.forEach(function(t){
-      t.participants.forEach(function(n){ counts[n] = (counts[n] || 0) + 1; });
-    });
-    var best = "", bestN = 0;
-    Object.keys(counts).forEach(function(n){ if (counts[n] > bestN){ bestN = counts[n]; best = n; } });
-    S.ownerName = best;
-  }
+  /* Owner: jo naam sabse zyada chats me hai wahi tum ho. Profile ka naam tabhi
+     lo jab wo chats me bhi dikhe — naam badla ho to profile naam se saare
+     messages dusre ke lagne lagte the. */
+  var counts = dict();
+  S.threads.forEach(function(t){
+    t.participants.forEach(function(n){ counts[n] = (counts[n] || 0) + 1; });
+  });
+  var best = "", bestN = 0;
+  Object.keys(counts).forEach(function(n){ if (counts[n] > bestN){ bestN = counts[n]; best = n; } });
+  if (S.profile.name && counts[S.profile.name] &&
+      counts[S.profile.name] >= Math.max(1, bestN * 0.5)) S.ownerName = S.profile.name;
+  else S.ownerName = best || S.profile.name || "";
   buildAvatarMap();
   S.threads.forEach(function(t){
     var others = t.participants.filter(function(n){ return n !== S.ownerName; });
@@ -1178,24 +1469,26 @@ function finishParse(){
       if (!m.ts) return;
       var detail = m.text || (m.photos.length ? "Photo bheji" : m.videos.length ? "Video bheja"
         : m.audio.length ? "Voice note" : m.share ? "Reel / post share kiya" : "");
+      var detailEn = m.text || (m.photos.length ? "Sent a photo" : m.videos.length ? "Sent a video"
+        : m.audio.length ? "Voice note" : m.share ? "Shared a reel / post" : "");
       S.events.push({ ts: m.ts, type: "message", sub: msgSubType(m),
-        title: (m.sender || "?") + " → " + t.displayName, detail: detail, href: null, person: t.displayName, threadId: t.id });
+        title: (m.sender || "?") + " → " + t.displayName, detail: detail, detailEn: detailEn, href: null, person: t.displayName, threadId: t.id });
     });
   });
   S.likes.forEach(function(l){
-    if (l.ts) S.events.push({ ts: l.ts, type: "like", title: (l.account || "Kisi") + " ki post like ki", detail: "", href: l.href, person: l.account });
+    if (l.ts) S.events.push({ ts: l.ts, type: "like", title: (l.account || "Kisi") + " ki post like ki", titleEn: "Liked " + (l.account || "someone") + "'s post", detail: "", href: l.href, person: l.account });
   });
   S.comments.forEach(function(c){
-    if (c.ts) S.events.push({ ts: c.ts, type: "comment", title: "Comment: " + c.text, detail: c.owner ? c.owner + " ki post par" : "", href: c.href, person: c.owner });
+    if (c.ts) S.events.push({ ts: c.ts, type: "comment", title: "Comment: " + c.text, detail: c.owner ? c.owner + " ki post par" : "", detailEn: c.owner ? "On " + c.owner + "'s post" : "", href: c.href, person: c.owner });
   });
   S.saved.forEach(function(sv){
-    if (sv.ts) S.events.push({ ts: sv.ts, type: "saved", title: (sv.account || "Kisi") + " ki post save ki", detail: "", href: sv.href, person: sv.account });
+    if (sv.ts) S.events.push({ ts: sv.ts, type: "saved", title: (sv.account || "Kisi") + " ki post save ki", titleEn: "Saved " + (sv.account || "someone") + "'s post", detail: "", href: sv.href, person: sv.account });
   });
   S.followers.forEach(function(f){
-    if (f.ts) S.events.push({ ts: f.ts, type: "follower", title: f.name + " ne follow kiya", detail: "", href: f.href, person: f.name });
+    if (f.ts) S.events.push({ ts: f.ts, type: "follower", title: f.name + " ne follow kiya", titleEn: f.name + " followed you", detail: "", href: f.href, person: f.name });
   });
   S.following.forEach(function(f){
-    if (f.ts) S.events.push({ ts: f.ts, type: "following", title: f.name + " ko follow kiya", detail: "", href: f.href, person: f.name });
+    if (f.ts) S.events.push({ ts: f.ts, type: "following", title: f.name + " ko follow kiya", titleEn: "You followed " + f.name, detail: "", href: f.href, person: f.name });
   });
   S.events.sort(function(a, b){ return b.ts - a.ts; });
 }
@@ -1226,12 +1519,12 @@ function monthCounts(year){
 function renderPeriodControls(){
   var years = yearsWithCounts();
   var ySel = $("yearSel"), mSel = $("monthSel");
-  ySel.innerHTML = '<option value="all">Saare saal</option>' + years.map(function(y){
+  ySel.innerHTML = '<option value="all">' + L("All years", "Saare saal") + '</option>' + years.map(function(y){
     return '<option value="' + y.year + '">' + y.year + " (" + fmtNum(y.count) + ")</option>";
   }).join("");
   ySel.value = String(S.period.year);
   var mc = monthCounts(S.period.year);
-  mSel.innerHTML = '<option value="all">Saare month</option>' + MONTHS.map(function(m, i){
+  mSel.innerHTML = '<option value="all">' + L("All months", "Saare month") + '</option>' + MONTHS.map(function(m, i){
     return '<option value="' + i + '">' + m + (mc[i] ? " (" + fmtNum(mc[i]) + ")" : "") + "</option>";
   }).join("");
   mSel.value = String(S.period.month);
@@ -1245,8 +1538,8 @@ function renderPeriodControls(){
     if (c){ people[t.displayName] = 1; msgCount += c; }
   });
   $("periodInfo").innerHTML = "<b>" + esc(periodLabel()) + "</b> · " +
-    fmtNum(Object.keys(people).length) + " logon se chat · " + fmtNum(msgCount) + " messages · " +
-    fmtNum(inP.length) + " total activity";
+    fmtNum(Object.keys(people).length) + L(" people chatted with · ", " logon se chat · ") + fmtNum(msgCount) + " messages · " +
+    fmtNum(inP.length) + L(" total activities", " total activity");
   $("allTimeBtn").classList.toggle("on", S.period.year === "all" && S.period.month === "all");
 }
 function setPeriod(year, month){
@@ -1301,18 +1594,51 @@ function renderTabs(){
     });
   });
 }
-function showApp(){
-  $("landing").style.display = "none";
-  $("app").classList.add("on");
-  var name = S.profile.name || S.ownerName || "Insta Memories";
-  $("profileName").textContent = name;
-  $("profileAvatar").outerHTML = avatarHtml(name).replace('class="avatar"', 'class="avatar" id="profileAvatar"');
+function renderLoadReport(){
+  /* Pura data aaya ya nahi — saaf-saaf batao, chup-chaap aadha mat dikhao. */
+  var r = S.report, el = $("loadReport");
+  if (!el) return;
+  var warnings = [];
+  if (!r.messageFiles)
+    warnings.push(L("No chat files (messages/inbox) were found in this file. If Instagram gave the export in several ZIP parts, select all parts together and drop them again — one part contains only some of the data.", "Is file me chats wali files (messages/inbox) mili hi nahi. Agar Instagram ne export kai ZIP parts me diya tha, to saare parts ek saath select karke dobara daalo — ek part me sirf kuch data hota hai."));
+  var failedMsgs = r.failed.filter(function(f){ return /message|inbox|thread/i.test(f.path); });
+  if (failedMsgs.length)
+    warnings.push(failedMsgs.length + L(" chat file(s) could not be read; their messages will not show:", " chat file(s) padh nahi payi, unke messages nahi dikhenge:"));
+  var otherFailed = r.failed.length - failedMsgs.length;
+  if (otherFailed)
+    warnings.push(otherFailed + L(" other file(s) also could not be read (see the reason in the Files tab).", " dusri file(s) bhi padh nahi payi (Files tab me wajah dikhegi)."));
+  var html = '<div class="report ' + (warnings.length ? "warn" : "ok") + '">' +
+    "<b>" + fmtNum(S.threads.length) + " chats · " + fmtNum(totalMessages()) + L(" messages recovered</b>", " messages recover hue</b>") +
+    " — " + fmtNum(r.messageFiles) + L(" chat files and ", " chat files aur kul ") + fmtNum(r.totalFiles) + L(" files in total were read.", " files padhi gayi.") +
+    (r.dupMessages ? " " + fmtNum(r.dupMessages) + L(" duplicate messages removed (same message in two parts).", " duplicate messages hataye (do parts me same message tha).") : "") +
+    (r.emptyThreads ? " " + fmtNum(r.emptyThreads) + L(" empty chat(s) had no messages.", " khaali chat(s) me koi message nahi tha.") : "");
+  warnings.forEach(function(w){ html += "<div>" + esc(w) + "</div>"; });
+  if (failedMsgs.length)
+    html += "<ul>" + failedMsgs.slice(0, 8).map(function(f){
+      return "<li>" + esc(f.path) + " — " + esc(f.error) + "</li>";
+    }).join("") + (failedMsgs.length > 8 ? "<li>…" + L("and ", "aur ") + (failedMsgs.length - 8) + L(" more files</li>", " files</li>") : "") + "</ul>";
+  if (!warnings.length)
+    html += "<div>" + L("Everything inside your file is showing. A chat that was permanently deleted from Instagram never appears in the export.", "Jo kuch tumhari file ke andar tha, sab dikh raha hai. Jo chat Instagram se permanently delete ho chuki hai, wo export me aati hi nahi.") + "</div>";
+  html += "</div>";
+  el.innerHTML = html;
+}
+function renderProfileSub(){
+  if (!S) return;
   var ts = allTimestamps();
   var range = ts.length ? fmtDate(Math.min.apply(null, ts)) + " → " + fmtDate(Math.max.apply(null, ts)) : "";
   $("profileSub").textContent =
     (S.profile.username ? "@" + S.profile.username + " · " : "") +
     fmtNum(S.threads.length) + " chats · " + fmtNum(totalMessages()) + " messages" +
     (range ? " · " + range : "");
+}
+function showApp(){
+  $("landing").style.display = "none";
+  $("app").classList.add("on");
+  var name = S.profile.name || S.ownerName || "Insta Memories";
+  $("profileName").textContent = name;
+  $("profileAvatar").outerHTML = avatarHtml(name).replace('class="avatar"', 'class="avatar" id="profileAvatar"');
+  renderProfileSub();
+  renderLoadReport();
   renderPeriodControls();
   renderTabs();
   renderView();
@@ -1376,16 +1702,19 @@ function renderChats(v){
   var sel = S.threads.filter(function(t){ return t.id === S.selectedThread; })[0] || null;
 
   var isAll = S.period.year === "all" && S.period.month === "all";
-  var typeLabel = (QUICK_DEFS.filter(function(d){ return d.id === S.chatType; })[0] || {}).label || "Sab kuch";
+  var typeLabel = quickLabel(QUICK_DEFS.filter(function(d){ return d.id === S.chatType; })[0]) || L("Everything", "Sab kuch");
+  var peopleWord = L(" people", " log");
   var head = S.chatType !== "all"
-    ? esc(typeLabel) + " — " + esc(periodLabel()) + " <span>(" + fmtNum(rows.length) + " log)</span>"
+    ? esc(typeLabel) + " — " + esc(periodLabel()) + " <span>(" + fmtNum(rows.length) + peopleWord + ")</span>"
     : isAll
-    ? "Saari chats <span>(" + fmtNum(rows.length) + " log)</span>"
-    : esc(periodLabel()) + " me jinse chat hui <span>(" + fmtNum(rows.length) + " log)</span>";
+    ? L("All chats", "Saari chats") + " <span>(" + fmtNum(rows.length) + peopleWord + ")</span>"
+    : LANG === "en"
+    ? "Chatted in " + esc(periodLabel()) + " <span>(" + fmtNum(rows.length) + peopleWord + ")</span>"
+    : esc(periodLabel()) + " me jinse chat hui <span>(" + fmtNum(rows.length) + peopleWord + ")</span>";
 
-  var listHtml = rows.slice(0, 300).map(function(r){
+  var listHtml = rows.slice(0, S.chatListLimit).map(function(r){
     var t = r.t, st = r.st;
-    var preview = (st.last.sender === S.ownerName ? "Tum: " : "") + msgPreview(st.last);
+    var preview = (st.last.sender === S.ownerName ? L("You: ", "Tum: ") : "") + msgPreview(st.last);
     return '<button type="button" class="person' + (sel && sel.id === t.id ? " on" : "") + '" data-thread="' + esc(t.id) + '">' +
       avatarHtml(t.displayName) +
       '<span class="grow"><span class="nm">' + esc(t.displayName) + '</span>' +
@@ -1393,14 +1722,18 @@ function renderChats(v){
       '<span class="meta"><span class="dt">' + (st.last.ts ? fmtDate(st.last.ts) : "") + "</span><br>" +
       '<span class="badge">' + fmtNum(st.count) + " " + (TYPE_UNIT[S.chatType] || "msg") + "</span></span></button>";
   }).join("");
-  if (rows.length > 300)
-    listHtml += '<p class="hint" style="text-align:center">Pehle 300 log dikh rahe hain — search karke baaki dhoondo.</p>';
+  if (rows.length > S.chatListLimit)
+    listHtml += '<button type="button" class="btn morebtn" id="morePeopleBtn">' + L("Show more people (", "Aur log dikhao (") +
+      fmtNum(rows.length - S.chatListLimit) + L(" left)</button>", " baaki)</button>");
   if (!rows.length)
     listHtml = '<div class="empty">' + (q
-      ? "“" + esc(S.chatSearch) + "” ke liye " + esc(periodLabel()) + " me koi chat nahi mili."
+      ? (LANG === "en" ? "No chat found for “" + esc(S.chatSearch) + "” in " + esc(periodLabel()) + "."
+                       : "“" + esc(S.chatSearch) + "” ke liye " + esc(periodLabel()) + " me koi chat nahi mili.")
       : S.chatType !== "all"
-      ? esc(periodLabel()) + " me " + esc(typeLabel.toLowerCase()) + " wali koi chat nahi hai. Upar “Sab kuch” dabao ya month/year badlo."
-      : esc(periodLabel()) + " me kisi se chat nahi hui. Upar se month/year badal ke dekho.") + "</div>";
+      ? (LANG === "en" ? "No " + esc(typeLabel.toLowerCase()) + " chats in " + esc(periodLabel()) + ". Tap “Everything” above or change the month/year."
+                       : esc(periodLabel()) + " me " + esc(typeLabel.toLowerCase()) + " wali koi chat nahi hai. Upar “Sab kuch” dabao ya month/year badlo.")
+      : (LANG === "en" ? "No chats in " + esc(periodLabel()) + ". Change the month/year above."
+                       : esc(periodLabel()) + " me kisi se chat nahi hui. Upar se month/year badal ke dekho.")) + "</div>";
 
   var chatCounts = { all: 0, text: 0, image: 0, video: 0, reel: 0, voice: 0 };
   S.threads.forEach(function(t){
@@ -1410,23 +1743,27 @@ function renderChats(v){
       QUICK_DEFS.forEach(function(d){ if (d.id !== "all" && msgMatchesType(m, d.id)) chatCounts[d.id]++; });
     });
   });
-  var chipsHtml = '<div class="filterrow"><span class="lab">Chats me sirf:</span>' +
+  var chipsHtml = '<div class="filterrow"><span class="lab">' + L("In chats, only:", "Chats me sirf:") + '</span>' +
     QUICK_DEFS.map(function(d){
       return '<button type="button" class="chipbtn' + (S.chatType === d.id ? " on" : "") + '" data-chattype="' + d.id + '">' +
-        d.label.replace("Sirf ", "") + '<span class="cnt">' + fmtNum(chatCounts[d.id]) + "</span></button>";
+        quickShort(d) + '<span class="cnt">' + fmtNum(chatCounts[d.id]) + "</span></button>";
     }).join("") + "</div>";
 
   v.innerHTML = chipsHtml +
     '<div class="chatgrid' + (sel ? " thread-open" : "") + '" id="chatGrid">' +
       '<div class="chatlist">' +
-        '<input class="search" id="chatSearch" type="search" placeholder="Naam ya message search karo…" value="' + esc(S.chatSearch) + '" aria-label="Chat search">' +
+        '<input class="search" id="chatSearch" type="search" placeholder="' + L("Search name or message…", "Naam ya message search karo…") + '" value="' + esc(S.chatSearch) + '" aria-label="Chat search">' +
         '<div class="peoplehead">' + head + "</div>" + listHtml +
       "</div>" +
       '<div class="threadpanel" id="threadPanel">' + (sel ? threadHtml(sel) : 
-        '<div class="empty">Left side se kisi ka naam chuno,<br>uski poori chat yahan dikhegi.</div>') +
+        '<div class="empty">' + L("Choose a name on the left,<br>their full chat will show here.", "Left side se kisi ka naam chuno,<br>uski poori chat yahan dikhegi.") + '</div>') +
       "</div>" +
     "</div>";
 
+  var morePeople = $("morePeopleBtn");
+  if (morePeople) morePeople.addEventListener("click", function(){
+    S.chatListLimit += 300; renderView();
+  });
   var search = $("chatSearch");
   search.addEventListener("input", function(){
     S.chatSearch = search.value;
@@ -1450,8 +1787,12 @@ function renderChats(v){
       S.selectedThread = b.getAttribute("data-thread");
       S.threadLimit = 400;
       renderView();
+      /* chat latest message par khule; page hi scroll hota hai, andar koi box nahi */
       var msgs = $("msgs");
-      if (msgs) msgs.scrollTop = msgs.scrollHeight;
+      if (msgs && msgs.lastElementChild){
+        var y = msgs.lastElementChild.getBoundingClientRect().bottom + window.scrollY - window.innerHeight + 24;
+        window.scrollTo(0, Math.max(0, y));
+      }
     });
   });
   wireThread(v);
@@ -1465,23 +1806,28 @@ function threadHtml(t){
   var isGroup = t.participants.length > 2;
 
   var html = '<div class="threadhead">' +
-    '<button type="button" class="btn backbtn" id="backToList" style="padding:8px 14px">‹ Log</button>' +
+    '<button type="button" class="btn backbtn" id="backToList" style="padding:8px 14px">‹ ' + L("People", "Log") + '</button>' +
     avatarHtml(t.displayName) +
     '<div style="flex:1;min-width:0"><h3>' + esc(t.displayName) + "</h3>" +
     '<div class="sub">' + esc(periodLabel()) + " · " + fmtNum(total) + " " +
-    (S.chatType === "all" ? "messages" : (TYPE_UNIT[S.chatType] || "messages") + " (sirf ye dikh rahe hain)") +
+    (S.chatType === "all" ? "messages" : (TYPE_UNIT[S.chatType] || "messages") + L(" (showing only these)", " (sirf ye dikh rahe hain)")) +
     (t.participants.length ? " · " + esc(t.participants.join(", ")) : "") + "</div></div></div>";
 
   html += '<div class="msgs" id="msgs">';
   if (!total){
-    html += '<div class="empty">' + esc(periodLabel()) + " me " + esc(t.displayName) +
-      (S.chatType !== "all"
-        ? " ke saath is type ka kuch nahi hai.<br>Upar “Sab kuch” dabao ya month/year badlo.</div>"
-        : " ke saath koi message nahi hai.<br>Upar month/year badlo ya All time dabao.</div>");
+    html += '<div class="empty">' + (LANG === "en"
+      ? "Nothing" + (S.chatType !== "all" ? " of this type" : "") + " with " + esc(t.displayName) + " in " + esc(periodLabel()) +
+        ".<br>Tap “Everything” above, change the month/year, or tap All time.</div>"
+      : esc(periodLabel()) + " me " + esc(t.displayName) +
+        (S.chatType !== "all"
+          ? " ke saath is type ka kuch nahi hai.<br>Upar “Sab kuch” dabao ya month/year badlo.</div>"
+          : " ke saath koi message nahi hai.<br>Upar month/year badlo ya All time dabao.</div>"));
   }
   if (hiddenEarlier > 0){
-    html += '<button type="button" class="btn morebtn" id="earlierBtn" style="margin:0 auto 10px">Pehle ke ' +
-      fmtNum(hiddenEarlier) + " messages dikhao</button>";
+    html += '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px">' +
+      '<button type="button" class="btn" id="earlierBtn">' + L("Show previous ", "Pehle ke ") +
+      fmtNum(Math.min(hiddenEarlier, 800)) + L(" messages</button>", " messages dikhao</button>") +
+      '<button type="button" class="btn" id="allEarlierBtn">' + L("Show all ", "Saare ") + fmtNum(total) + L(" messages</button></div>", " messages dikhao</button></div>");
   }
   var lastDay = "";
   shown.forEach(function(m){
@@ -1503,7 +1849,7 @@ function linkify(text){
       var m = /[).,!?;:]+$/.exec(part);
       if (m){ trail = m[0]; part = part.slice(0, -trail.length); }
       var href = safeHref(part);
-      if (href) return '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(part) + "</a>" + esc(trail);
+      if (href) return '<a href="' + esc(href) + '" rel="noreferrer">' + esc(part) + "</a>" + esc(trail);
     }
     return esc(part);
   }).join("");
@@ -1512,14 +1858,19 @@ function msgHtml(m, isGroup){
   var me = m.sender && m.sender === S.ownerName;
   var isCall = /call/i.test(m.type || "");
   if (isCall && !m.text){
-    return '<div class="sysmsg">' + esc(m.sender || "") + " · Call" +
+    var dur = "";
+    if (m.callDuration){
+      var sec = Number(m.callDuration);
+      dur = " · " + (sec >= 60 ? Math.floor(sec / 60) + " min " + (sec % 60) + " sec" : sec + " sec");
+    }
+    return '<div class="sysmsg">' + esc(m.sender || "") + " · Call" + dur +
       (m.ts ? " · " + fmtTime(m.ts) : "") + "</div>";
   }
   var inner = "";
   var ct = S.chatType || "all"; /* sirf selected type ka hissa dikhao */
   if (isGroup && !me && m.sender) inner += '<div class="sender">' + esc(m.sender) + "</div>";
   if (ct === "all" || ct === "image") m.photos.forEach(function(uri){
-    inner += '<img class="ph" data-media="' + esc(uri) + '" alt="Chat photo" loading="lazy">';
+    inner += '<img class="ph" data-media="' + esc(uri) + '" alt="' + L("Chat photo", "Chat photo") + '" loading="lazy">';
   });
   if (ct === "all" || ct === "video") m.videos.forEach(function(uri){
     inner += '<video class="ph" data-media="' + esc(uri) + '" controls preload="metadata" playsinline></video>';
@@ -1531,8 +1882,8 @@ function msgHtml(m, isGroup){
     var link = safeHref(m.share.link);
     var isReel = link && /\/reels?\//i.test(link);
     inner += '<span class="sharechip"><span class="play">▶</span>' +
-      (isReel ? "Reel" : "Post") + " share kiya" +
-      (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Instagram par kholo ↗</a>' : "") +
+      (LANG === "en" ? "Shared a " + (isReel ? "reel" : "post") : (isReel ? "Reel" : "Post") + " share kiya") +
+      (link ? ' <a href="' + esc(link) + '" rel="noreferrer">' + L("Open on Instagram ↗", "Instagram par kholo ↗") + '</a>' : "") +
       "</span>";
     if (m.share.text) inner += '<div class="bubble">' + linkify(m.share.text) + "</div>";
   }
@@ -1550,11 +1901,20 @@ function wireThread(v){
   var back = $("backToList");
   if (back) back.addEventListener("click", function(){
     S.selectedThread = null; renderView();
+    var grid = $("chatGrid");
+    if (grid) window.scrollTo(0, Math.max(0, grid.getBoundingClientRect().top + window.scrollY - 70));
   });
+  function loadEarlier(all){
+    /* purane messages upar judte hain — jahan padh rahe the, wahin raho */
+    var oldH = document.documentElement.scrollHeight, oldY = window.scrollY;
+    S.threadLimit = all ? Number.MAX_SAFE_INTEGER : S.threadLimit + 800;
+    renderView();
+    window.scrollTo(0, oldY + (document.documentElement.scrollHeight - oldH));
+  }
   var earlier = $("earlierBtn");
-  if (earlier) earlier.addEventListener("click", function(){
-    S.threadLimit += 800; renderView();
-  });
+  if (earlier) earlier.addEventListener("click", function(){ loadEarlier(false); });
+  var allEarlier = $("allEarlierBtn");
+  if (allEarlier) allEarlier.addEventListener("click", function(){ loadEarlier(true); });
   v.querySelectorAll("img.ph").forEach(function(img){
     img.addEventListener("click", function(){ if (img.src) openLightbox(img.src, false); });
   });
@@ -1591,33 +1951,33 @@ function renderOverview(v){
   v.innerHTML =
     '<div class="stats">' +
       stat(fmtNum(msgP), "Messages · " + periodLabel()) +
-      stat(fmtNum(Object.keys(peopleP).length), "Logon se chat") +
-      statBtn(fmtNum(qc.image), "Images — sirf ye dekho ›", "image") +
-      statBtn(fmtNum(qc.video), "Videos — sirf ye dekho ›", "video") +
-      statBtn(fmtNum(qc.reel), "Reels — sirf ye dekho ›", "reel") +
+      stat(fmtNum(Object.keys(peopleP).length), L("People chatted with", "Logon se chat")) +
+      statBtn(fmtNum(qc.image), L("Images — show only ›", "Images — sirf ye dekho ›"), "image") +
+      statBtn(fmtNum(qc.video), L("Videos — show only ›", "Videos — sirf ye dekho ›"), "video") +
+      statBtn(fmtNum(qc.reel), L("Reels — show only ›", "Reels — sirf ye dekho ›"), "reel") +
       stat(fmtNum(likeP), "Likes") +
       stat(fmtNum(comP), "Comments") +
       stat(fmtNum(S.followers.length), "Followers (total)") +
       stat(fmtNum(S.following.length), "Following (total)") +
     "</div>" +
     '<div class="cols">' +
-      '<div class="panel"><h3>Saal ke hisaab se activity</h3><p class="hint">Kisi saal par tap karo — usi saal ki chats dikhengi.</p>' +
+      '<div class="panel"><h3>' + L("Activity by year", "Saal ke hisaab se activity") + '</h3><p class="hint">' + L("Tap a year — chats from that year will show.", "Kisi saal par tap karo — usi saal ki chats dikhengi.") + '</p>' +
         '<div class="yearbars">' + (years.length ? years.map(function(y){
           return '<button type="button" class="yearbar" data-year="' + y.year + '">' +
             '<span class="y">' + y.year + '</span>' +
             '<span class="track"><span class="fill" style="display:block;width:' + Math.max(2, y.count / maxY * 100) + '%"></span></span>' +
             '<span class="c">' + fmtNum(y.count) + "</span></button>";
-        }).join("") : '<div class="empty">Date wali activity nahi mili.</div>') + "</div></div>" +
-      '<div class="panel"><h3>' + esc(periodLabel()) + ' me sabse zyada chat</h3><p class="hint">Naam par tap karte hi uski chat khul jayegi.</p>' +
+        }).join("") : '<div class="empty">' + L("No dated activity found.", "Date wali activity nahi mili.") + '</div>') + "</div></div>" +
+      '<div class="panel"><h3>' + (LANG === "en" ? "Most chats in " + esc(periodLabel()) : esc(periodLabel()) + ' me sabse zyada chat') + '</h3><p class="hint">' + L("Tap a name to open their chat.", "Naam par tap karte hi uski chat khul jayegi.") + '</p>' +
         '<div class="rank">' + (top.length ? top.map(function(r){
           return '<button type="button" class="rankrow" data-open-thread="' + esc(r.t.id) + '">' +
             avatarHtml(r.t.displayName) +
             '<span class="grow"><span class="nm">' + esc(r.t.displayName) + '</span></span>' +
             '<span class="num">' + fmtNum(r.c) + " msg</span></button>";
-        }).join("") : '<div class="empty">Is period me koi chat nahi.</div>') + "</div></div>" +
+        }).join("") : '<div class="empty">' + L("No chats in this period.", "Is period me koi chat nahi.") + '</div>') + "</div></div>" +
     "</div>" +
     (topLikes.length ?
-      '<div class="panel" style="margin-top:14px"><h3>' + esc(periodLabel()) + ' me sabse zyada like kiye gaye accounts</h3>' +
+      '<div class="panel" style="margin-top:14px"><h3>' + (LANG === "en" ? "Most liked accounts in " + esc(periodLabel()) : esc(periodLabel()) + ' me sabse zyada like kiye gaye accounts') + '</h3>' +
       '<div class="rank">' + topLikes.map(function(r){
         return '<div class="rankrow">' + avatarHtml(r.name) +
           '<span class="grow"><span class="nm">' + esc(r.name) + '</span></span>' +
@@ -1648,9 +2008,17 @@ function renderOverview(v){
   });
 }
 /* ---------------- timeline ---------------- */
-var TYPE_LABEL = { message:"Chat", like:"Like", comment:"Comment", saved:"Saved",
-  follower:"Follower", following:"Following", post:"Post", story:"Story", reel:"Reel",
-  text:"Sirf Text", image:"Sirf Images", video:"Sirf Videos", voice:"Sirf Voice", other:"Activity" };
+var TYPE_LABEL = {
+  en: { message:"Chat", like:"Like", comment:"Comment", saved:"Saved",
+    follower:"Follower", following:"Following", post:"Post", story:"Story", reel:"Reel",
+    text:"Text only", image:"Images only", video:"Videos only", voice:"Voice only", other:"Activity" },
+  hi: { message:"Chat", like:"Like", comment:"Comment", saved:"Saved",
+    follower:"Follower", following:"Following", post:"Post", story:"Story", reel:"Reel",
+    text:"Sirf Text", image:"Sirf Images", video:"Sirf Videos", voice:"Sirf Voice", other:"Activity" }
+};
+function typeLabel(t){ return TYPE_LABEL[LANG][t] || t; }
+function evTitle(e){ return LANG === "en" && e.titleEn ? e.titleEn : e.title; }
+function evDetail(e){ return LANG === "en" && e.detailEn ? e.detailEn : e.detail; }
 var TYPE_ICON = {
   message:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#d62976" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   like:'<svg width="17" height="17" viewBox="0 0 24 24" fill="#d62976"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
@@ -1677,7 +2045,7 @@ function renderTimeline(v){
         if (!(e.sub === S.tlType || e.type === S.tlType)) return false;
       } else if (e.type !== S.tlType) return false;
     }
-    if (q && (e.title + " " + e.detail + " " + (e.person || "")).toLowerCase().indexOf(q) === -1) return false;
+    if (q && (e.title + " " + (e.titleEn || "") + " " + e.detail + " " + (e.detailEn || "") + " " + (e.person || "")).toLowerCase().indexOf(q) === -1) return false;
     return true;
   });
   var types = ["all","text","image","video","reel","voice","message","like","comment","saved","follower","following","post","story","other"]
@@ -1687,30 +2055,30 @@ function renderTimeline(v){
 
   var shown = rows.slice(0, S.tlLimit);
   var html = '<div class="panel"><h3>Timeline — ' + esc(periodLabel()) + "</h3>" +
-    '<p class="hint">' + fmtNum(rows.length) + ' cheezein is period me hui. Month/year upar se badlo, sab yahin badal jayega.</p>' +
-    '<input class="search" id="tlSearch" type="search" placeholder="Timeline me search karo…" value="' + esc(S.tlSearch) + '" aria-label="Timeline search">' +
+    '<p class="hint">' + fmtNum(rows.length) + L(" things happened in this period. Change the month/year above and everything here updates.", " cheezein is period me hui. Month/year upar se badlo, sab yahin badal jayega.") + '</p>' +
+    '<input class="search" id="tlSearch" type="search" placeholder="' + L("Search timeline…", "Timeline me search karo…") + '" value="' + esc(S.tlSearch) + '" aria-label="Timeline search">' +
     '<div class="chips">' + types.map(function(t){
       return '<button type="button" class="chipbtn' + (S.tlType === t ? " on" : "") + '" data-tltype="' + t + '">' +
-        (t === "all" ? "Sab kuch" : t === "reel" ? "Sirf Reels" : TYPE_LABEL[t]) + "</button>";
+        (t === "all" ? L("Everything", "Sab kuch") : t === "reel" ? L("Reels only", "Sirf Reels") : typeLabel(t)) + "</button>";
     }).join("") +
     '<button type="button" class="chipbtn" id="csvBtn">CSV download</button></div>';
 
-  if (!shown.length) html += '<div class="empty">Is period me kuch nahi mila.</div>';
+  if (!shown.length) html += '<div class="empty">' + L("Nothing found in this period.", "Is period me kuch nahi mila.") + '</div>';
   var lastDay = "";
   shown.forEach(function(e){
     var day = fmtDate(e.ts);
     if (day !== lastDay){ html += '<div class="tl-day">' + esc(day) + "</div>"; lastDay = day; }
     var href = safeHref(e.href);
     html += '<div class="ev"><div class="ic">' + (TYPE_ICON[e.type] || TYPE_ICON.other) + "</div>" +
-      '<div class="grow"><div class="t"><span class="typechip">' + esc(TYPE_LABEL[e.type] || e.type) + "</span>" +
-      esc(e.title) + "</div>" +
-      (e.detail ? '<div class="d">' + esc(e.detail) + "</div>" : "") +
-      (href ? '<div class="d"><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Instagram par kholo ↗</a></div>' : "") +
-      (e.threadId ? '<div class="d"><a href="#" data-open-thread="' + esc(e.threadId) + '">Chat kholo</a></div>' : "") +
+      '<div class="grow"><div class="t"><span class="typechip">' + esc(typeLabel(e.type)) + "</span>" +
+      esc(evTitle(e)) + "</div>" +
+      (evDetail(e) ? '<div class="d">' + esc(evDetail(e)) + "</div>" : "") +
+      (href ? '<div class="d"><a href="' + esc(href) + '" rel="noreferrer">' + L("Open on Instagram ↗", "Instagram par kholo ↗") + '</a></div>' : "") +
+      (e.threadId ? '<div class="d"><a href="#" data-open-thread="' + esc(e.threadId) + '">' + L("Open chat", "Chat kholo") + '</a></div>' : "") +
       '</div><div class="when">' + fmtTime(e.ts) + "</div></div>";
   });
   if (rows.length > shown.length)
-    html += '<button type="button" class="btn morebtn" id="tlMore">Aur dikhao (' + fmtNum(rows.length - shown.length) + " bache hain)</button>";
+    html += '<button type="button" class="btn morebtn" id="tlMore">' + L("Show more (", "Aur dikhao (") + fmtNum(rows.length - shown.length) + L(" left)</button>", " bache hain)</button>");
   html += "</div>";
   v.innerHTML = html;
 
@@ -1740,7 +2108,7 @@ function renderTimeline(v){
         if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; /* spreadsheet formula injection guard */
         return '"' + t.replace(/"/g, '""') + '"';
       }
-      lines.push([fmtDate(e.ts), fmtTime(e.ts), e.type, q2(e.title), q2(e.detail), q2(e.href || "")].join(","));
+      lines.push([fmtDate(e.ts), fmtTime(e.ts), e.type, q2(evTitle(e)), q2(evDetail(e)), q2(e.href || "")].join(","));
     });
     var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv" });
     var a = document.createElement("a");
@@ -1756,43 +2124,43 @@ function renderLikes(v){
   var q = S.likeSearch.trim().toLowerCase();
   var defs = [
     { id: "likes", label: "Liked posts", n: S.likes.length },
-    { id: "comments", label: "Mere comments", n: S.comments.length },
+    { id: "comments", label: L("My comments", "Mere comments"), n: S.comments.length },
     { id: "saved", label: "Saved posts", n: S.saved.length }
   ];
   var rows = [];
   if (S.likeFilter === "likes")
     rows = S.likes.filter(function(l){ return inPeriod(l.ts); })
-      .map(function(l){ return { ts: l.ts, title: l.account || "Account", detail: "Post like ki thi", href: l.href, person: l.account }; });
+      .map(function(l){ return { ts: l.ts, title: l.account || "Account", detail: L("Liked a post", "Post like ki thi"), href: l.href, person: l.account }; });
   else if (S.likeFilter === "saved")
     rows = S.saved.filter(function(l){ return inPeriod(l.ts); })
-      .map(function(l){ return { ts: l.ts, title: l.account || "Account", detail: "Post save ki thi", href: l.href, person: l.account }; });
+      .map(function(l){ return { ts: l.ts, title: l.account || "Account", detail: L("Saved a post", "Post save ki thi"), href: l.href, person: l.account }; });
   else
     rows = S.comments.filter(function(c){ return inPeriod(c.ts); })
-      .map(function(c){ return { ts: c.ts, title: c.text, detail: c.owner ? c.owner + " ki post par comment" : "Comment", href: c.href, person: c.owner }; });
+      .map(function(c){ return { ts: c.ts, title: c.text, detail: c.owner ? (LANG === "en" ? "Comment on " + c.owner + "'s post" : c.owner + " ki post par comment") : "Comment", href: c.href, person: c.owner }; });
   if (q) rows = rows.filter(function(r){ return (r.title + " " + r.detail).toLowerCase().indexOf(q) !== -1; });
 
   var shown = rows.slice(0, S.likeLimit);
   var html = '<div class="panel"><h3>Likes &amp; Comments — ' + esc(periodLabel()) + "</h3>" +
-    '<p class="hint">Purane likes aur comments bhi month/year ke hisaab se. Account ke naam ke saath date dikhegi.</p>' +
+    '<p class="hint">' + L("Old likes and comments, by month/year too. You will see the date with the account name.", "Purane likes aur comments bhi month/year ke hisaab se. Account ke naam ke saath date dikhegi.") + '</p>' +
     '<div class="chips">' + defs.map(function(d){
       return '<button type="button" class="chipbtn' + (S.likeFilter === d.id ? " on" : "") + '" data-lf="' + d.id + '">' +
         d.label + " (" + fmtNum(d.n) + ")</button>";
     }).join("") + "</div>" +
-    '<input class="search" id="likeSearch" type="search" placeholder="Account ya comment search karo…" value="' + esc(S.likeSearch) + '" aria-label="Search likes and comments">';
+    '<input class="search" id="likeSearch" type="search" placeholder="' + L("Search account or comment…", "Account ya comment search karo…") + '" value="' + esc(S.likeSearch) + '" aria-label="Search likes and comments">';
 
   if (!shown.length)
-    html += '<div class="empty">' + esc(periodLabel()) + " me yahan kuch nahi hai." +
-      (S.likeFilter === "likes" && !S.likes.length ? "<br>Is export me likes wali file nahi mili." : "") + "</div>";
+    html += '<div class="empty">' + (LANG === "en" ? "Nothing here in " + esc(periodLabel()) + "." : esc(periodLabel()) + " me yahan kuch nahi hai.") +
+      (S.likeFilter === "likes" && !S.likes.length ? L("<br>No likes file was found in this export.", "<br>Is export me likes wali file nahi mili.") : "") + "</div>";
   shown.forEach(function(r){
     var href = safeHref(r.href);
     html += '<div class="ev">' + avatarHtml(r.person || r.title) +
       '<div class="grow"><div class="t">' + esc(r.title) + "</div>" +
       '<div class="d">' + esc(r.detail) +
-      (href ? ' · <a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Post kholo ↗</a>' : "") +
-      '</div></div><div class="when">' + (r.ts ? fmtDate(r.ts) : "date nahi") + "</div></div>";
+      (href ? ' · <a href="' + esc(href) + '" rel="noreferrer">' + L("Open post ↗", "Post kholo ↗") + '</a>' : "") +
+      '</div></div><div class="when">' + (r.ts ? fmtDate(r.ts) : L("no date", "date nahi")) + "</div></div>";
   });
   if (rows.length > shown.length)
-    html += '<button type="button" class="btn morebtn" id="likeMore">Aur dikhao (' + fmtNum(rows.length - shown.length) + " bache hain)</button>";
+    html += '<button type="button" class="btn morebtn" id="likeMore">' + L("Show more (", "Aur dikhao (") + fmtNum(rows.length - shown.length) + L(" left)</button>", " bache hain)</button>");
   html += "</div>";
   v.innerHTML = html;
 
@@ -1823,28 +2191,28 @@ function renderPeople(v){
       if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
       return true;
     });
-    if (!rows.length) return '<div class="empty">Yahan koi nahi mila.</div>';
+    if (!rows.length) return '<div class="empty">' + L("Nobody found here.", "Yahan koi nahi mila.") + '</div>';
     return '<div class="rank">' + rows.slice(0, 500).map(function(p){
       var href = safeHref(p.href);
       return '<div class="rankrow">' + avatarHtml(p.name) +
         '<span class="grow"><span class="nm">' + esc(p.name) + "</span>" +
         '<span class="mt" style="display:block">' + (p.ts ? fmtDate(p.ts) : "") +
         (otherSet[p.name.toLowerCase()] ? " · " + otherLabel : "") + "</span></span>" +
-        (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">Profile ↗</a>' : "") +
+        (href ? '<a href="' + esc(href) + '" rel="noreferrer">Profile ↗</a>' : "") +
         "</div>";
     }).join("") + "</div>" +
-    (rows.length > 500 ? '<p class="hint" style="text-align:center">Pehle 500 dikh rahe hain — search karo.</p>' : "");
+    (rows.length > 500 ? '<p class="hint" style="text-align:center">' + L("Showing the first 500 — search to find the rest.", "Pehle 500 dikh rahe hain — search karo.") + '</p>' : "");
   }
 
   v.innerHTML =
-    '<input class="search" id="peopleSearch" type="search" placeholder="Naam search karo…" value="' + esc(S.peopleSearch) + '" aria-label="People search" style="background:var(--panel)">' +
+    '<input class="search" id="peopleSearch" type="search" placeholder="' + L("Search name…", "Naam search karo…") + '" value="' + esc(S.peopleSearch) + '" aria-label="People search" style="background:var(--panel)">' +
     '<div class="cols">' +
       '<div class="panel"><h3>Followers (' + fmtNum(S.followers.length) + ')</h3>' +
-        '<p class="hint">Jinhone tumhe follow kiya' + (S.period.year !== "all" || S.period.month !== "all" ? " — " + esc(periodLabel()) + " wale" : "") + ".</p>" +
-        listHtml(S.followers, followingSet, "tum bhi follow karte ho") + "</div>" +
+        '<p class="hint">' + L("People who followed you", "Jinhone tumhe follow kiya") + (S.period.year !== "all" || S.period.month !== "all" ? " — " + esc(periodLabel()) + L(" ones", " wale") : "") + ".</p>" +
+        listHtml(S.followers, followingSet, L("you follow them too", "tum bhi follow karte ho")) + "</div>" +
       '<div class="panel"><h3>Following (' + fmtNum(S.following.length) + ')</h3>' +
-        '<p class="hint">Jinko tum follow karte ho' + (S.period.year !== "all" || S.period.month !== "all" ? " — " + esc(periodLabel()) + " me follow kiye" : "") + ".</p>" +
-        listHtml(S.following, followerSet, "wo bhi follow karta/karti hai") + "</div>" +
+        '<p class="hint">' + L("People you follow", "Jinko tum follow karte ho") + (S.period.year !== "all" || S.period.month !== "all" ? " — " + (LANG === "en" ? "followed in " + esc(periodLabel()) : esc(periodLabel()) + " me follow kiye") : "") + ".</p>" +
+        listHtml(S.following, followerSet, L("they follow you too", "wo bhi follow karta/karti hai")) + "</div>" +
     "</div>";
   var s = $("peopleSearch");
   s.addEventListener("input", function(){
@@ -1867,14 +2235,14 @@ function mediaKindOf(path){
 var MTYPE_LABEL = { image: "Image", video: "Video", reel: "Reel", voice: "Voice" };
 function renderMedia(v){
   var typeDefs = [
-    { id: "all", label: "Sab media" }, { id: "image", label: "Sirf Images" },
-    { id: "video", label: "Sirf Videos" }, { id: "reel", label: "Sirf Reels" },
-    { id: "voice", label: "Sirf Voice" }
+    { id: "all", label: L("All media", "Sab media") }, { id: "image", label: L("Images only", "Sirf Images") },
+    { id: "video", label: L("Videos only", "Sirf Videos") }, { id: "reel", label: L("Reels only", "Sirf Reels") },
+    { id: "voice", label: L("Voice only", "Sirf Voice") }
   ];
   var defs = [
-    { id: "all", label: "Har jagah se" }, { id: "post", label: "Posts" },
-    { id: "reel", label: "Meri reels" }, { id: "story", label: "Stories" },
-    { id: "chat", label: "Chats se" }, { id: "profile", label: "Profile photo" }
+    { id: "all", label: L("From everywhere", "Har jagah se") }, { id: "post", label: "Posts" },
+    { id: "reel", label: L("My reels", "Meri reels") }, { id: "story", label: "Stories" },
+    { id: "chat", label: L("From chats", "Chats se") }, { id: "profile", label: "Profile photo" }
   ];
   var all = galleryItems();
   var periodOk = function(it){
@@ -1894,35 +2262,35 @@ function renderMedia(v){
 
   var shown = items.slice(0, S.mediaLimit);
   var html = '<div class="panel"><h3>Images / Videos / Reels — ' + esc(periodLabel()) + "</h3>" +
-    '<p class="hint">' + fmtNum(items.length) + ' cheezein dikh rahi hain. Upar se sirf Images, sirf Videos ya sirf Reels chuno — chat me share ki gayi reels bhi yahin aati hain. Tap karne par badi dikhegi; bina date wali files sirf All time me dikhti hain.</p>' +
-    '<div class="filterrow"><span class="lab">Sirf:</span>' + typeDefs.map(function(d){
+    '<p class="hint">' + fmtNum(items.length) + L(" items showing. Choose images only, videos only or reels only above — reels shared in chats also appear here. Tap to see bigger; files without a date show only in All time.", " cheezein dikh rahi hain. Upar se sirf Images, sirf Videos ya sirf Reels chuno — chat me share ki gayi reels bhi yahin aati hain. Tap karne par badi dikhegi; bina date wali files sirf All time me dikhti hain.") + '</p>' +
+    '<div class="filterrow"><span class="lab">' + L("Only:", "Sirf:") + '</span>' + typeDefs.map(function(d){
       return '<button type="button" class="chipbtn' + (S.mediaType === d.id ? " on" : "") + '" data-mtype="' + d.id + '">' +
         d.label + '<span class="cnt">' + fmtNum(typeCounts[d.id]) + "</span></button>";
     }).join("") + "</div>" +
-    '<div class="filterrow"><span class="lab">Kahan se:</span>' + defs.map(function(d){
+    '<div class="filterrow"><span class="lab">' + L("From:", "Kahan se:") + '</span>' + defs.map(function(d){
       return '<button type="button" class="chipbtn' + (S.mediaFilter === d.id ? " on" : "") + '" data-mf="' + d.id + '">' + d.label + "</button>";
     }).join("") + "</div>" +
-    '<input class="search" id="mediaSearch" type="search" placeholder="Naam ya caption search karo… (jaise kisi dost ka naam)" value="' + esc(S.mediaSearch) + '" aria-label="Media search">';
-  if (!shown.length) html += '<div class="empty">Is period/filter me kuch nahi mila.' +
-    (S.mediaType === "reel" ? "<br>Share ki gayi reels aur tumhari apni reels yahan aati hain — month/year badal ke ya All time karke dekho." : "") + "</div>";
+    '<input class="search" id="mediaSearch" type="search" placeholder="' + L("Search name or caption… (like a friend's name)", "Naam ya caption search karo… (jaise kisi dost ka naam)") + '" value="' + esc(S.mediaSearch) + '" aria-label="Media search">';
+  if (!shown.length) html += '<div class="empty">' + L("Nothing found in this period/filter.", "Is period/filter me kuch nahi mila.") +
+    (S.mediaType === "reel" ? L("<br>Shared reels and your own reels appear here — change the month/year or tap All time.", "<br>Share ki gayi reels aur tumhari apni reels yahan aati hain — month/year badal ke ya All time karke dekho.") : "") + "</div>";
   html += '<div class="mediagrid">' + shown.map(function(it){
     var ext = extOf(it.path);
     var who = it.person ? (it.sender && it.sender !== it.person ? it.sender + " → " + it.person : it.person) : "";
     var cap = [it.ts ? fmtDate(it.ts) : "", who, it.caption || ""].filter(Boolean).join(" · ");
-    var badge = '<span class="kindbadge">' + (it.shared ? (it.reelLink ? "Reel share" : "Post share") : MTYPE_LABEL[it.mtype]) + "</span>";
+    var badge = '<span class="kindbadge">' + (it.shared ? (it.reelLink ? L("Reel shared", "Reel share") : L("Post shared", "Post share")) : MTYPE_LABEL[it.mtype]) + "</span>";
     if (it.shared){
-      var st = it.reelLink ? "Reel share ki" : "Post share kiya";
-      var sd = [who, it.caption || "", it.href ? "Instagram par kholne ke liye tap karo ↗" : ""].filter(Boolean).join("<br>");
+      var st = LANG === "en" ? (it.reelLink ? "Shared a reel" : "Shared a post") : (it.reelLink ? "Reel share ki" : "Post share kiya");
+      var sd = [who, it.caption || "", it.href ? L("Tap to open on Instagram ↗", "Instagram par kholne ke liye tap karo ↗") : ""].filter(Boolean).join("<br>");
       var innerS = badge + '<span class="playbig">▶</span><span class="st">' + esc(st) + "</span>" +
         (sd ? '<span class="sd">' + sd.split("<br>").map(esc).join("<br>") + "</span>" : "") +
         (cap ? '<span class="cap">' + esc(cap.slice(0, 90)) + "</span>" : "");
       return it.href
-        ? '<a class="mediacell sharecell" href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(st) + ' — Instagram par kholo">' + innerS + "</a>"
+        ? '<a class="mediacell sharecell" href="' + esc(it.href) + '" rel="noreferrer" aria-label="' + esc(st) + L(' — open on Instagram', ' — Instagram par kholo') + '">' + innerS + "</a>"
         : '<div class="mediacell sharecell">' + innerS + "</div>";
     }
     if (it.missing){
       return '<div class="mediacell missingcell">' + badge +
-        "<span>" + esc(MTYPE_LABEL[it.mtype]) + " ki file export me nahi aayi</span>" +
+        "<span>" + (LANG === "en" ? "This " + esc(MTYPE_LABEL[it.mtype].toLowerCase()) + " file was not in the export" : esc(MTYPE_LABEL[it.mtype]) + " ki file export me nahi aayi") + "</span>" +
         (cap ? '<span class="cap">' + esc(cap.slice(0, 90)) + "</span>" : "") + "</div>";
     }
     var inner;
@@ -1932,11 +2300,11 @@ function renderMedia(v){
       inner = '<span style="display:flex;align-items:center;justify-content:center;height:100%;font-weight:800;color:var(--muted)">Voice note</span>';
     else
       inner = '<img data-media="' + esc(it.path) + '" alt="' + esc(it.caption || "Instagram media") + '" loading="lazy">';
-    return '<button type="button" class="mediacell" data-media-open="' + esc(it.path) + '" aria-label="' + esc(MTYPE_LABEL[it.mtype]) + ' kholo">' +
+    return '<button type="button" class="mediacell" data-media-open="' + esc(it.path) + '" aria-label="' + L('Open ', '') + esc(MTYPE_LABEL[it.mtype]) + L('', ' kholo') + '">' +
       badge + inner + (cap ? '<span class="cap">' + esc(cap.slice(0, 90)) + "</span>" : "") + "</button>";
   }).join("") + "</div>";
   if (items.length > shown.length)
-    html += '<button type="button" class="btn morebtn" id="mediaMore">Aur dikhao (' + fmtNum(items.length - shown.length) + " bache hain)</button>";
+    html += '<button type="button" class="btn morebtn" id="mediaMore">' + L("Show more (", "Aur dikhao (") + fmtNum(items.length - shown.length) + L(" left)</button>", " bache hain)</button>");
   html += "</div>";
   v.innerHTML = html;
 
@@ -1984,21 +2352,36 @@ function renderFiles(v){
   var rows = S.files.filter(function(f){ return !q || f.path.toLowerCase().indexOf(q) !== -1; });
   var open = S.files.filter(function(f){ return f.path === S.openFile; })[0];
 
-  var html = '<div class="panel"><h3>Export ki saari files (' + fmtNum(S.files.length) + ")</h3>" +
-    '<p class="hint">Jo kuch file ke andar tha, sab yahan hai. Kisi JSON/HTML file par tap karke uska andar ka data padh sakte ho.</p>' +
-    '<input class="search" id="fileSearch" type="search" placeholder="File search karo… (jaise message, likes, followers)" value="' + esc(S.fileSearch) + '" aria-label="File search">';
+  var html = '<div class="panel"><h3>' + L("All files in the export (", "Export ki saari files (") + fmtNum(S.files.length) + ")</h3>" +
+    '<p class="hint">' + L("Everything that was inside the file is here. Tap any JSON/HTML file to read the data inside it.", "Jo kuch file ke andar tha, sab yahan hai. Kisi JSON/HTML file par tap karke uska andar ka data padh sakte ho.") + '</p>' +
+    '<input class="search" id="fileSearch" type="search" placeholder="' + L("Search files… (like message, likes, followers)", "File search karo… (jaise message, likes, followers)") + '" value="' + esc(S.fileSearch) + '" aria-label="File search">';
   if (open){
     html += '<div style="margin-bottom:14px"><b style="word-break:break-all">' + esc(open.path) + "</b> " +
-      '<button type="button" class="chipbtn" id="closeFile" style="margin-left:8px">Band karo</button>';
-    if (open.error) html += '<div class="err on">Ye file padh nahi payi: ' + esc(open.error) + "</div>";
+      '<button type="button" class="chipbtn" id="closeFile" style="margin-left:8px">' + L("Close", "Band karo") + '</button>';
+    if (open.error) html += '<div class="err on">' + L("Could not read this file: ", "Ye file padh nahi payi: ") + esc(open.error) + "</div>";
     else if (open.parsed != null){
       var txt = JSON.stringify(open.parsed, null, 2);
-      if (txt.length > 200000) txt = txt.slice(0, 200000) + "\n… (bahut badi file hai, aage ka hissa kata hai)";
+      if (txt.length > 200000) txt = txt.slice(0, 200000) + L("\n… (very big file, the rest is cut off)", "\n… (bahut badi file hai, aage ka hissa kata hai)");
       html += '<pre class="raw">' + esc(txt) + "</pre>";
     } else if (open.extractedText != null){
       html += '<pre class="raw">' + esc(open.extractedText.slice(0, 200000)) + "</pre>";
     } else if (open.text != null){
       html += '<pre class="raw">' + esc(open.text.slice(0, 200000)) + "</pre>";
+    } else if (open.getText && !open.media){
+      /* badi file memory me nahi rakhi thi — tap par dobara kholo */
+      html += '<p class="hint">' + L("Opening big file…", "Badi file khol raha hu…") + '</p>';
+      if (!open.loading){
+        open.loading = true;
+        open.getText().then(function(t){
+          open.loading = false;
+          open.text = t.length > 300000 ? t.slice(0, 300000) + L("\n… (very big file, the rest is cut off)", "\n… (bahut badi file hai, aage ka hissa kata hai)") : t;
+          if (S.openFile === open.path && S.tab === "files") renderView();
+        }).catch(function(err){
+          open.loading = false;
+          open.error = String(err && err.message || err);
+          if (S.openFile === open.path && S.tab === "files") renderView();
+        });
+      }
     } else if (open.media){
       var ext = extOf(open.path);
       if (isVideoExt(ext)) html += '<div><video data-media="' + esc(open.path) + '" controls style="max-width:100%;border-radius:14px"></video></div>';
@@ -2011,11 +2394,11 @@ function renderFiles(v){
     return '<button type="button" class="filerow" data-file="' + esc(f.path) + '">' +
       '<span class="grow"><span class="fp">' + esc(f.path) + "</span>" +
       '<span class="fm" style="display:block">' + esc(f.kind.toUpperCase()) +
-      (f.size ? " · " + fmtSize(f.size) : "") + (f.error ? " · padh nahi payi" : "") + "</span></span>" +
+      (f.size ? " · " + fmtSize(f.size) : "") + (f.error ? L(" · could not read", " · padh nahi payi") : "") + "</span></span>" +
       "<span>›</span></button>";
   }).join("");
-  if (rows.length > 600) html += '<p class="hint" style="text-align:center">Pehli 600 files — search karke baaki dhoondo.</p>';
-  if (!rows.length) html += '<div class="empty">Aisi koi file nahi mili.</div>';
+  if (rows.length > 600) html += '<p class="hint" style="text-align:center">' + L("First 600 files — search to find the rest.", "Pehli 600 files — search karke baaki dhoondo.") + '</p>';
+  if (!rows.length) html += '<div class="empty">' + L("No such file found.", "Aisi koi file nahi mili.") + '</div>';
   html += "</div>";
   v.innerHTML = html;
 
@@ -2041,7 +2424,7 @@ function openLightbox(url, isVideo, isAudio){
   var body = $("lightboxBody");
   if (isVideo) body.innerHTML = '<video src="' + esc(url) + '" controls autoplay playsinline></video>';
   else if (isAudio) body.innerHTML = '<audio src="' + esc(url) + '" controls autoplay></audio>';
-  else body.innerHTML = '<img src="' + esc(url) + '" alt="Badi photo">';
+  else body.innerHTML = '<img src="' + esc(url) + '" alt="' + L("Big photo", "Badi photo") + '">';
   $("lightbox").classList.add("on");
 }
 function closeLightbox(){
@@ -2051,6 +2434,10 @@ function closeLightbox(){
 
 /* ---------------- wire up ---------------- */
 document.addEventListener("DOMContentLoaded", function(){
+  applyStaticLang();
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
   var drop = $("drop");
   $("pickFiles").addEventListener("click", function(){ $("fileInput").click(); });
   $("pickFolder").addEventListener("click", function(){ $("folderInput").click(); });
